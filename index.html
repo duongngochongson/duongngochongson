@@ -48,16 +48,20 @@
 .wmu-showcase .wmu-id-map{grid-row:span 2;grid-template-rows:auto minmax(0,1fr);height:100%}
 .wmu-showcase .wmu-id-map .wmu-map{position:relative;min-height:0;overflow:hidden;border-radius:var(--radius-box)}
 .wmu-showcase .wmu-id-map .wmu-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:12px var(--gap-boxes);align-items:start}
+.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:12px var(--gap-boxes);align-items:start}
 .wmu-showcase .wmu-guide-text{display:grid;gap:12px;align-content:start}
 .wmu-showcase .wmu-guide-phone{display:grid;gap:12px;justify-items:end}
-.wmu-showcase .wmu-phone-doc{width:100%;height:700px;border:0;border-radius:var(--radius-box);background:transparent;color-scheme:light}
+.wmu-showcase .wmu-phone-doc{width:100%;height:520px;border:0;border-radius:var(--radius-box);background:transparent;color-scheme:light}
 @container case (max-width:560px){
 .wmu-showcase .wmu-id-grid,.wmu-showcase .wmu-grid,.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr)}
 .wmu-showcase .wmu-id-map{grid-row:auto;height:auto}
 .wmu-showcase .wmu-id-map .wmu-map{aspect-ratio:3/4}
 .wmu-showcase .wmu-guide-phone{justify-items:start}
 }
+/* Documents & credits: the buttons in two rows of five (one column of rows on a phone) */
+.wmu-showcase .cs[data-kind="docs"] .cta-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.wmu-showcase .cs[data-kind="docs"] .cta-row>*{justify-content:center;min-width:0;white-space:nowrap}
+@container case (max-width:760px){.wmu-showcase .cs[data-kind="docs"] .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* text: the same sizes and colors as the rest of the page's sections */
 .wmu-showcase .wmu-subsection p,.wmu-showcase .wmu-item p{font:var(--type-body);color:var(--muted)}
 .wmu-showcase .wmu-grid p,.wmu-showcase .wmu-guide p{text-align:left}
