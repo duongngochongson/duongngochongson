@@ -25,35 +25,28 @@
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style>
-/* Why Members Are Unhappy — product showcase; scoped to this page. */
+/* Why Members Are Unhappy: product showcase. Scoped to this page. */
 .wmu-showcase .wmu-subtitle{font:var(--type-name);color:var(--ink);margin:0 0 10px}
 .wmu-showcase .wmu-intro .sum{margin:0}
 .wmu-showcase .wmu-intro .wmu-summary-lead{margin-top:12px}
 .wmu-showcase .wmu-summary-list{margin:10px 0 0;padding-left:1.35em;display:grid;gap:8px;font:var(--type-lead);color:var(--muted)}
 .wmu-showcase .wmu-summary-list b{color:var(--ink);font-weight:600}
-.wmu-showcase .wmu-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.wmu-showcase .wmu-tags .tag{white-space:normal;background:var(--surface);border:var(--border-hair);padding:6px 9px;border-radius:var(--radius-round);color:var(--muted)}
-.wmu-showcase .wmu-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
-.wmu-showcase h4{font:var(--type-name);color:var(--ink);margin:0 0 4px}
-.wmu-showcase .wmu-meta{font:var(--type-small);color:var(--muted);margin:0}
-.wmu-showcase .wmu-grid,.wmu-showcase .wmu-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes);align-items:start}
-.wmu-showcase .wmu-design-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.wmu-showcase .wmu-design-stack{display:grid;gap:var(--gap-boxes);min-width:0}
-.wmu-showcase .wmu-card{min-width:0;border:var(--border-hair);border-radius:var(--radius-box);padding:14px;display:grid;gap:10px;align-content:start}
-.wmu-showcase .wmu-card .wmu-heading{margin:0}
-.wmu-showcase .wmu-card .cta-row{margin-top:2px}
+.wmu-showcase .wmu-section-head,.wmu-showcase .wmu-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wmu-showcase .wmu-section-head .cs-title{min-width:0}
+.wmu-showcase .wmu-heading h4{font:var(--type-name);color:var(--ink);margin:0}
+.wmu-showcase .wmu-product-name{font:var(--type-name);color:var(--ink);margin:0}
+.wmu-showcase .wmu-subsection,.wmu-showcase .wmu-item{display:grid;gap:12px;min-width:0;align-content:start}
+.wmu-showcase .wmu-subsection + .wmu-subsection,.wmu-showcase .wmu-item + .wmu-subsection{border-top:var(--border-hair);padding-top:20px;margin-top:20px}
+.wmu-showcase .wmu-subsection > .wmu-item + .wmu-item{margin-top:12px}
+.wmu-showcase .wmu-subsection p,.wmu-showcase .wmu-item p{margin:0;color:var(--muted)}
+.wmu-showcase .wmu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes);align-items:start}
 .wmu-showcase .wmu-shot{width:100%;min-width:0;text-align:left}
 .wmu-showcase .wmu-shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:var(--surface)}
 .wmu-showcase .wmu-paper img{height:clamp(190px,36cqw,340px);object-fit:contain;object-position:center}
 .wmu-showcase .wmu-map img{aspect-ratio:auto;max-height:1040px;object-fit:contain}
 .wmu-showcase .wmu-inline-doc{width:100%;height:440px;border:var(--border-hair);border-radius:var(--radius-box);background:var(--surface);color-scheme:light;box-sizing:border-box}
-.wmu-showcase .wmu-doc-short{height:300px}
-.wmu-showcase .wmu-workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.wmu-showcase .wmu-workflow>div{border:var(--border-hair);border-radius:var(--radius-box);padding:12px;display:grid;gap:6px;min-width:0}
-.wmu-showcase .wmu-step{font:var(--type-label);color:var(--sec)}
-.wmu-showcase .wmu-workflow b{font:var(--type-name);color:var(--ink)}
-.wmu-showcase .wmu-workflow small{font:var(--type-small);color:var(--muted)}
-@container case (max-width:560px){.wmu-showcase .wmu-grid,.wmu-showcase .wmu-design-grid{grid-template-columns:minmax(0,1fr)}.wmu-showcase .wmu-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}.wmu-showcase .wmu-map img{max-height:760px}.wmu-showcase .wmu-inline-doc{height:360px}}
+.wmu-showcase .wmu-doc-short{height:360px}
+@container case (max-width:560px){.wmu-showcase .wmu-grid{grid-template-columns:minmax(0,1fr)}.wmu-showcase .wmu-map img{max-height:760px}.wmu-showcase .wmu-inline-doc{height:360px}}
 </style>
 </head>
 <body>
@@ -234,8 +227,8 @@
       <p class="sum wmu-summary-lead">The project includes three solutions:</p>
       <ul class="wmu-summary-list">
         <li><b>An online course</b> to help front-desk staff learn how to handle complaints, record them, and follow up with members.</li>
-        <li><b>Staff support tools</b> — a complaint follow-up card and a Wi-Fi outage checklist to help staff carry out these tasks at work.</li>
-        <li><b>Member support resources</b> — signs, labels, and a short welcome guide to help members understand and follow shared-space rules.</li>
+        <li><b>Staff support tools</b>: a complaint follow-up card and a Wi-Fi outage checklist to help staff carry out these tasks at work.</li>
+        <li><b>Member support resources</b>: signs, labels, and a short welcome guide to help members understand and follow shared-space rules.</li>
       </ul>
     </div>
     <div class="cta-row">
@@ -263,61 +256,61 @@
     </div>
 
     <section class="cs wmu-feature" data-kind="made">
-      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-headphones"/></svg><h3 class="lab">01 · HEAR THEM OUT</h3></div></div>
-      <div class="wmu-heading"><div><h4>Complaint-handling simulation</h4><p class="wmu-meta">20 minutes · Front-desk staff · Desktop &amp; mobile</p></div><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
-      <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Sofia’s phone, opening lines and three replies to choose from." loading="lazy" decoding="async"><span class="shot-cap">Branching phone call · Five decisions based on HEARD</span></button></div>
-      <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Consequence-based feedback" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief.webp" alt="Consequence-based feedback" loading="lazy" decoding="async"><span class="shot-cap">Debrief · Revisit the first ineffective decision</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log.webp" alt="Cozy Desk" loading="lazy" decoding="async"><span class="shot-cap">Software simulation · Record and follow up on a complaint</span></button></div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · WORKPLACE RESOURCES</h3></div></div>
-      <div class="wmu-grid">
-        <div class="wmu-card"><h4>Complaint follow-up</h4><p class="wmu-meta">Job aid · Front-desk staff</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-log-card.webp" data-title="Complaint-log job aid" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log-card.webp" alt="Complaint log card" loading="lazy" decoding="async"><span class="shot-cap">Next step, owner and follow-up date</span></button></div>
-        <div class="wmu-card"><h4>Wi-Fi outage support</h4><p class="wmu-meta">Job aid · Front-desk staff</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-title="Wi-Fi Down card" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi outage checklist" loading="lazy" decoding="async"><span class="shot-cap">First notice, updates and compensation</span></button></div>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · THE SOLUTIONS</h3></div></div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.1 · Online Course</h4><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
+        <h5 class="wmu-product-name">Hear Them Out</h5>
+        <p>Hear Them Out is a 20-minute online course with two parts that help front-desk staff handle complaints from start to finish. In Part 1, learners practice responding to an upset member over the phone. In Part 2, they practice recording the complaint and following up on the promised date.</p>
+        <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Call with Sofia" loading="lazy" decoding="async"><span class="shot-cap">In Part 1, learners listen to Sofia and choose how to respond. Her reactions change depending on their choices.</span></button></div>
+        <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Reviewing the call" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief.webp" alt="Reviewing the call" loading="lazy" decoding="async"><span class="shot-cap">After an unsuccessful call in Part 1, learners review their choices and return to the first mistake to try again.</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log.webp" alt="Cozy Desk" loading="lazy" decoding="async"><span class="shot-cap">In Part 2, learners practice recording a complaint using a simulated front-desk system.</span></button></div>
       </div>
-      <div class="wmu-card"><h4>Visible space rules</h4><p class="wmu-meta">Signage · Focus and Flex zones · Kitchen labels</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-signs.webp" data-title="Visible space rules" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-signs.webp" alt="Focus sign, zone markings and kitchen labels" loading="lazy" decoding="async"><span class="shot-cap">Environmental cues at the point of need</span></button></div>
-      <div class="wmu-card"><div class="wmu-heading"><div><h4>Cozy in 60 seconds</h4><p class="wmu-meta">Eight-screen member onboarding guide</p></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button></div><iframe class="wmu-inline-doc " src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" title="Cozy in 60 seconds member onboarding guide" loading="lazy"></iframe></div>
-      <div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="View full job aids" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View full job aids</span></button></div>
-    </section>
-
-    <section class="cs" data-kind="problem">
-      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div></div>
-      <div class="shots single"><button type="button" class="shot shot-causes wmu-shot" data-image="assets/projects/wmu-causes.webp" data-title="Root causes and solutions" data-kicker="WHY MEMBERS ARE UNHAPPY"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp"><img src="assets/projects/wmu-causes.webp" alt="Three root causes mapped to Behavior Engineering Model categories and proposed interventions." loading="lazy" decoding="async"></picture><span class="shot-cap">Behavior Engineering Model · From root causes to targeted solutions. Concept-project targets, not measured business results.</span></button></div>
-      <div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="View case study" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View case study</span></button></div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
-      <div class="wmu-design-grid">
-        <div class="wmu-card"><h4>Action map</h4><p class="wmu-meta">Business goal → five critical actions</p><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="Action map of Hear Them Out" loading="lazy" decoding="async"><span class="shot-cap">Full action map · Select to enlarge</span></button></div>
-        <div class="wmu-design-stack">
-          <div class="wmu-card"><h4>Text-based storyboard</h4><p class="wmu-meta">Choices · Consequences · Feedback</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" loading="lazy" decoding="async"><span class="shot-cap">Decision 1 · Learner options, Sofia’s reply and Son’s line</span></button><div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="Full storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Full storyboard</span></button></div></div>
-          <div class="wmu-card"><h4>From storyboard to screen</h4><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Developed branching scenario" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Developed branching scenario" loading="lazy" decoding="async"><span class="shot-cap">The same decision in the interactive course</span></button></div>
-          <div class="wmu-card"><h4>Design document</h4><p class="wmu-meta">Learning strategy and specifications</p><iframe class="wmu-inline-doc wmu-doc-short" src="work/why-members-are-unhappy/Design%20Document.dc.html" title="Design document preview" loading="lazy"></iframe><div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Full design document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Full design document</span></button></div></div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.2 · Staff Support Tools</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="View job aids" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View job aids</span></button></div>
+        <p>Two job aids help front-desk staff handle complaint follow-ups and Wi-Fi outages during their daily work.</p>
+        <div class="wmu-grid">
+          <div class="wmu-item"><h5 class="wmu-product-name">Complaint Follow-up Card</h5><p>Staff use this card after receiving a complaint to record what needs to be done, who will do it, and by when.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-log-card.webp" data-title="Complaint Follow-up Card" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log-card.webp" alt="Complaint Follow-up Card" loading="lazy" decoding="async"></button></div>
+          <div class="wmu-item"><h5 class="wmu-product-name">Wi-Fi Outage Checklist</h5><p>Staff use this checklist during Wi-Fi outages to notify members, provide updates, and offer consistent compensation.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-title="Wi-Fi Outage Checklist" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi Outage Checklist" loading="lazy" decoding="async"></button></div>
+        </div>
+      </div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.3 · Member Support Resources</h4></div>
+        <p>Signs, labels, and a short welcome guide help members understand and follow the rules when using Cozy's shared spaces.</p>
+        <div class="wmu-item"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5><p>Members use these signs and labels to check where they can take calls, work quietly, and how to use the shared kitchen.</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item">
+          <div class="wmu-heading"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button></div>
+          <p>New members receive this eight-screen guide on their first day to help them understand the shared-space rules.</p>
+          <iframe class="wmu-inline-doc " src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" title="Cozy in 60 Seconds member onboarding guide" loading="lazy"></iframe>
         </div>
       </div>
     </section>
 
-    <section class="cs" data-kind="made">
-      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · DESIGN SYSTEM &amp; ITERATION</h3></div></div>
-      <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-style-guide.webp" data-title="Cozy visual system" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-style-guide.webp" alt="Cozy visual system" loading="lazy" decoding="async"><span class="shot-cap">Style guide · Color roles, icons and visual consistency</span></button></div>
-      <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call-before.webp" data-title="First prototype" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-before.webp" alt="First prototype" loading="lazy" decoding="async"><span class="shot-cap">Before · Dialogue in dark bubbles</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Refined prototype" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Refined prototype" loading="lazy" decoding="async"><span class="shot-cap">After · Dialogue on light paper for clearer separation</span></button></div>
-      <div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="Full style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Full style guide</span></button></div>
+    <section class="cs" data-kind="problem">
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="View case study" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View case study</span></button></div>
+      <p>The analysis identified three root causes of member dissatisfaction: a lack of complaint-handling practice and follow-up procedures, unclear shared-space rules, and inconsistent procedures for Wi-Fi outages. A solution was proposed for each cause based on whether people needed more practice or better support in their daily work.</p>
+      <div class="shots single"><button type="button" class="shot shot-causes wmu-shot" data-image="assets/projects/wmu-causes.webp" data-title="Root causes and solutions" data-kicker="WHY MEMBERS ARE UNHAPPY"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp"><img src="assets/projects/wmu-causes.webp" alt="Three root causes mapped to Behavior Engineering Model categories and proposed interventions. Figures represent concept-project targets, not measured results." loading="lazy" decoding="async"></picture></button></div>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg><h3 class="lab">06 · WORKFLOW</h3></div></div>
-      <div class="wmu-workflow" aria-label="Development workflow">
-        <div><span class="wmu-step">01</span><b>Define</b><small>Action map &amp; storyboard</small></div><div><span class="wmu-step">02</span><b>Build</b><small>AI-assisted web development</small></div><div><span class="wmu-step">03</span><b>Test</b><small>Desktop, laptop &amp; phone</small></div><div><span class="wmu-step">04</span><b>Refine</b><small>Content, interface &amp; code</small></div>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
+      <p>The course was planned using three documents: an action map to identify what staff need to practice, a storyboard to plan the conversations and interactions, and a design document to outline how the course works and how learning is evaluated.</p>
+      <div class="wmu-subsection"><div class="wmu-heading"><h4>Action Map</h4></div><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action Map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="Action Map" loading="lazy" decoding="async"></button></div>
+      <div class="wmu-subsection"><div class="wmu-heading"><h4>Text-Based Storyboard</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="View storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View storyboard</span></button></div>
+        <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" loading="lazy" decoding="async"><span class="shot-cap">Storyboard</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Finished course" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Finished course" loading="lazy" decoding="async"><span class="shot-cap">Finished course</span></button></div>
       </div>
-      <p class="wmu-meta">My role: define the learning logic, make design decisions and review the experience. AI supports content and code development, synthetic speech and optional role-play practice.</p>
-      <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-storyboard.webp" data-title="Storyboard specification" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Storyboard specification" loading="lazy" decoding="async"><span class="shot-cap">Input · Learning decisions and feedback</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Working simulation" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief.webp" alt="Working simulation" loading="lazy" decoding="async"><span class="shot-cap">Output · State-based branching and debrief</span></button></div>
-      <div class="wmu-tags"><span class="tag">CLAUDE</span><span class="tag">GEMINI</span><span class="tag">REACT</span><span class="tag">XSTATE</span><span class="tag">GITHUB</span></div>
+      <div class="wmu-subsection"><div class="wmu-heading"><h4>Design Document</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="View document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View document</span></button></div><iframe class="wmu-inline-doc wmu-doc-short" src="work/why-members-are-unhappy/Design%20Document.dc.html" title="Design document preview" loading="lazy"></iframe></div>
+    </section>
+
+    <section class="cs" data-kind="made">
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="View style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
+      <div class="wmu-item"><div class="wmu-heading"><h4>Visual Style Guide</h4></div><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-style-guide.webp" data-title="Visual Style Guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-style-guide.webp" alt="Visual Style Guide" loading="lazy" decoding="async"></button></div>
+      <div class="wmu-subsection"><div class="wmu-heading"><h4>Refining the Interface</h4></div><p>I made a small adjustment to the dialogue boxes to help Sofia's words stand out more clearly.</p>
+        <div class="shots pair"><div class="wmu-item"><h5 class="wmu-product-name">Before</h5><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call-before.webp" data-title="Before: Dialogue in dark bubbles" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-before.webp" alt="Before: Dialogue in dark bubbles" loading="lazy" decoding="async"></button></div><div class="wmu-item"><h5 class="wmu-product-name">After</h5><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="After: Dialogue on a light background" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="After: Dialogue on a light background" loading="lazy" decoding="async"></button></div></div>
+      </div>
     </section>
 
     <section class="cs" data-kind="docs">
       <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><h3 class="lab">07 · DOCUMENTS &amp; CREDITS</h3></div>
+        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><h3 class="lab">DOCUMENTS &amp; CREDITS</h3></div>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span>Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
