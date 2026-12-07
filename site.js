@@ -142,7 +142,18 @@
       big.draggable = false;  // (a drag pans a zoomed picture instead of lifting it out)
       wrap.append(big);
       body.replaceChildren(wrap);
-      zoom = 0;  // every picture opens whole
+      zoom = 0;  // every picture opens whole, unless its button says data-zoom="width" (a tall picture, like a one-page checklist)
+      if (btn.dataset.zoom === 'width') {
+        const toWidth = () => {  // zoom in to the pop-up's width, from the top of the picture
+          const r = big.getBoundingClientRect();
+          if (!r.width) return;
+          let step = 0;  // the biggest step that still fits the width, so nothing is cut off at the sides
+          STEPS.forEach((k, i) => { if (r.width * k <= wrap.clientWidth) step = i; });
+          setZoom(step);
+          wrap.scrollTop = 0; wrap.scrollLeft = 0;
+        };
+        if (big.complete && big.naturalWidth) toWidth(); else big.addEventListener('load', toWidth, { once: true });
+      }
     }
 
     // Zoom, for a picture: out, back to the whole picture, and in, by steps of its fitted size. Zoomed in, the picture takes

@@ -43,13 +43,26 @@
 .wmu-showcase .wmu-shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:var(--surface)}
 .wmu-showcase .wmu-paper img{height:clamp(190px,36cqw,340px);object-fit:contain;object-position:center}
 .wmu-showcase .wmu-map img{aspect-ratio:auto;max-height:1040px;object-fit:contain}
-.wmu-showcase .wmu-inline-doc{width:100%;height:440px;border:var(--border-hair);border-radius:var(--radius-box);background:var(--surface);color-scheme:light;box-sizing:border-box}
-.wmu-showcase .wmu-doc-short{height:360px}
-.wmu-showcase .wmu-id-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes);align-items:start}
-.wmu-showcase .wmu-id-stack{display:grid;gap:24px;min-width:0;align-content:start}
-.wmu-showcase .wmu-id-grid .wmu-map img{max-height:none}
-@container case (max-width:560px){.wmu-showcase .wmu-id-grid{grid-template-columns:minmax(0,1fr)}}
-@container case (max-width:560px){.wmu-showcase .wmu-grid{grid-template-columns:minmax(0,1fr)}.wmu-showcase .wmu-map img{max-height:760px}.wmu-showcase .wmu-inline-doc{height:360px}}
+.wmu-showcase .wmu-id-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:24px var(--gap-boxes);align-items:start}
+/* the action map is as tall as the other two put together; the picture fills its frame from the top, and a click opens all of it */
+.wmu-showcase .wmu-id-map{grid-row:span 2;grid-template-rows:auto minmax(0,1fr);height:100%}
+.wmu-showcase .wmu-id-map .wmu-map{position:relative;min-height:0;overflow:hidden;border-radius:var(--radius-box)}
+.wmu-showcase .wmu-id-map .wmu-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:12px var(--gap-boxes);align-items:start}
+.wmu-showcase .wmu-guide-text{display:grid;gap:12px;align-content:start}
+.wmu-showcase .wmu-guide-phone{display:grid;gap:12px;justify-items:end}
+.wmu-showcase .wmu-phone-doc{width:100%;height:700px;border:0;border-radius:var(--radius-box);background:transparent;color-scheme:light}
+@container case (max-width:560px){
+.wmu-showcase .wmu-id-grid,.wmu-showcase .wmu-grid,.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr)}
+.wmu-showcase .wmu-id-map{grid-row:auto;height:auto}
+.wmu-showcase .wmu-id-map .wmu-map{aspect-ratio:3/4}
+.wmu-showcase .wmu-guide-phone{justify-items:start}
+}
+/* text: the same sizes and colors as the rest of the page's sections */
+.wmu-showcase .wmu-subsection p,.wmu-showcase .wmu-item p{font:var(--type-body);color:var(--muted)}
+.wmu-showcase .wmu-grid p,.wmu-showcase .wmu-guide p{text-align:left}
+.wmu-showcase .wmu-product-name{font:var(--type-body);font-weight:600}
+.wmu-showcase .wmu-shot .shot-cap{display:block;margin-top:8px;font:var(--type-small);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -258,17 +271,19 @@
         <p>Two job aids help staff handle complaint follow-ups and Wi-Fi outages.</p>
         <div class="wmu-grid">
           <div class="wmu-item"><h5 class="wmu-product-name">Complaint Follow-up Card</h5><p>Staff use this card after receiving a complaint to record what needs to be done, who will do it, and by when.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-log-card.webp" data-title="Complaint Follow-up Card" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log-card.webp" alt="Complaint Follow-up Card" loading="lazy" decoding="async"></button></div>
-          <div class="wmu-item"><h5 class="wmu-product-name">Wi-Fi Outage Checklist</h5><p>Staff use this checklist during Wi-Fi outages to notify customers, provide updates, and offer compensation.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-title="Wi-Fi Outage Checklist" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi Outage Checklist" loading="lazy" decoding="async"></button></div>
+          <div class="wmu-item"><h5 class="wmu-product-name">Wi-Fi Outage Checklist</h5><p>Staff use this checklist during Wi-Fi outages to notify customers, provide updates, and offer compensation.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-zoom="width" data-title="Wi-Fi Outage Checklist" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi Outage Checklist" loading="lazy" decoding="async"></button></div>
         </div>
       </div>
       <div class="wmu-subsection">
         <div class="wmu-heading"><h4>2.3 · Member Support Resources</h4></div>
         <p>These resources help customers notice and follow the rules at Cozy's shared spaces.</p>
         <div class="wmu-item"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5><p>They use these signs and labels to check the rules of the coworking space and how to use the shared kitchen.</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" loading="lazy" decoding="async"></button></div>
-        <div class="wmu-item">
-          <div class="wmu-heading"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button></div>
-          <p>New customers receive this quick guide on their first day to help them understand the rules.</p>
-          <iframe class="wmu-inline-doc " src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" title="Cozy in 60 Seconds member onboarding guide" loading="lazy"></iframe>
+        <div class="wmu-item wmu-guide">
+          <div class="wmu-guide-text"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><p>New customers receive this quick guide on their first day to help them understand the rules.</p></div>
+          <div class="wmu-guide-phone">
+            <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button>
+            <iframe class="wmu-phone-doc" src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html?phone" title="Cozy in 60 Seconds, the guide on a phone" loading="lazy"></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -283,11 +298,9 @@
       <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
       <p>The course was planned through a step-by-step process, starting with an action map to identify what staff need to practice, followed by a storyboard to develop the conversations and interactions, and finally a design document to define how the course works and how learning is evaluated.</p>
       <div class="wmu-id-grid">
-        <div class="wmu-item"><div class="wmu-heading"><h4>Action Map</h4></div><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action Map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="Action Map" loading="lazy" decoding="async"></button></div>
-        <div class="wmu-id-stack">
-          <div class="wmu-item"><div class="wmu-heading"><h4>Text-Based Storyboard</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="View storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View storyboard</span></button></div><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" loading="lazy" decoding="async"></button></div>
-          <div class="wmu-item"><div class="wmu-heading"><h4>Design Document</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="View document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View document</span></button></div><iframe class="wmu-inline-doc wmu-doc-short" src="work/why-members-are-unhappy/Design%20Document.dc.html" title="Design document preview" loading="lazy"></iframe></div>
-        </div>
+        <div class="wmu-item wmu-id-map"><div class="wmu-heading"><h4>Action Map</h4></div><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action Map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="Action Map" width="1376" height="4300" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item"><div class="wmu-heading"><h4>Text-Based Storyboard</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="View storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View storyboard</span></button></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" width="1440" height="900" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item"><div class="wmu-heading"><h4>Design Document</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="View document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View document</span></button></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-design-doc.webp" data-title="Design document" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-design-doc.webp" alt="Design document: the evaluation plan, with its table of the four levels" width="1440" height="900" loading="lazy" decoding="async"></button></div>
       </div>
     </section>
 
