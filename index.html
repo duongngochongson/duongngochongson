@@ -24,6 +24,54 @@
 <link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Why Members Are Unhappy: product showcase. Scoped to this page. */
+.wmu-showcase .wmu-intro .sum{margin:0}
+.wmu-showcase .wmu-intro .wmu-summary-lead{margin-top:4px}
+.wmu-showcase .wmu-summary-list{margin:4px 0 0;padding-left:1.35em;display:grid;gap:3px;font:var(--type-lead);color:var(--muted)}
+.wmu-showcase .wmu-summary-list b{color:var(--ink);font-weight:600}
+.wmu-showcase .wmu-section-head,.wmu-showcase .wmu-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wmu-showcase .wmu-section-head .cs-title{min-width:0}
+.wmu-showcase .wmu-heading h4{font:var(--type-name);color:var(--ink);margin:0}
+.wmu-showcase .wmu-product-name{font:var(--type-name);color:var(--ink);margin:0}
+.wmu-showcase .wmu-subsection,.wmu-showcase .wmu-item{display:grid;gap:12px;min-width:0;align-content:start}
+.wmu-showcase .wmu-subsection + .wmu-subsection,.wmu-showcase .wmu-item + .wmu-subsection{border-top:var(--border-hair);padding-top:20px;margin-top:20px}
+.wmu-showcase .wmu-subsection > .wmu-item + .wmu-item{margin-top:12px}
+.wmu-showcase .wmu-subsection p,.wmu-showcase .wmu-item p{margin:0;color:var(--muted)}
+.wmu-showcase .wmu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes);align-items:start}
+.wmu-showcase .wmu-shot{width:100%;min-width:0;text-align:left}
+.wmu-showcase .wmu-shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:var(--surface)}
+.wmu-showcase .wmu-paper img{height:clamp(190px,36cqw,340px);object-fit:contain;object-position:center}
+.wmu-showcase .wmu-map img{aspect-ratio:auto;max-height:1040px;object-fit:contain}
+.wmu-showcase .wmu-id-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:24px var(--gap-boxes);align-items:start}
+/* the action map is as tall as the other two put together; the picture fills its frame from the top, and a click opens all of it */
+.wmu-showcase .wmu-id-map{grid-row:span 2;grid-template-rows:auto minmax(0,1fr);height:100%}
+.wmu-showcase .wmu-id-map .wmu-map{position:relative;min-height:0;overflow:hidden;border-radius:var(--radius-box)}
+.wmu-showcase .wmu-id-map .wmu-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:12px var(--gap-boxes);align-items:start}
+.wmu-showcase .wmu-guide-text{display:grid;gap:12px;align-content:start}
+.wmu-showcase .wmu-guide-phone{display:grid;gap:12px;justify-items:end}
+.wmu-showcase .wmu-phone-doc{width:100%;height:522px;border:0;border-radius:var(--radius-box);background:transparent;color-scheme:light}
+@container case (max-width:560px){
+.wmu-showcase .wmu-id-grid,.wmu-showcase .wmu-grid,.wmu-showcase .wmu-guide{grid-template-columns:minmax(0,1fr)}
+.wmu-showcase .wmu-id-map{grid-row:auto;height:auto}
+.wmu-showcase .wmu-id-map .wmu-map{aspect-ratio:3/4}
+.wmu-showcase .wmu-guide-phone{justify-items:start}
+}
+/* Documents & credits: the buttons in two rows of five (one column of rows on a phone) */
+.wmu-showcase .cs[data-kind="docs"] .cta-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.wmu-showcase .cs[data-kind="docs"] .cta-row>*{justify-content:center;min-width:0;white-space:nowrap}
+@container case (max-width:760px){.wmu-showcase .cs[data-kind="docs"] .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wmu-showcase .wmu-list{margin:0;padding-left:20px;display:grid;gap:var(--gap-lines);font:var(--type-body);color:var(--muted)}
+.wmu-showcase .wmu-list li::marker{color:var(--sec)}
+.wmu-showcase .wmu-tall img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.wmu-showcase .wmu-grid .wmu-heading{min-height:34px}
+/* text: the same sizes and colors as the rest of the page's sections */
+.wmu-showcase .wmu-subsection p,.wmu-showcase .wmu-item p{font:var(--type-body);color:var(--muted)}
+.wmu-showcase .wmu-grid p,.wmu-showcase .wmu-guide p{text-align:left}
+.wmu-showcase .wmu-product-name{font:var(--type-body);font-weight:600}
+.wmu-showcase .wmu-shot .shot-cap{display:block;margin-top:8px;font:var(--type-small);color:var(--muted)}
+</style>
 </head>
 <body>
 
@@ -148,11 +196,15 @@
       <div class="thumb art-tile art-cozy" aria-hidden="true"><svg viewBox="0 0 240 148"><use href="#art-cozy"/></svg></div>
       <div class="proj-body">
         <h3 id="proj-wmu" data-vi="Why Members Are Unhappy">Why Members Are Unhappy</h3>
-        <dl class="prs">
-          <div><dt data-accent="a1" data-vi="VẤN ĐỀ">PROBLEM</dt><dd>Members of Cozy, a coworking business, grew less satisfied over one year, especially with the way complaints were handled.</dd></div>
-          <div><dt data-accent="a2" data-vi="GIẢI PHÁP">SOLUTION</dt><dd>A solution for each of the three root causes: Hear Them Out, a course for front-desk staff that combines a branching scenario with a software tutorial, plus an updated issue log; signs in the space and a first-day guide for members; and a Wi-Fi checklist.</dd></div>
-          <div><dt data-accent="a3" data-vi="MỤC TIÊU">GOAL</dt><dd>Raise member satisfaction to 4.0/5 within two quarters, with the complaint score rising from 2.7/5 to 3.8/5.</dd></div>
-        </dl>
+        <div class="proj-text">
+          <p>This concept project explores how Cozy, a coworking business, could improve member satisfaction by addressing three main problems: staff do not handle complaints effectively, customers do not always follow coworking-space rules, and staff respond inconsistently to Wi-Fi outages.</p>
+          <p>The project includes three solutions, combining training and non-training approaches:</p>
+          <ul>
+        <li><b>An online course</b> to help staff learn how to handle, record and follow up on complaints.</li>
+        <li><b>Staff support tools</b>: two job aids on complaint follow-up and Wi-Fi outage response.</li>
+        <li><b>Member support resources</b>: visible signs and labels and a short welcome guide to help members understand and follow shared-space rules.</li>
+          </ul>
+        </div>
       </div>
     </a>
 
@@ -160,11 +212,9 @@
       <div class="thumb art-tile art-delivery" aria-hidden="true"><svg viewBox="0 0 240 148"><use href="#art-delivery"/></svg></div>
       <div class="proj-body">
         <h3 id="proj-ds" data-vi="Giao hàng khi khách vắng nhà">Not-Home Delivery Stop</h3>
-        <dl class="prs">
-          <div><dt data-accent="a1" data-vi="VẤN ĐỀ">PROBLEM</dt><dd>Fewer than half of a parcel company’s stops where nobody answers end with the parcel delivered on the first attempt.</dd></div>
-          <div><dt data-accent="a2" data-vi="GIẢI PHÁP">SOLUTION</dt><dd>Not-Home Delivery Stop, a mobile module of seven short slides in which drivers practice four key actions, plus four job aids and two changes in operations.</dd></div>
-          <div><dt data-accent="a3" data-vi="MỤC TIÊU">GOAL</dt><dd>Raise first-attempt success at those stops from 45% to 65% within three months, with missing-parcel claims at 0.5% or less.</dd></div>
-        </dl>
+        <div class="proj-text">
+          <p>This concept project explores how a parcel company could deliver more parcels on the first attempt when nobody answers the door. Drivers often choose a place the handling code does not allow, or skip the call to the customer. The project has three solutions: a mobile module where drivers practice the four key actions at a stop, four job aids, and two changes in operations.</p>
+        </div>
       </div>
     </a>
   </div>
@@ -185,7 +235,7 @@
      Document buttons open the documents in the pop-up, and only there. The Credits button opens the page's
      <template class="credits"> in the same pop-up. -->
 <section class="page" data-page="portfolio/why-members-are-unhappy" data-title="Why Members Are Unhappy" hidden>
-  <article class="case">
+  <article class="case wmu-showcase">
     <div class="hero bg-t2">
       <div class="hero-head">
         <div class="hero-notch"><a class="back" href="#portfolio"><span class="arrow" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowLeft"/></svg></span><span data-vi="Tất cả dự án">All projects</span></a></div>
@@ -196,198 +246,80 @@
       </div>
       <div class="hero-art art-cozy" aria-hidden="true"><svg viewBox="46 53.5 148 41"><use href="#art-cozy" width="240" height="148"/></svg></div>
     </div>
-    <p class="sum">A <b>root-cause analysis</b> found three reasons why members of Cozy, a coworking business, were unhappy, and <b>a solution for each one</b>: a follow-up process and call practice for complaints, space rules members can see, and set steps for Wi-Fi outages. They are Hear Them Out, a <b>scenario-based course</b> for front-desk staff, with an updated issue log that gives every case a next step, an owner and a date; signs and a first-day guide that show members the space rules; and a Wi-Fi checklist that helps staff handle every outage the same way.</p>
+
+    <div class="wmu-intro">
+      <p class="sum">This concept project explores how Cozy, a coworking business, could improve member satisfaction by addressing three main problems: staff do not handle complaints effectively, customers do not always follow coworking-space rules, and staff respond inconsistently to Wi-Fi outages.</p>
+      <p class="sum wmu-summary-lead">The project includes three solutions, combining training and non-training approaches:</p>
+      <ul class="wmu-summary-list">
+        <li><b>An online course</b> to help staff learn how to handle, record and follow up on complaints.</li>
+        <li><b>Staff support tools</b>: two job aids on complaint follow-up and Wi-Fi outage response.</li>
+        <li><b>Member support resources</b>: visible signs and labels and a short welcome guide to help members understand and follow shared-space rules.</li>
+      </ul>
+    </div>
     <div class="cta-row">
-      <div class="slide-set" data-group data-pdf="work/why-members-are-unhappy/Why%20Members%20Are%20Unhappy%20Slides.pdf">
-        <button type="button" class="doc-btn overall-btn" data-image="assets/projects/wmu-slide-01.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem tổng quan">See the overall picture</span><img src="assets/projects/wmu-slide-01.webp" alt="Cover: Why Members Are Unhappy, three root causes behind falling satisfaction at Cozy, and a solution for each one" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-02.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-02.webp" alt="Executive summary: Cozy can win members back by fixing three root causes, each with its own solution" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-03.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-03.webp" alt="Problem: satisfaction fell from 4.1 to 3.2 in a year, and complaint handling now scores lowest" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-04.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-04.webp" alt="Goal: 4.0/5 overall and 3.8/5 for complaints, within two quarters" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-05.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-05.webp" alt="Method: six cells and one question show where each cause sits, in the work or in skill" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-06.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-06.webp" alt="Root cause 1 of 3: complaints slip because the log asks for no date or owner, and calls take practice" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-07.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-07.webp" alt="Root cause 2 of 3: members break space rules they cannot see, because Focus and Flex look the same" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-08.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-08.webp" alt="Root cause 3 of 3: each shift handles Wi-Fi outages its own way, and most wait for the cause before telling members" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-09.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-09.webp" alt="Solution: each root cause gets its own solution, made for the people who act on it" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-10.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-10.webp" alt="The course: Hear Them Out practices one complaint call and its follow-up, in about 20 minutes" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-11.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-11.webp" alt="Measuring: each solution has its own measure, and the quarterly survey checks them together" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-        <button type="button" data-image="assets/projects/wmu-slide-12.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY" hidden><img src="assets/projects/wmu-slide-12.webp" alt="Thank you, with links to the case study and the course" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
-      </div>
+      <a class="doc-btn overall-btn" href="https://docs.google.com/presentation/d/1niWH_bbKXd8m7Io00AhNFkpOtkMIYDDbL5GveIvgeAs/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem tổng quan">Project at a glance</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
       <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span data-vi="Học thử khoá học">Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
     </div>
-    <div class="summary">
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE</h3></div>
-        <ul><li>Front-desk staff at Cozy, a coworking business</li><li>20 to 30 minutes for learning in quiet periods, on a computer or a phone</li><li>Cozy’s members, for the signs and the first-day guide</li></ul>
-      </div>
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">RESPONSIBILITIES</h3></div>
-        <ul><li>Needs analysis</li><li>Action mapping</li><li>Branching scenarios</li><li>Storyboarding</li><li>Job aids</li><li>Visual design</li><li>Vibe-coded e-learning</li></ul>
-      </div>
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS</h3></div>
-        <ul><li>GitHub (code and version control)</li><li>Web languages (JavaScript, JSX, HTML, CSS)</li><li>Claude (Claude, Claude Code, Claude Design)</li><li>Gemini (voice and practice call)</li></ul>
-      </div>
+
+    <div class="summary" aria-label="Project snapshot">
+      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE &amp; SETTING</h3></div><ul><li>Front-desk staff and coworking members.</li><li>Shift-based work; learning time is short and interruptible.</li></ul></div>
+      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">CONTRIBUTION &amp; DELIVERABLES</h3></div><ul><li>Needs analysis, action mapping, storyboarding, and AI-assisted eLearning development.</li><li>Scenario-based eLearning, job aids, signage and a member onboarding guide.</li></ul></div>
+      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS USED</h3></div><ul><li>Gemini</li><li>Claude</li><li>GitHub</li><li>React and web technologies</li></ul></div>
     </div>
 
-    <section class="cs" data-kind="problem">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-alert"/></svg><h3 class="lab">PROBLEM</h3></div>
+    <section class="cs wmu-feature" data-kind="made">
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · THE SOLUTIONS</h3></div></div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.1 · Online Course</h4><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
+        <h5 class="wmu-product-name">Hear Them Out</h5>
+        <p>Hear Them Out is a 20-minute online course with two parts. Part 1 uses a branching scenario in the form of a simulated phone call to practice responding to an angry customer. Part 2 provides software training on recording the complaint.</p>
+        <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-call.webp" alt="Call with Sofia" loading="lazy" decoding="async"><span class="shot-cap">In Part 1, learners listen to Sofia and choose how to respond. Her reactions change depending on their choices.</span></button></div>
+        <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Reviewing the call" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-debrief.webp" alt="Reviewing the call" loading="lazy" decoding="async"><span class="shot-cap">After the call in Part 1, learners can review their choices and return to the mistake to try again.</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log.webp" alt="Cozy Desk" loading="lazy" decoding="async"><span class="shot-cap">In Part 2, learners practice recording the complaint using simulated software.</span></button></div>
       </div>
-      <p class="keyline">Cozy’s members were growing less satisfied, and they gave the way Cozy handles complaints the lowest score of all.</p>
-      <p>They felt <b>unheard</b> and, at times, even <b>treated unfairly</b>. Many of their complaints were <b>never followed up on or resolved</b>. <b>Three problems</b> came up the most:</p>
-      <ul class="issues" aria-label="The three problems"><li><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span>Complaint handling</span><span class="tag"><span class="sr-only">Source: </span>Issue log</span></li><li><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-focus"/></svg></span><span>Members breaking space rules in Focus and the kitchen</span><span class="tag"><span class="sr-only">Source: </span>Survey</span></li><li><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wifi"/></svg></span><span>Wi-Fi outages</span><span class="tag"><span class="sr-only">Source: </span>Survey</span></li></ul>
-      <figure class="pull"><div><blockquote><p>“We’ll look into it.”</p></blockquote><figcaption>A typical vague reply members heard whenever they called to complain</figcaption></div></figure>
-    </section>
-
-    <section class="cs" data-kind="goal">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg><h3 class="lab">GOAL</h3></div>
-      </div>
-      <p class="keyline">Given this, Cozy’s board set a goal to raise member satisfaction, especially the complaint score.</p>
-      <p>Specifically, within two quarters, overall satisfaction should rise from 3.2/5 to <b>4.0/5</b>, and the complaint score from 2.7/5 to <b>3.8/5</b>. Each week, managers check that <b>9 in 10 complaints</b> have a dated next step. Now, about half have a written next step.</p>
-      <div class="meters">
-        <div class="meter" style="--now:55%;--goal:75%;--mid:62.5%">
-          <div class="m-head"><span class="m-name">Overall member satisfaction</span></div>
-          <div class="m-bar" aria-hidden="true"><span class="m-now"></span><span class="m-gain"></span><span class="m-mid"></span><span class="m-goal"></span></div>
-          <div class="m-scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-          <ul class="m-keys"><li class="mk-now">Now <b>3.2/5</b></li><li class="mk-mid"><b>3.5/5</b> after the first quarter</li><li class="mk-goal">Target <b>4.0/5</b></li></ul>
-          <p class="m-how">Measured by Cozy’s quarterly member survey, from 1 (very dissatisfied) to 5 (very satisfied).</p>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.2 · Staff Support Tools</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="View job aids" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View job aids</span></button></div>
+        <p>Two job aids help staff handle complaint follow-ups and Wi-Fi outages.</p>
+        <div class="wmu-grid">
+          <div class="wmu-item"><h5 class="wmu-product-name">Complaint Follow-up Card</h5><p>Staff use this card after receiving a complaint to record what needs to be done, who will do it, and by when.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-log-card.webp" data-title="Complaint Follow-up Card" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log-card.webp" alt="Complaint Follow-up Card" loading="lazy" decoding="async"></button></div>
+          <div class="wmu-item"><h5 class="wmu-product-name">Wi-Fi Outage Checklist</h5><p>Staff use this checklist during Wi-Fi outages to notify customers, provide updates, and offer compensation.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-zoom="width" data-title="Wi-Fi Outage Checklist" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi Outage Checklist" loading="lazy" decoding="async"></button></div>
         </div>
       </div>
-      <div class="shots single">
-        <button type="button" class="shot shot-causes" data-embed data-image="assets/projects/wmu-causes.webp" data-title="Three causes and their solutions" data-kicker="WHY MEMBERS ARE UNHAPPY"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp" width="640" height="2544"><img src="assets/projects/wmu-causes.webp" alt="Overall satisfaction now 3.2/5. Three root causes, and a solution for each one. Row 1. Cells: Information + tools + knowledge. Cause: No follow-up process or call practice for complaints. How: Log changes, and the course Hear Them Out. Solution: A follow-up process and call practice for complaints. Row 2. Cells: Information. Cause: Space rules members could not see. How: Signs in the space, and Cozy in 60 seconds. Solution: Space rules members can see. Row 3. Cells: Information + tools. Cause: No set steps for Wi-Fi outages. How: The Wi-Fi Down card, and an automatic switch to the backup line. Solution: Set steps for Wi-Fi outages. Target within two quarters: 4.0/5 overall, and 3.8/5 for how Cozy handles complaints." width="1440" height="1200" loading="lazy" decoding="async"></picture><span class="shot-cap">The overall picture: each root cause, its cells in the BEM and what Cozy changes to fix it.</span></button>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.3 · Member Support Resources</h4></div>
+        <p>These resources help customers notice and follow the rules at Cozy's shared spaces.</p>
+        <div class="wmu-item"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5><p>They use these signs and labels to check the rules of the coworking space and how to use the shared kitchen.</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item wmu-guide">
+          <div class="wmu-guide-text"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><p>New customers receive this quick guide on their first day to help them understand the rules.</p></div>
+          <div class="wmu-guide-phone">
+            <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button>
+            <iframe class="wmu-phone-doc" src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html?phone" title="Cozy in 60 Seconds, the guide on a phone" loading="lazy"></iframe>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="cs" data-kind="problem">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">FINDING THE ROOT CAUSES</h3></div>
-      </div>
-      <p class="keyline">With the Behavior Engineering Model (BEM), I found three root causes:</p>
-      <ul><li>No follow-up process or call practice for complaints</li><li>Space rules members could not see</li><li>No set steps for Wi-Fi outages</li></ul>
-      <div class="method my-note"><div><div class="lab">HOW I SORTED THE CAUSES</div><p>I sorted each cause into the BEM’s <b>six cells</b>. For each cause, I asked <b>Mager and Pipe’s question</b>: could people do it if they had to? If so, the fix is in the work around them. If not, <b>practice</b> helps. The evidence came from survey comments, the issue and outage logs, interviews with each shift, a visit to one space and public sources.</p></div><div class="sixbox" aria-label="The six cells of the BEM"><span class="sb-h">Environment</span><span class="sb-c">Information</span><span class="sb-c">Tools</span><span class="sb-c">Incentives</span><span class="sb-h">Person</span><span class="sb-c">Knowledge</span><span class="sb-c">Capacity</span><span class="sb-c">Motives</span></div></div>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span class="fold-name">No follow-up process or call practice for complaints</span><span class="row-tag"><span class="sixmini" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></span><span class="tag">INFORMATION + TOOLS + KNOWLEDGE</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>The log asked for <b>no follow-up date or owner</b>, and open cases passed between shifts <b>by word of mouth</b>. On calls, staff <b>explained the rules first</b>. Calming an upset member <b>takes practice</b>.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-focus"/></svg></span><span class="fold-name">Space rules members could not see</span><span class="row-tag"><span class="sixmini" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="tag">INFORMATION</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Focus and Flex, the zone for calls, <b>looked the same</b>, and the rules <b>sat in the handbook</b>. Members could follow the rules, so they need to <b>see them where they work</b>.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wifi"/></svg></span><span class="fold-name">No set steps for Wi-Fi outages</span><span class="row-tag"><span class="sixmini" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="tag">INFORMATION + TOOLS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Each shift handled an outage <b>in its own order</b>, and most <b>waited for the cause</b> before telling members. Staff could do each step, but outages are <b>rare and stressful</b>.</p></div>
-        </details>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="View case study" data-kicker="PERFORMANCE ANALYSIS"><span class="doc-ico" aria-hidden="true"></span><span>View case study</span></button></div>
+      <p>The analysis identified three root causes of member dissatisfaction: a lack of complaint-handling practice and follow-up procedures, unclear shared-space rules, and inconsistent procedures for Wi-Fi outages. A solution was proposed for each cause based on whether people needed more practice or better support in their daily work.</p>
+      <div class="shots single"><button type="button" class="shot shot-causes wmu-shot" data-image="assets/projects/wmu-causes.webp" data-title="Root causes and solutions" data-kicker="PERFORMANCE ANALYSIS"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp"><img src="assets/projects/wmu-causes.webp" alt="Three root causes mapped to Behavior Engineering Model categories and proposed interventions. Figures represent concept-project targets, not measured results." loading="lazy" decoding="async"></picture></button></div>
+    </section>
+
+    <section class="cs" data-kind="made">
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
+      <p>The course was planned through a step-by-step process, starting with an action map to identify what staff need to practice, followed by a storyboard to develop the conversations and interactions, and finally a design document to define how the course works and how learning is evaluated.</p>
+      <div class="wmu-id-grid">
+        <div class="wmu-item wmu-id-map"><div class="wmu-heading"><h4>Action Map</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Diagrams.html#action-map" data-title="Diagrams" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View diagrams</span></button></div><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action Map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/wmu-action-map.webp" alt="Action Map" width="1376" height="4300" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item"><div class="wmu-heading"><h4>Text-Based Storyboard</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="View storyboard" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View storyboard</span></button></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" width="1440" height="900" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item"><div class="wmu-heading"><h4>Design Document</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="View document" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View document</span></button></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-design-doc.webp" data-title="Design document" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/wmu-design-doc.webp" alt="Design document: the evaluation plan, with its table of the four levels" width="1440" height="900" loading="lazy" decoding="async"></button></div>
       </div>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">SOLUTION</h3></div>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="View style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
+      <div class="wmu-item"><div class="wmu-heading"><h4>Visual Style Guide</h4></div><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-style-guide.webp" data-title="Visual Style Guide" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-style-guide.webp" alt="Visual Style Guide" loading="lazy" decoding="async"></button></div>
+      <div class="wmu-subsection"><div class="wmu-heading"><h4>Refining the Interface</h4></div><p>I made a small adjustment to the dialogue boxes to help Sofia's words stand out more clearly.</p>
+        <div class="shots pair"><div class="wmu-item"><h5 class="wmu-product-name">Before</h5><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call-before.webp" data-title="Before: Dialogue in dark bubbles" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-call-before.webp" alt="Before: Dialogue in dark bubbles" loading="lazy" decoding="async"></button></div><div class="wmu-item"><h5 class="wmu-product-name">After</h5><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="After: Dialogue on a light background" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-call.webp" alt="After: Dialogue on a light background" loading="lazy" decoding="async"></button></div></div>
       </div>
-      <p class="keyline">I matched each root cause with a solution:</p>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span class="fold-name">A follow-up process and call practice for complaints</span><span class="row-tag"><span class="tag">FOR FRONT-DESK STAFF AND MANAGERS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p><b>Hear Them Out</b> trains staff to <b>handle a complaint call</b>. Managers make <b>the follow-up date and the owner required</b> in the log, with a reminder and <b>a check at each shift change</b>.</p><div class="tile-pair"><button type="button" class="tile-thumb" data-image="assets/projects/wmu-call.webp" data-title="Call practice: Hear Them Out" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The call with Sofia in Hear Them Out, at its first decision"><img src="assets/projects/wmu-call-thumb.webp" alt="The call with Sofia in Hear Them Out, at its first decision" width="800" height="600" loading="lazy" decoding="async"></button><button type="button" class="tile-thumb" data-image="assets/projects/wmu-log-card.webp" data-title="Follow-up process: the log card" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The log card, a job aid from the course"><img src="assets/projects/wmu-log-card-thumb.webp" alt="The log card, a job aid from the course" width="728" height="546" loading="lazy" decoding="async" style="object-position:50% 0%"></button></div></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-focus"/></svg></span><span class="fold-name">Space rules members can see</span><span class="row-tag"><span class="tag">FOR MEMBERS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p><b>A sign, zone tape and kitchen labels</b>, and <b>Cozy in 60 seconds</b>, eight short screens that show a new member the same rules.</p><button type="button" class="tile-thumb" data-image="assets/projects/wmu-signs.webp" data-title="Space rules members can see" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The Focus sign, the zone bands and the kitchen labels"><img src="assets/projects/wmu-signs-thumb.webp" alt="The Focus sign, the zone bands and the kitchen labels" width="800" height="600" loading="lazy" decoding="async" style="object-position:0% 0%"></button></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wifi"/></svg></span><span class="fold-name">Set steps for Wi-Fi outages</span><span class="row-tag"><span class="tag">FOR FRONT-DESK STAFF AND OPERATIONS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p>A one-page checklist: tell members within <b>10 minutes</b>, send an update every <b>15 minutes</b> and give everyone <b>the same compensation</b>. The backup line also <b>switches on by itself</b>.</p><button type="button" class="tile-thumb" data-image="assets/projects/wmu-wifi-card.webp" data-title="Set steps for Wi-Fi outages" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The Wi-Fi Down card"><img src="assets/projects/wmu-wifi-card-thumb.webp" alt="The Wi-Fi Down card" width="800" height="600" loading="lazy" decoding="async" style="object-position:50% 0%"></button></div>
-        </details>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-headphones"/></svg><h3 class="lab">COURSE: HEAR THEM OUT</h3></div>
-      </div>
-      <p class="keyline">With action mapping, I chose five actions that resolve a complaint, and Hear Them Out practices all five in one call and its follow-up.</p>
-      <p>Sofia, a member, calls because another member took <b>a half-hour call next to her in Focus</b>, two weeks after she reported calls there. The call follows <b>HEARD</b>, a five-step way of handling complaints, with <b>one decision for each step</b>. Son, a guide, describes <b>her mood after each reply</b>, because on the phone the learner cannot see her face.</p>
-      <p>Following <b>Merrill’s first principles</b> and <b>Knowles’s andragogy</b>, the course starts with a call from the job and leaves the rules for later.</p>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="fold-name">Action map</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="shots single">
-              <button type="button" class="shot" data-image="assets/projects/wmu-action-map.webp" data-title="Action map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="The action map of Hear Them Out, from the goal to the five actions." width="1376" height="4300" style="--shape:1376 / 4300" loading="lazy" decoding="async"></button>
-            </div>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">Jane, the persona</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="persona"><div class="pe-card"><div class="pe-who"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-member"/></svg><span><b>Jane, the persona</b><span>Based on the shift interviews and the issue log</span></span></div><ul><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-member"/></svg><span>Three years at Cozy, and knows most members by name</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-alarm"/></svg><span>Studies in the quiet hour after lunch and is often interrupted</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg><span>Uses the front-desk computer or her phone</span></li></ul></div><div class="pe-arrow" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowRight"/></svg></div><div class="pe-card pe-so"><div class="lab">SO THE COURSE</div><ul><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span>Each part takes 15 minutes or less, about 20 minutes in all</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span>Progress is saved after every step</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span>It works on a computer and on a phone</span></li></ul></div></div>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">HEARD, one decision for each step</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <ol class="heard" aria-label="The five steps of HEARD"><li><span class="h-l" aria-hidden="true">H</span><b>Hear</b><span>Let her tell it, and let her finish</span></li><li><span class="h-l" aria-hidden="true">E</span><b>Empathize</b><span>Name the feeling and say her need back</span></li><li><span class="h-l" aria-hidden="true">A</span><b>Apologize</b><span>Say what Cozy got wrong, and keep names private</span></li><li><span class="h-l" aria-hidden="true">R</span><b>Resolve</b><span>Agree on one next step, with an owner and a day</span></li><li><span class="h-l" aria-hidden="true">D</span><b>Diagnose</b><span>Keep the case open until she says it worked</span></li></ol>
-            <p class="note src-note">HEARD is a service recovery technique taught by the <a href="https://www.landscapemanagement.net/?p=72027" target="_blank" rel="noopener">Disney Institute</a>.</p>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">Two parts of the course</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="flow" role="group" aria-label="The learner’s path"><ol class="f-main"><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg><span><b>Part 1, the call.</b> Five decisions, one for each step of HEARD</span></li></ol><div class="f-lanes"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><div class="f-lane f-wrong"><div class="lab">IF A DECISION WENT WRONG</div><ol><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-calendar"/></svg><span>A week later, Sofia scores Cozy in the survey</span></li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-rewind"/></svg><span>A debrief marks each decision, and the learner rewinds to the first one that went wrong</span></li></ol><p class="f-step f-alt"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-hangup"/></svg><span>If the learner hangs up on Sofia twice, the call starts again.</span></p></div><div class="f-lane f-right"><div class="lab">IF ALL FIVE WENT RIGHT</div><p class="f-go">The learner moves on to <b>Part 2</b>.</p><ol><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg><span>The learner logs the case in Cozy Desk from the call note</span></li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-forward"/></svg><span>The course moves ahead to the call back on the promised day</span></li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-star"/></svg><span>Sofia scores Cozy <b>5/5</b></span></li></ol></div><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></div><ol class="f-main"><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><span>After the course, the learner can <b>practice more</b> if they want, in three ways: a new call, a private talk and a log entry to write</span></li></ol></div>
-          </div>
-        </details>
-        <details class="fold" open>
-          <summary><span class="fold-name">Screens from the course</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="shots">
-              <button type="button" class="shot" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-800.webp" alt="Decision 1 of the call: Sofia's phone, her opening lines, and three replies to choose from, with Son's guide bar." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">The call, at one of its five decisions</span></button>
-              <button type="button" class="shot" data-image="assets/projects/wmu-log.webp" data-title="Log in Cozy Desk" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log-800.webp" alt="The log entry in Cozy Desk, filled in from the learner's call note." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Part 2, logging the case from the note</span></button>
-              <button type="button" class="shot" data-image="assets/projects/wmu-debrief.webp" data-title="Debrief" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief-800.webp" alt="The debrief after a weak choice, with a button to rewind to that decision." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">The debrief after a call that went wrong</span></button>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">STORYBOARD &amp; VISUAL DESIGN</h3></div>
-      </div>
-      <p class="keyline">I wrote the lines and screens in a text-based storyboard first, then designed the look of the course and the Cozy brand.</p>
-      <p>I began with <b>a mood board</b> of coworking spaces, phone call screens and front-desk software, since the course happens on <b>a phone</b> and <b>a desk computer</b>. I then set the look in <b>a style guide</b>: a dark ground, light paper boxes, an amber lamp color and <b>faces with a word for each mood</b>. Next, I made <b>mockups of the 16 screens</b> and <b>a clickable prototype</b> with <b>five decisions, one for each step of HEARD</b>, and refined them after the first round.</p>
-      <div class="shots single">
-        <button type="button" class="shot" data-image="assets/projects/wmu-storyboard.webp" data-title="Storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="A page of the storyboard for decision 1 of the call." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">Storyboard: decision 1 of the call, with each option, Sofia’s reply and Son’s line.</span></button>
-      </div>
-      <div class="shots pair">
-        <button type="button" class="shot" data-image="assets/projects/wmu-call-before.webp" data-title="Call with Sofia, before" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-before.webp" alt="The call screen in the first design, with Sofia's lines in dark bubbles." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">Before: Sofia’s lines in dark bubbles.</span></button>
-        <button type="button" class="shot" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia, after" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Decision 1 of the call: Sofia's phone, her opening lines, and three replies to choose from, with Son's guide bar." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">After: her lines on light paper.</span></button>
-      </div>
-      <div class="shots single">
-        <button type="button" class="shot" data-image="assets/projects/wmu-style-guide.webp" data-title="Style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-style-guide.webp" alt="Twelve color cards from the style guide, from the night ground, the paper and the lamp to the four zones and the feedback colors, each with its value and role, beside sixteen of the course’s icons." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">Style guide: the colors, each with its value and role, and some of the icons.</span></button>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg><h3 class="lab">DEVELOPMENT</h3></div>
-      </div>
-      <p class="keyline">I built Hear Them Out as a web app, so it runs in a browser on a computer or a phone.</p>
-      <p>The course logic works like an <b>Articulate Storyline</b> project, with <b>states, variables and triggers</b>. Each step of the course is a state, variables keep the learner’s choices, which decide the score Sofia gives Cozy in the survey, and triggers move the learner to the next step.</p>
-      <p>In code, React draws the screens, XState runs these states and triggers, Zod checks the content and Motion runs the animations. Sofia’s lines are <b>synthetic speech</b>, also shown on screen, and in a <b>practice call</b> after the course, an AI model plays Omar, a member. <b>Browser tests</b> run through the course on a desktop, a laptop and a phone, to make sure it works smoothly on each.</p>
-    </section>
-
-    <section class="cs" data-kind="goal">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-thought"/></svg><h3 class="lab">RESULTS &amp; TAKEAWAYS</h3></div>
-      </div>
-      <p class="keyline">I will know the solutions work when the member survey and the issue log show it.</p>
-      <div class="measures"><table aria-label="How each solution will be measured"><tr><th scope="col">Solution</th><th scope="col">Measure</th><th scope="col">When</th></tr><tr><th scope="row"><b>Follow-up process and call practice: the course</b></th><td data-label="Measure">First-try results for each step of HEARD, to show which step is hardest</td><td data-label="When">In the course</td></tr><tr><th scope="row"><b>Follow-up process and call practice: the log</b></th><td data-label="Measure">9 in 10 complaints have a dated next step, and the member hears back by that date</td><td data-label="When">Every week, in the log</td></tr><tr><th scope="row"><b>Space rules members can see</b></th><td data-label="Measure">Complaints about the shared space per week, by zone and for the kitchen</td><td data-label="When">Every week</td></tr><tr><th scope="row"><b>Set steps for Wi-Fi outages</b></th><td data-label="Measure">Minutes to the first notice, and the same compensation on every shift, from the outage log</td><td data-label="When">Every outage</td></tr><tr><th scope="row"><b>All three solutions</b></th><td data-label="Measure">The complaint score: 3.2/5, then 3.8/5. Overall satisfaction: 3.5/5, then 4.0/5</td><td data-label="When">After each quarter, in the member survey</td></tr></table></div>
-      <p>If the log reaches 9 in 10 but the complaint score stays at 3.2/5, staff are following up on time, so the next question is whether the options they offer meet members’ needs.</p>
-      <p>The course measures Kirkpatrick’s levels 1 and 2, and the issue log and the member survey measure levels 3 and 4.</p>
-      <p>I had put a lot of time and effort into this project, and it taught me many lessons.</p>
-      <ul class="takeaways"><li><b>Plan slow, build fast.</b> Planning every line and screen before building felt slow at first, but it saved a lot of time later, when I had to change things.</li><li><b>Plan for the unplanned.</b> However carefully I planned, small issues still came up that I only found after building the prototype, so I now leave buffer time to fix them.</li><li><b>Go beyond drag and drop.</b> Artificial intelligence is a great assistant. With it, I could build a voiced phone call and an open practice call, things that traditional drag-and-drop authoring tools make hard.</li></ul>
     </section>
 
     <section class="cs" data-kind="docs">
@@ -396,7 +328,7 @@
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span>Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-        <a class="doc-btn" href="work/why-members-are-unhappy/Why%20Members%20Are%20Unhappy%20Slides.pdf" download><span class="doc-ico" aria-hidden="true"></span><span>Slides (PDF)</span></a>
+        <a class="doc-btn" href="https://docs.google.com/presentation/d/1niWH_bbKXd8m7Io00AhNFkpOtkMIYDDbL5GveIvgeAs/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span class="doc-ico" aria-hidden="true"></span><span>Slides</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
         <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="Case study" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Case study</span></button>
         <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="Storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Storyboard</span></button>
         <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Design document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Design document</span></button>
@@ -415,11 +347,12 @@
         </div>
       </template>
     </section>
+
   </article>
 </section>
 
 <section class="page" data-page="portfolio/delivery-scenario" data-title="Not-Home Delivery Stop" hidden>
-  <article class="case">
+  <article class="case wmu-showcase">
     <div class="hero bg-t3">
       <div class="hero-head">
         <div class="hero-notch"><a class="back" href="#portfolio"><span class="arrow" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowLeft"/></svg></span><span data-vi="Tất cả dự án">All projects</span></a></div>
@@ -430,154 +363,83 @@
       </div>
       <div class="hero-art art-delivery" aria-hidden="true"><svg viewBox="52 25 136 98"><use href="#art-delivery" width="240" height="148"/></svg></div>
     </div>
-    <p class="sum">Discover Not-Home Delivery Stop, a <b>mobile module</b> where drivers practice the four actions an <b>action map</b> showed they need when nobody answers the door. Besides the module, other support tools help drivers deliver more parcels on the first attempt, so customers get them when they expect, with no rise in missing parcels: four job aids (to check the steps, the handling codes, the safe-place rules and what to say on a call) and two changes in operations (the handling code and stop notes on the arrival screen, and a scorecard that counts a neighbor or a pickup point as a success).</p>
+    <div class="wmu-intro">
+      <p class="sum">This concept project explores how a parcel company could deliver more parcels on the first attempt when nobody answers the door. Drivers often choose a place the handling code does not allow, or skip the call to the customer.</p>
+      <p class="sum wmu-summary-lead">The project includes three solutions, combining training and non-training approaches:</p>
+      <ul class="wmu-summary-list">
+        <li><b>A mobile module</b> where drivers practice the four key actions at a stop.</li>
+        <li><b>Job aids</b>: four cards for the steps, handling codes, safe places and calls.</li>
+        <li><b>Two operations changes</b>: stop notes on the arrival screen and a scorecard that counts neighbors and pickup points.</li>
+      </ul>
+    </div>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener"><span data-vi="Học thử module">Try the module</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
       <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html#action-map" data-title="Diagrams" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem action map">See the action map</span></button>
     </div>
-    <div class="summary">
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE</h3></div>
-        <ul><li>City-route drivers at a parcel company</li><li>They use the module on a phone, outdoors, between stops</li></ul>
-      </div>
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">RESPONSIBILITIES</h3></div>
-        <ul><li>Action mapping</li><li>Branching scenarios</li><li>Job aids</li><li>Visual design</li><li>Vibe-coded e-learning</li><li>LMS · SCORM</li></ul>
-      </div>
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS</h3></div>
-        <ul><li>GitHub (code and SCORM builds)</li><li>Web languages (JavaScript, JSX, HTML, CSS)</li><li>Piper (voices)</li><li>Claude (Claude, Claude Code)</li><li>Gemini (practice call)</li></ul>
-      </div>
+
+    <div class="summary" aria-label="Project snapshot">
+      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE &amp; SETTING</h3></div><ul><li>City-route drivers at a parcel company.</li><li>They use the module on a phone, outdoors, between stops.</li></ul></div>
+      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">CONTRIBUTION &amp; DELIVERABLES</h3></div><ul><li>Action mapping, branching scenarios, visual design and AI-assisted eLearning development.</li><li>A mobile module with a SCORM package, four job aids and two operations changes.</li></ul></div>
+      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS USED</h3></div><ul><li>Claude</li><li>Gemini</li><li>Piper (voices)</li><li>GitHub</li><li>React and web technologies</li></ul></div>
     </div>
 
+    <section class="cs wmu-feature" data-kind="made">
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · THE SOLUTIONS</h3></div></div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.1 · Mobile Module</h4><a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener">Try the module <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
+        <h5 class="wmu-product-name">Not-Home Delivery Stop</h5>
+        <p>Not-Home Delivery Stop is a module of seven short slides, made for a phone. Drivers practice four actions: follow the steps in order, choose an allowed option, agree on an option by phone, and leave the parcel in a safe place. Slide 7 is a branching scenario with two stops. A driver passes with 80 out of 100 and no broken rule on that slide.</p>
+        <p>The module is a web app. It also runs in a learning management system (LMS) as a SCORM 1.2 package, which I tested in SCORM Cloud.</p>
+        <div class="shots"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-sequence.webp" data-title="Put the steps in order" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-sequence-800.webp" alt="Slide 1: the six steps of a not-home stop, to drag into order." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 1: drivers put the steps in order.</span></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-call.webp" data-title="Take the call" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-call-800.webp" alt="Slide 4: the phone call with Ms. Rivera, with captions and a Play button on each line." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 4: drivers take a phone call with captions.</span></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-safe-place.webp" data-title="Find the safe place" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-safe-place-800.webp" alt="Slide 6: a drawing of a house with numbered spots to choose the safe place." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 6: drivers choose the safe place.</span></button></div>
+      </div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.2 · Job Aids</h4></div>
+        <p>Four cards help drivers with what is hard to remember: the steps, the handling codes, the safe-place rules and what to say on a call. Drivers open them on slide 2, and again from any later slide.</p>
+        <button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/ds-job-aid.webp" data-title="Job aids" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-job-aid-thumb.webp" alt="The Sequence card, one of the four job aids." width="764" height="573" loading="lazy" decoding="async"><span class="shot-cap">The Sequence card, one of the four job aids.</span></button>
+      </div>
+      <div class="wmu-subsection">
+        <div class="wmu-heading"><h4>2.3 · Changes in Operations</h4></div>
+        <p>Two barriers come from the work itself, so training cannot fix them. The arrival screen shows the handling code and the stop notes. The scorecard counts a neighbor or a pickup point as a first-attempt success, so drivers do not skip the call to protect their stop rate.</p>
+      </div>
+    </section>
+
     <section class="cs" data-kind="problem">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-alert"/></svg><h3 class="lab">PROBLEM</h3></div>
-      </div>
-      <p class="keyline">At stops where nobody answers the door, too many parcels are not delivered on the first attempt.</p>
-      <p>When nobody answers the door, the driver decides where the parcel goes: a safe place, a neighbor or a pickup point. The choice depends on the handling code, the stop note and the customer’s answer on the phone, so it is <b>easy to get wrong</b>, and a wrong one means another trip or a <b>missing parcel</b>. Stop data shows two patterns: more than half of these parcels go back to the depot, often without a call to the customer, and some parcels that are left sit where people on the street can see them.</p>
-      <figure class="codes"><figcaption class="lab">WHERE EACH HANDLING CODE LETS A PARCEL GO</figcaption><table><tr><th scope="col"><span class="sr-only">Handling code</span></th><th scope="col"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-house"/></svg><span>Safe place at the house</span></th><th scope="col"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><span>Neighbor</span></th><th scope="col"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-store"/></svg><span>Pickup point</span></th></tr><tr><th scope="row"><b>STD</b><span>Standard parcel</span></th><td class="yes" data-label="Safe place at the house"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span class="sr-only">Yes. </span><span>With a stop note or the customer’s OK</span></td><td class="yes" data-label="Neighbor"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span class="sr-only">Yes. </span><span>Allowed</span></td><td class="yes" data-label="Pickup point"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span class="sr-only">Yes. </span><span>Allowed</span></td></tr><tr><th scope="row"><b>SIG</b><span>Needs a signature</span></th><td class="no" data-label="Safe place at the house"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-close"/></svg><span class="sr-only">No. </span><span>Not allowed</span></td><td class="yes" data-label="Neighbor"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span class="sr-only">Yes. </span><span>A neighbor who signs, with the customer’s OK</span></td><td class="yes" data-label="Pickup point"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span class="sr-only">Yes. </span><span>Allowed</span></td></tr><tr><th scope="row"><b>AGE</b><span>Age-restricted</span></th><td class="no" data-label="Safe place at the house"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-close"/></svg><span class="sr-only">No. </span><span>Not allowed</span></td><td class="no" data-label="Neighbor"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-close"/></svg><span class="sr-only">No. </span><span>Not allowed</span></td><td class="yes" data-label="Pickup point"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span class="sr-only">Yes. </span><span>The customer shows photo ID</span></td></tr></table></figure>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div></div>
+      <p>When nobody answers the door, the driver decides where the parcel goes: a safe place, a neighbor or a pickup point. The choice depends on the handling code, the stop note and what the customer says on the phone, so it is easy to get wrong. Fewer than half of these parcels are delivered on the first attempt. More than half go back to the depot, often without a call to the customer, and some parcels that are left can be seen from the street.</p>
+      <p>The company wants first-attempt success at these stops to rise from 45% to 65% within three months, with claims for missing parcels at 0.5% or less.</p>
+      <p>Action mapping found seven barriers behind the four actions, five for training and two for operations. Training helps with knowledge and skill. Notes that are hard to find, or a scorecard that rewards skipping the call, need a change in the work.</p>
+      <ul>
+        <li><b>Follow the steps in order:</b> some drivers skip the call to protect their stop rate, and some are unsure of the order of the six steps.</li>
+        <li><b>Choose an allowed option:</b> drivers are unsure what SIG and AGE parcels allow, and stop notes are hard to find.</li>
+        <li><b>Agree on an option by phone:</b> some drivers agree to requests the rules do not allow, and their calls drift from the point.</li>
+        <li><b>Leave the parcel in a safe place:</b> drivers misjudge whether a spot is hidden, and their photos miss the house number.</li>
+      </ul>
     </section>
 
-    <section class="cs" data-kind="goal">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg><h3 class="lab">GOAL</h3></div>
-      </div>
-      <p class="keyline">Given this, the company set a goal to deliver more of these parcels on the first attempt, without more missing parcels.</p>
-      <p>Specifically, within three months, first-attempt success at not-home stops should rise from 45% to <b>65%</b>, while claims for missing parcels stay at <b>0.5% or less</b> of those stops.</p>
-      <div class="meters"><div class="meter" style="--now:45.0%;--goal:65.0%"><div class="m-head"><span class="m-name">First-attempt success at not-home stops</span></div><div class="m-bar" aria-hidden="true"><span class="m-now"></span><span class="m-gain"></span><span class="m-goal"></span></div><div class="m-scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><ul class="m-keys"><li class="mk-now">Now <b>45%</b></li><li class="mk-goal">Target <b>65%</b> within three months</li></ul><p class="m-how">The share of not-home stops where the parcel reaches an allowed place on the first visit.</p></div></div>
-    </section>
-
-    <section class="cs" data-kind="problem">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">FINDING THE ROOT CAUSES</h3></div>
-      </div>
-      <p class="keyline">With action mapping, I found seven barriers (five for training and two for operations) behind four key actions:</p>
-      <ul><li>Follow the steps in order</li><li>Choose an allowed option</li><li>Agree on an option by phone</li><li>Leave the parcel in a safe place</li></ul>
-      <div class="method my-note"><div><div class="lab">HOW I SORTED THE BARRIERS</div><p>Cathy Moore sorts barriers into environment, knowledge, skill and motivation. Training helps with knowledge and skill. Stop notes that are hard to find, or a scorecard that rewards skipping the call, need a change in the work.</p></div><div class="split" role="img" aria-label="7 barriers: 5 for training, 2 for operations"><span class="lab" aria-hidden="true">7 BARRIERS</span><span class="sp-bar" aria-hidden="true"><span class="sp-train"><i></i><i></i><i></i><i></i><i></i><em>Training</em></span><span><i></i><i></i><em>Operations</em></span></span></div></div>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-route"/></svg></span><span class="fold-name">Follow the steps in order</span><span class="row-tag"><span class="tag">MOTIVATION + KNOWLEDGE</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Some drivers skip the call to protect their stop rate on the scorecard, and some are unsure of the order of the six steps.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-tag"/></svg></span><span class="fold-name">Choose an allowed option</span><span class="row-tag"><span class="tag">KNOWLEDGE + ENVIRONMENT</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Drivers are unsure what SIG and AGE parcels allow, and stop notes are hard to find.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span class="fold-name">Agree on an option by phone</span><span class="row-tag"><span class="tag">SKILL</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Some drivers agree to requests the rules do not allow, and their calls drift from the point.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-camera"/></svg></span><span class="fold-name">Leave the parcel in a safe place</span><span class="row-tag"><span class="tag">SKILL + KNOWLEDGE</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Drivers misjudge whether a spot is hidden, and their photos miss the house number.</p></div>
-        </details>
+    <section class="cs" data-kind="made">
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
+      <p>I planned the module in two steps. An action map shows the four actions drivers need and the barriers behind each one. A branching map shows where each choice on slide 7 leads. The seven slides practice the actions in order.</p>
+      <div class="wmu-item"><div class="wmu-heading"><h4>Seven Slides</h4></div><ol class="slides" aria-label="The seven slides"><li><span class="sl-n">1</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-route"/></svg><b>Put the steps in order</b><span class="sl-type">Ordering</span><span class="sl-pts">10 points</span></li><li class="sl-free"><span class="sl-n">2</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><b>Open the job aids</b><span class="sl-type">Cards</span><span class="sl-pts">no points</span></li><li><span class="sl-n">3</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-parcel"/></svg><b>Sort the parcels</b><span class="sl-type">Sorting</span><span class="sl-pts">20 points</span></li><li><span class="sl-n">4</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg><b>Take the call</b><span class="sl-type">Call with voices</span><span class="sl-pts">20 points</span></li><li class="sl-free"><span class="sl-n">5</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-chat"/></svg><b>Write the call</b><span class="sl-type">Typed call</span><span class="sl-pts">no points</span></li><li><span class="sl-n">6</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-house"/></svg><b>Find the safe place</b><span class="sl-type">Picture</span><span class="sl-pts">10 points</span></li><li><span class="sl-n">7</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-branch"/></svg><b>Handle two stops</b><span class="sl-type">Branching scenario</span><span class="sl-pts">40 points</span></li><li class="sl-end"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-star"/></svg><b>Results</b><span class="sl-type">80/100 to pass</span></li></ol></div>
+      <div class="wmu-grid">
+        <div class="wmu-item"><div class="wmu-heading"><h4>Action Map</h4><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html#action-map" data-title="Diagrams" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View diagrams</span></button></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-action-map.webp" data-title="Action Map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-action-map.webp" alt="The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information." width="1376" height="4078" loading="lazy" decoding="async"></button></div>
+                <div class="wmu-item"><div class="wmu-heading"><h4>Branching Map</h4></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-branching.webp" data-title="Branching map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-branching-thumb.webp" alt="The branching map of slide 7, with its two stops and where each choice leads." width="808" height="1408" loading="lazy" decoding="async"></button></div>
       </div>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">SOLUTION</h3></div>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
+      <div class="wmu-item wmu-guide">
+        <div class="wmu-guide-text">
+          <div class="wmu-heading"><h4>Visual Style Guide</h4></div>
+          <p>I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:</p>
+          <ul class="wmu-list">
+            <li><b>Readable on the street:</b> text of 16px or more, 7:1 contrast for body text and 44px controls.</li>
+            <li><b>One thing per screen.</b></li>
+            <li><b>Meaning never by color alone.</b></li>
+          </ul>
+        </div>
+        <div class="wmu-guide-phone"><button type="button" class="shot wmu-shot" data-image="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" data-title="Screen anatomy" data-kicker="VISUAL DESIGN"><img src="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" alt="A slide of the module on a phone 360px wide, with its three zones numbered: the top bar, the task zone and the action bar." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">The three zones of a slide: the top bar, the task zone and the action bar.</span></button></div>
       </div>
-      <p class="keyline">I matched the seven barriers with a solution in three parts:</p>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg></span><span class="fold-name">Practice for the four actions</span><span class="row-tag"><span class="tag">FOR DRIVERS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p><b>Not-Home Delivery Stop</b>: seven slides on a phone, with one question per screen. Six practice the four actions, and one opens the job aids.</p><button type="button" class="tile-thumb" data-image="assets/projects/ds-screen.webp" data-title="Practice for the four actions" data-kicker="NOT-HOME DELIVERY STOP" aria-label="Enlarge: A slide of the module, with its parts numbered"><img src="assets/projects/ds-screen-thumb.webp" alt="A slide of the module, with its parts numbered" width="808" height="606" loading="lazy" decoding="async" style="object-position:50% 0%"></button></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg></span><span class="fold-name">Job aids for what is hard to remember</span><span class="row-tag"><span class="tag">FOR DRIVERS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p>The Sequence, Handling codes, Safe place and Call moves cards. Drivers open them on slide 2, and again from any later slide.</p><button type="button" class="tile-thumb" data-image="assets/projects/ds-job-aid.webp" data-title="Job aids for what is hard to remember" data-kicker="NOT-HOME DELIVERY STOP" aria-label="Enlarge: The Sequence card, a job aid"><img src="assets/projects/ds-job-aid-thumb.webp" alt="The Sequence card, a job aid" width="764" height="573" loading="lazy" decoding="async" style="object-position:50% 0%"></button></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-layout"/></svg></span><span class="fold-name">Two changes in operations for barriers in the work itself</span><span class="row-tag"><span class="tag">FOR OPERATIONS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>The arrival screen shows the handling code and the stop notes, and the scorecard counts a neighbor or a pickup point as a first-attempt success.</p></div>
-        </details>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg><h3 class="lab">MODULE: NOT-HOME DELIVERY STOP</h3></div>
-      </div>
-      <p class="keyline">The module practices the four high-priority actions from the action map in seven short slides on a phone.</p>
-      <p>Slide 7 is a <b>branching scenario</b> with two stops that checks the expected outcome. A driver passes with <b>80/100</b> and no broken rule there.</p>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="fold-name">Action map</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="shots single">
-              <button type="button" class="shot" data-image="assets/projects/ds-action-map.webp" data-title="Action map" data-kicker="NOT-HOME DELIVERY STOP"><img src="assets/projects/ds-action-map.webp" alt="The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information." width="1376" height="4078" style="--shape:1376 / 4078" loading="lazy" decoding="async"></button>
-            </div>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">Seven slides</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <ol class="slides" aria-label="The seven slides"><li><span class="sl-n">1</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-route"/></svg><b>Put the steps in order</b><span class="sl-type">Ordering</span><span class="sl-pts">10 points</span></li><li class="sl-free"><span class="sl-n">2</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><b>Open the job aids</b><span class="sl-type">Cards</span><span class="sl-pts">no points</span></li><li><span class="sl-n">3</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-parcel"/></svg><b>Sort the parcels</b><span class="sl-type">Sorting</span><span class="sl-pts">20 points</span></li><li><span class="sl-n">4</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg><b>Take the call</b><span class="sl-type">Call with voices</span><span class="sl-pts">20 points</span></li><li class="sl-free"><span class="sl-n">5</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-chat"/></svg><b>Write the call</b><span class="sl-type">Typed call</span><span class="sl-pts">no points</span></li><li><span class="sl-n">6</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-house"/></svg><b>Find the safe place</b><span class="sl-type">Picture</span><span class="sl-pts">10 points</span></li><li><span class="sl-n">7</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-branch"/></svg><b>Handle two stops</b><span class="sl-type">Branching scenario</span><span class="sl-pts">40 points</span></li><li class="sl-end"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-star"/></svg><b>Results</b><span class="sl-type">80/100 to pass</span></li></ol>
-          </div>
-        </details>
-        <details class="fold" open>
-          <summary><span class="fold-name">Screens from the module</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="shots">
-              <button type="button" class="shot" data-image="assets/projects/ds-sequence.webp" data-title="Put the steps in order" data-kicker="NOT-HOME DELIVERY STOP"><img src="assets/projects/ds-sequence-800.webp" alt="Slide 1: the six steps of a not-home stop, to drag into order." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 1, putting the steps in order</span></button>
-              <button type="button" class="shot" data-image="assets/projects/ds-call.webp" data-title="Take the call" data-kicker="NOT-HOME DELIVERY STOP"><img src="assets/projects/ds-call-800.webp" alt="Slide 4: the phone call with Ms. Rivera, with captions and a Play button on each line." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 4, the phone call with captions</span></button>
-              <button type="button" class="shot" data-image="assets/projects/ds-safe-place.webp" data-title="Find the safe place" data-kicker="NOT-HOME DELIVERY STOP"><img src="assets/projects/ds-safe-place-800.webp" alt="Slide 6: a drawing of a house with numbered spots to choose the safe place." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 6, finding the safe place</span></button>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">VISUAL DESIGN</h3></div>
-      </div>
-      <p class="keyline">I set the look of the module in a style guide built around one place: a phone, outdoors, between stops.</p>
-      <p>Three principles guide it: <b>readable on the street</b> (text of 16px or more, 7:1 contrast for body text, 44px controls), <b>one thing per screen</b>, and <b>meaning never by color alone</b>.</p>
-      <div class="shots whole">
-        <button type="button" class="shot" data-image="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" data-title="Screen anatomy" data-kicker="NOT-HOME DELIVERY STOP"><img src="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" alt="A slide of the module on a phone 360px wide, with its three zones numbered: the top bar, the task zone and the action bar." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">Screen anatomy: the three zones of a slide, on a phone 360px wide.</span></button>
-        <button type="button" class="shot" data-image="assets/projects/ds-branching.webp" data-title="Branching map" data-kicker="NOT-HOME DELIVERY STOP"><img src="assets/projects/ds-branching-thumb.webp" alt="The branching map of slide 7, with its two stops and where each choice leads." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">Branching map: the two stops on slide 7 and where each choice leads.</span></button>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg><h3 class="lab">DEVELOPMENT</h3></div>
-      </div>
-      <p class="keyline">I built the module as a web app that also runs in a learning management system (LMS).</p>
-      <p>React draws the screens, XState runs each slide’s logic, and Zod checks the content files. Slide 4 has synthetic voices with captions, and on slide 5 an AI model plays a customer in a typed call.</p>
-      <p>Each change on GitHub builds a new <b>SCORM 1.2 package</b>, so an LMS can run the module and save each driver’s progress and best score. I tested the package in <b>SCORM Cloud</b>: it reported the score and the passed status correctly, and a learner who left halfway came back on the same slide, with the same scores.</p>
-    </section>
-
-    <section class="cs" data-kind="goal">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-thought"/></svg><h3 class="lab">RESULTS</h3></div>
-      </div>
-      <p class="keyline">I will know the module works when the LMS, the driver app and the claims data show it.</p>
-      <div class="measures"><table aria-label="How the module will be measured"><tr><th scope="col">Level</th><th scope="col">Measure</th><th scope="col">When</th></tr><tr><th scope="row"><b>1 Reaction</b></th><td data-label="Measure">Two questions on how ready the driver feels for the next shift</td><td data-label="When">After a pass</td></tr><tr><th scope="row"><b>2 Learning</b></th><td data-label="Measure">Score out of 100: a pass is 80 or more, with no broken rule on slide 7</td><td data-label="When">In the module, through SCORM</td></tr><tr><th scope="row"><b>3 Behavior</b></th><td data-label="Measure">The call is logged before the delivery status, and proof photos show the house number</td><td data-label="When">Weeks 2 to 8, from the driver app and a weekly photo audit</td></tr><tr><th scope="row"><b>4 Results</b></th><td data-label="Measure">First-attempt success from 45% to 65%, with claims at 0.5% or less</td><td data-label="When">Month 3, from delivery status and claims data</td></tr></table></div>
-      <p>The four levels follow Kirkpatrick’s model.</p>
     </section>
 
     <section class="cs" data-kind="docs">
