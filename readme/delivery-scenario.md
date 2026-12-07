@@ -2,130 +2,80 @@
 
 _Concept project_
 
-Discover Not-Home Delivery Stop, a **mobile module** where drivers practice the four actions an **action map** showed they need when nobody answers the door. Besides the module, other support tools help drivers deliver more parcels on the first attempt, so customers get them when they expect, with no rise in missing parcels: four job aids (to check the steps, the handling codes, the safe-place rules and what to say on a call) and two changes in operations (the handling code and stop notes on the arrival screen, and a scorecard that counts a neighbor or a pickup point as a success).
+This concept project explores how a parcel company could deliver more parcels on the first attempt when nobody answers the door. Drivers often choose a place the handling code does not allow, or skip the call to the customer.
+
+The project includes three solutions, combining training and non-training approaches:
+
+- **A mobile module** where drivers practice the four key actions at a stop.
+- **Job aids**: four cards for the steps, handling codes, safe places and calls.
+- **Two operations changes**: stop notes on the arrival screen and a scorecard that counts neighbors and pickup points.
 
 This repository holds the code of the module.
 
 [Try the module](https://delivery-scenario.vercel.app/) · [See the action map](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map) · [The project page](https://duongngochongson.vercel.app/#portfolio/delivery-scenario)
 
-**Audience**
+**Audience & setting**
 
-- City-route drivers at a parcel company
-- They use the module on a phone, outdoors, between stops
+- City-route drivers at a parcel company.
+- They use the module on a phone, outdoors, between stops.
 
-**Responsibilities**
+**Contribution & deliverables**
 
-- Action mapping
-- Branching scenarios
-- Job aids
-- Visual design
-- Vibe-coded e-learning
-- LMS · SCORM
+- Action mapping, branching scenarios, visual design and AI-assisted eLearning development.
+- A mobile module with a SCORM package, four job aids and two operations changes.
 
-**Tools**
+**Tools used**
 
-- GitHub (code and SCORM builds)
-- Web languages (JavaScript, JSX, HTML, CSS)
+- Claude
+- Gemini
 - Piper (voices)
-- Claude (Claude, Claude Code)
-- Gemini (practice call)
+- GitHub
+- React and web technologies
 
-## Problem
+## 02 · The solutions
 
-At stops where nobody answers the door, too many parcels are not delivered on the first attempt.
+### 2.1 · Mobile Module
 
-When nobody answers the door, the driver decides where the parcel goes: a safe place, a neighbor or a pickup point. The choice depends on the handling code, the stop note and the customer’s answer on the phone, so it is **easy to get wrong**, and a wrong one means another trip or a **missing parcel**. Stop data shows two patterns: more than half of these parcels go back to the depot, often without a call to the customer, and some parcels that are left sit where people on the street can see them.
+[Try the module](https://delivery-scenario.vercel.app/)
 
-Where each handling code lets a parcel go:
+#### Not-Home Delivery Stop
 
-| Code | Safe place at the house | Neighbor | Pickup point |
-|---|---|---|---|
-| **STD** (Standard parcel) | ✓ With a stop note or the customer’s OK | ✓ Allowed | ✓ Allowed |
-| **SIG** (Needs a signature) | ✗ Not allowed | ✓ A neighbor who signs, with the customer’s OK | ✓ Allowed |
-| **AGE** (Age-restricted) | ✗ Not allowed | ✗ Not allowed | ✓ The customer shows photo ID |
+Not-Home Delivery Stop is a module of seven short slides, made for a phone. Drivers practice four actions: follow the steps in order, choose an allowed option, agree on an option by phone, and leave the parcel in a safe place. Slide 7 is a branching scenario with two stops. A driver passes with 80 out of 100 and no broken rule on that slide.
 
-## Goal
+The module is a web app. It also runs in a learning management system (LMS) as a SCORM 1.2 package, which I tested in SCORM Cloud.
 
-Given this, the company set a goal to deliver more of these parcels on the first attempt, without more missing parcels.
+- [Slide 1: drivers put the steps in order.](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
+- [Slide 4: drivers take a phone call with captions.](https://duongngochongson.vercel.app/assets/projects/ds-call.webp)
+- [Slide 6: drivers choose the safe place.](https://duongngochongson.vercel.app/assets/projects/ds-safe-place.webp)
 
-Specifically, within three months, first-attempt success at not-home stops should rise from 45% to **65%**, while claims for missing parcels stay at **0.5% or less** of those stops.
+### 2.2 · Job Aids
 
-- **First-attempt success at not-home stops**: Now **45%**; Target **65%** within three months. The share of not-home stops where the parcel reaches an allowed place on the first visit.
+Four cards help drivers with what is hard to remember: the steps, the handling codes, the safe-place rules and what to say on a call. Drivers open them on slide 2, and again from any later slide.
 
-## Finding the root causes
+[The Sequence card, one of the four job aids.](https://duongngochongson.vercel.app/assets/projects/ds-job-aid.webp)
 
-With action mapping, I found seven barriers (five for training and two for operations) behind four key actions:
+### 2.3 · Changes in Operations
 
-- Follow the steps in order
-- Choose an allowed option
-- Agree on an option by phone
-- Leave the parcel in a safe place
+Two barriers come from the work itself, so training cannot fix them. The arrival screen shows the handling code and the stop notes. The scorecard counts a neighbor or a pickup point as a first-attempt success, so drivers do not skip the call to protect their stop rate.
 
-**How I sorted the barriers.** Cathy Moore sorts barriers into environment, knowledge, skill and motivation. Training helps with knowledge and skill. Stop notes that are hard to find, or a scorecard that rewards skipping the call, need a change in the work.
+## 03 · Performance analysis
 
-7 barriers: 5 for training, 2 for operations.
+When nobody answers the door, the driver decides where the parcel goes: a safe place, a neighbor or a pickup point. The choice depends on the handling code, the stop note and what the customer says on the phone, so it is easy to get wrong. Fewer than half of these parcels are delivered on the first attempt. More than half go back to the depot, often without a call to the customer, and some parcels that are left can be seen from the street.
 
-### Follow the steps in order
+The company wants first-attempt success at these stops to rise from 45% to 65% within three months, with claims for missing parcels at 0.5% or less.
 
-_Motivation + knowledge_
+Action mapping found seven barriers behind the four actions, five for training and two for operations. Training helps with knowledge and skill. Notes that are hard to find, or a scorecard that rewards skipping the call, need a change in the work.
 
-Some drivers skip the call to protect their stop rate on the scorecard, and some are unsure of the order of the six steps.
+- **Follow the steps in order:** some drivers skip the call to protect their stop rate, and some are unsure of the order of the six steps.
+- **Choose an allowed option:** drivers are unsure what SIG and AGE parcels allow, and stop notes are hard to find.
+- **Agree on an option by phone:** some drivers agree to requests the rules do not allow, and their calls drift from the point.
+- **Leave the parcel in a safe place:** drivers misjudge whether a spot is hidden, and their photos miss the house number.
 
-### Choose an allowed option
+## 04 · Instructional design
 
-_Knowledge + environment_
+I planned the module in two steps. An action map shows the four actions drivers need and the barriers behind each one. A branching map shows where each choice on slide 7 leads. The seven slides practice the actions in order.
 
-Drivers are unsure what SIG and AGE parcels allow, and stop notes are hard to find.
-
-### Agree on an option by phone
-
-_Skill_
-
-Some drivers agree to requests the rules do not allow, and their calls drift from the point.
-
-### Leave the parcel in a safe place
-
-_Skill + knowledge_
-
-Drivers misjudge whether a spot is hidden, and their photos miss the house number.
-
-## Solution
-
-I matched the seven barriers with a solution in three parts:
-
-### Practice for the four actions
-
-_For drivers_
-
-**Not-Home Delivery Stop**: seven slides on a phone, with one question per screen. Six practice the four actions, and one opens the job aids.
-
-[A slide of the module, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/ds-screen.webp)
-
-### Job aids for what is hard to remember
-
-_For drivers_
-
-The Sequence, Handling codes, Safe place and Call moves cards. Drivers open them on slide 2, and again from any later slide.
-
-[The Sequence card, a job aid](https://duongngochongson.vercel.app/assets/projects/ds-job-aid.webp)
-
-### Two changes in operations for barriers in the work itself
-
-_For operations_
-
-The arrival screen shows the handling code and the stop notes, and the scorecard counts a neighbor or a pickup point as a first-attempt success.
-
-## Module: Not-Home Delivery Stop
-
-The module practices the four high-priority actions from the action map in seven short slides on a phone.
-
-Slide 7 is a **branching scenario** with two stops that checks the expected outcome. A driver passes with **80/100** and no broken rule there.
-
-### Action map
-
-[The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information.](https://duongngochongson.vercel.app/assets/projects/ds-action-map.webp)
-
-### Seven slides
+### Seven Slides
 
 | # | Slide | Type | Points |
 |---|---|---|---|
@@ -138,41 +88,29 @@ Slide 7 is a **branching scenario** with two stops that checks the expected outc
 | 7 | **Handle two stops** | Branching scenario | 40 points |
 |  | **Results** | 80/100 to pass |  |
 
-### Screens from the module
+### Action Map
 
-- [Slide 1, putting the steps in order](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
-- [Slide 4, the phone call with captions](https://duongngochongson.vercel.app/assets/projects/ds-call.webp)
-- [Slide 6, finding the safe place](https://duongngochongson.vercel.app/assets/projects/ds-safe-place.webp)
+[View diagrams](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map)
 
-## Visual design
+[The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information.](https://duongngochongson.vercel.app/assets/projects/ds-action-map.webp)
 
-I set the look of the module in a style guide built around one place: a phone, outdoors, between stops.
+### Branching Map
 
-Three principles guide it: **readable on the street** (text of 16px or more, 7:1 contrast for body text, 44px controls), **one thing per screen**, and **meaning never by color alone**.
+[The branching map of slide 7, with its two stops and where each choice leads.](https://duongngochongson.vercel.app/assets/projects/ds-branching.webp)
 
-- [Screen anatomy: the three zones of a slide, on a phone 360px wide.](https://duongngochongson.vercel.app/work/not-home-delivery-stop/style-guide/screen-anatomy.webp)
-- [Branching map: the two stops on slide 7 and where each choice leads.](https://duongngochongson.vercel.app/assets/projects/ds-branching.webp)
+## 05 · Visual design
 
-## Development
+[View style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
 
-I built the module as a web app that also runs in a learning management system (LMS).
+### Visual Style Guide
 
-React draws the screens, XState runs each slide’s logic, and Zod checks the content files. Slide 4 has synthetic voices with captions, and on slide 5 an AI model plays a customer in a typed call.
+I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:
 
-Each change on GitHub builds a new **SCORM 1.2 package**, so an LMS can run the module and save each driver’s progress and best score. I tested the package in **SCORM Cloud**: it reported the score and the passed status correctly, and a learner who left halfway came back on the same slide, with the same scores.
+- **Readable on the street:** text of 16px or more, 7:1 contrast for body text and 44px controls.
+- **One thing per screen.**
+- **Meaning never by color alone.**
 
-## Results
-
-I will know the module works when the LMS, the driver app and the claims data show it.
-
-| Level | Measure | When |
-|---|---|---|
-| **1 Reaction** | Two questions on how ready the driver feels for the next shift | After a pass |
-| **2 Learning** | Score out of 100: a pass is 80 or more, with no broken rule on slide 7 | In the module, through SCORM |
-| **3 Behavior** | The call is logged before the delivery status, and proof photos show the house number | Weeks 2 to 8, from the driver app and a weekly photo audit |
-| **4 Results** | First-attempt success from 45% to 65%, with claims at 0.5% or less | Month 3, from delivery status and claims data |
-
-The four levels follow Kirkpatrick’s model.
+[The three zones of a slide: the top bar, the task zone and the action bar.](https://duongngochongson.vercel.app/work/not-home-delivery-stop/style-guide/screen-anatomy.webp)
 
 ## Documents & credits
 

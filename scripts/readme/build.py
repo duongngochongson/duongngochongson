@@ -249,7 +249,7 @@ def block_md(n):
         if 'note' in c:
             return f'_{t(n)}_'
         return t(n)
-    if n.tag in ('ul', 'ol') and (not c or 'takeaways' in c or 'wmu-summary-list' in c):
+    if n.tag in ('ul', 'ol') and (not c or 'takeaways' in c or 'wmu-summary-list' in c or 'wmu-list' in c):
         return bullets(t(li) for li in n.elements())
     if 'folds' in c:
         return join_blocks([fold_md(d) for d in n.elements()])
