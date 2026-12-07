@@ -215,6 +215,12 @@ def picture_md(btn):
     return f'[{cap}]({SITE}/{btn.attrs["data-image"]})'
 
 
+def shot_item_md(box):
+    """A name and its picture, together in one box: **Before**: [caption](picture)"""
+    name = t(box.find(by_tag('h5')), False)
+    return f'**{name}**: {picture_md(box.find(by_tag("button")))}'
+
+
 def meter_md(m):
     keys = '; '.join(t(li) for li in m.find(by_class('m-keys')).elements())
     how = t(m.find(by_class('m-how'), optional=True), optional=True)
@@ -243,12 +249,12 @@ def block_md(n):
         if 'note' in c:
             return f'_{t(n)}_'
         return t(n)
-    if n.tag in ('ul', 'ol') and (not c or 'takeaways' in c):
+    if n.tag in ('ul', 'ol') and (not c or 'takeaways' in c or 'wmu-summary-list' in c):
         return bullets(t(li) for li in n.elements())
     if 'folds' in c:
         return join_blocks([fold_md(d) for d in n.elements()])
     if 'shots' in c:   # one picture is a line of its own, several are a list
-        links = [picture_md(b) for b in n.elements()]
+        links = [picture_md(b) if b.tag == 'button' else shot_item_md(b) for b in n.elements()]   # (a picture with its name above it, like Before and After, is a div)
         return links[0] if len(links) == 1 else bullets(links)
     if 'tile-thumb' in c:
         return picture_md(n)
@@ -333,6 +339,20 @@ def block_md(n):
         return f'[{t(n)}]({SITE}/{n.attrs["href"]})'
     if n.tag == 'template':   # the credits, written by credits_md
         return ''
+    # Why Members Are Unhappy's showcase: subsections and items hold a heading, a line of text, pictures and document buttons
+    if n.tag in ('h4', 'h5'):
+        return ('### ' if n.tag == 'h4' else '#### ') + t(n, False)
+    if 'wmu-heading' in c:   # a heading, then the links of the buttons beside it
+        links = doc_links(n)
+        return join_blocks([block_md(k) for k in n.elements() if k.tag in ('h4', 'h5')] + [' · '.join(links)])
+    if c and set(c) & WMU_GROUPS:   # boxes that only group blocks: their blocks, in order
+        return join_blocks([block_md(k) for k in n.elements()])
+    if n.tag == 'button' and 'shot' in c:
+        return picture_md(n)
+    if n.tag == 'button' and 'doc-btn' in c and 'data-frame' in n.attrs:
+        return f'[{t(n)}]({doc_link(n.attrs["data-frame"])})'
+    if n.tag == 'iframe':   # a live preview of a document on the page; the README links the document itself
+        return ''
     raise ValueError(f'build.py does not know this block: <{n.tag} class="{" ".join(c)}"> ("{t(n)[:40]}"). Add it to block_md.')
 
 
@@ -366,12 +386,18 @@ def join_blocks(blocks):
 
 
 SKIP = {'cs-head'}
+WMU_GROUPS = {'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro'}
 LIST_ITEM = re.compile(r'\s*(?:[-*+]|\d+[.)])\s')
 
 
 def section_md(sec):
     label = sentence(t(sec.find(by_tag('h3'))))
-    return join_blocks([f'## {label}'] + [block_md(el) for el in sec.elements() if not set(el.classes) & SKIP])
+    numbered = re.match(r'(\d+) · (.*)', label)   # "02 · THE SOLUTIONS" -> "02 · The solutions"
+    if numbered:
+        label = f'{numbered.group(1)} · {tag_case(numbered.group(2))}'
+    head = sec.find(by_class('cs-head'), optional=True)
+    links = ' · '.join(doc_links(head)) if head is not None else ''   # a section's own document button (View case study)
+    return join_blocks([f'## {label}', links] + [block_md(el) for el in sec.elements() if not set(el.classes) & SKIP])
 
 
 def credits_md(tpl):
@@ -403,7 +429,9 @@ def project_md(page, route, holds, footer):
     hero = page.find(by_class('hero'))
     title = filled(hero, t(hero.find(by_tag('h2')), False), 'the hero title (h2)')
     concept = filled(hero, t(hero.find(by_class('hero-tag'))), 'the concept line (.hero-tag)')
-    lead = filled(page, t(page.find(by_class('sum'))), 'the lead paragraph (.sum)')
+    filled(page, t(page.find(by_class('sum'))), 'the lead paragraph (.sum)')
+    intro = page.find(by_class('wmu-intro'), optional=True)   # a page whose lead is a few paragraphs and a list
+    lead = join_blocks([block_md(k) for k in intro.elements()]) if intro is not None else t(page.find(by_class('sum')))
     links = doc_links(page.find(described('.case > .cta-row', lambda x: x.has('cta-row') and x.parent.has('case'))))
     links.append(f'[The project page]({SITE}/#{route})')
     parts = [f'# {title}', f'_{concept}_', lead, holds, ' · '.join(links)]
