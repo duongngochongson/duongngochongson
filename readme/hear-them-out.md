@@ -94,6 +94,8 @@ The course was planned through a step-by-step process, starting with an action m
 
 ### Action Map
 
+[View diagrams](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Diagrams.html#action-map)
+
 [Action Map](https://duongngochongson.vercel.app/assets/projects/wmu-action-map.webp)
 
 ### Text-Based Storyboard
@@ -125,7 +127,7 @@ I made a small adjustment to the dialogue boxes to help Sofia's words stand out 
 
 ## Documents & credits
 
-[Try the course](https://hear-them-out.vercel.app/) · [Slides (PDF)](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Why%20Members%20Are%20Unhappy%20Slides.pdf) · [Case study](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Case%20Study.dc.html) · [Storyboard](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Storyboard.dc.html) · [Design document](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Design%20Document.dc.html) · [Style guide](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Style%20Guide.dc.html) · [Diagrams](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Diagrams.html) · [Job aids](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html) · [First-day guide](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html)
+[Try the course](https://hear-them-out.vercel.app/) · [Slides](https://docs.google.com/presentation/d/1niWH_bbKXd8m7Io00AhNFkpOtkMIYDDbL5GveIvgeAs/edit?usp=sharing) · [Case study](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Case%20Study.dc.html) · [Storyboard](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Storyboard.dc.html) · [Design document](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Design%20Document.dc.html) · [Style guide](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Style%20Guide.dc.html) · [Diagrams](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Diagrams.html) · [Job aids](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html) · [First-day guide](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html)
 
 ## Credits
 
