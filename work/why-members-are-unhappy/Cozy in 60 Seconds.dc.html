@@ -11,14 +11,12 @@
 <script>
 // ?phone shows only the phone (the project page embeds the guide this way); the rest of the document is hidden.
 if (/[?&]phone(=|&|$)/.test(location.search)) document.documentElement.dataset.only = 'phone';
-// In that view the page that embeds it gets the phone's height (it changes from screen to screen), so the whole phone shows and the frame never scrolls.
-if (document.documentElement.dataset.only === 'phone' && parent !== window) {
-  let sent = 0;
-  setInterval(() => {
-    const p = document.querySelector('[data-phone]');
-    const h = p ? Math.ceil(p.getBoundingClientRect().height) + 24 : 0;  // (the phone, and 12px around it)
-    if (h && h !== sent) { sent = h; parent.postMessage({ cozyPhoneHeight: h }, location.origin); }
-  }, 150);
+// In that view the phone has one fixed height, and a screen taller than that scrolls inside the phone (back to the top on each tap).
+if (document.documentElement.dataset.only === 'phone') {
+  document.addEventListener('click', () => setTimeout(() => {
+    const s = document.querySelector('[data-screen]');
+    if (s) s.scrollTop = 0;
+  }, 50));
 }
 </script>
 <script src="./vendor/react.production.min.js"></script>
@@ -45,6 +43,7 @@ html[data-only="phone"] [data-article]{max-width:none !important;background:tran
 html[data-only="phone"] [data-body]{padding:12px !important}
 html[data-only="phone"] [data-phone-col]{flex:1 1 auto !important}
 html[data-only="phone"] [data-phone]{box-shadow:none !important;zoom:.75}
+html[data-only="phone"] [data-screen]{height:640px;min-height:0 !important;overflow-y:auto !important;scrollbar-width:thin;scrollbar-color:#8C8170 transparent}
 html[data-only="phone"],html[data-only="phone"] body{overflow:hidden}
 </style>
 <script src="doc-zoom.js"></script>
@@ -70,7 +69,7 @@ html[data-only="phone"],html[data-only="phone"] body{overflow:hidden}
 
 <div data-phone-col style="flex:1 1 360px;min-width:0;display:flex;justify-content:center">
 <div data-phone style="width:100%;max-width:392px;background:var(--cz-night-surface);border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)">
-<div style="background:var(--cz-paper);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;min-height:640px">
+<div data-screen style="background:var(--cz-paper);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;min-height:640px">
 
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 10px">
 <span style="display:flex;align-items:center;gap:9px"><dc-import name="Logo" variant="symbol" tone="light" size="22" hint-size="22px,22px"></dc-import><span style="font:500 16px/1.2 'IBM Plex Mono',monospace;color:var(--cz-ink)">Cozy</span></span>
