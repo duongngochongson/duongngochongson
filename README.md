@@ -10,9 +10,13 @@ My name is Son Duong, and I'm from Vietnam. I'm passionate about learning and ab
 
 ### [Why Members Are Unhappy](https://duongngochongson.vercel.app/#portfolio/why-members-are-unhappy)
 
-- **Problem:** Members of Cozy, a coworking business, grew less satisfied over one year, especially with the way complaints were handled.
-- **Solution:** A solution for each of the three root causes: Hear Them Out, a course for front-desk staff that combines a branching scenario with a software tutorial, plus an updated issue log; signs in the space and a first-day guide for members; and a Wi-Fi checklist.
-- **Goal:** Raise member satisfaction to 4.0/5 within two quarters, with the complaint score rising from 2.7/5 to 3.8/5.
+This concept project explores how Cozy, a coworking business, could improve member satisfaction by addressing three main problems: staff do not handle complaints effectively, customers do not always follow coworking-space rules, and staff respond inconsistently to Wi-Fi outages.
+
+The project includes three solutions, combining training and non-training approaches:
+
+- **An online course** to help staff learn how to handle, record and follow up on complaints.
+- **Staff support tools**: two job aids on complaint follow-up and Wi-Fi outage response.
+- **Member support resources**: visible signs and labels and a short welcome guide to help members understand and follow shared-space rules.
 
 ## Skillset
 

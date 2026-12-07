@@ -474,11 +474,8 @@ def profile_md(root):
     # like Home's Selected work: only the Portfolio cards marked data-selected
     for card in portfolio.find_all(described('a.proj[data-selected]', lambda x: x.tag == 'a' and x.has('proj') and 'data-selected' in x.attrs), minimum=1):
         name = t(card.find(by_tag('h3')), False)
-        rows_ = []
-        for d in card.find(by_class('prs')).elements():
-            dt, dd = d.elements()[0], d.elements()[1]
-            rows_.append(f'- **{tag_case(t(dt))}:** {t(dd)}')
-        parts.append(f'### [{name}]({SITE}/{card.attrs["href"]})\n\n' + '\n'.join(rows_))
+        text_ = join_blocks([block_md(k) for k in card.find(by_class('proj-text')).elements()])   # the card's text: the overview
+        parts.append(f'### [{name}]({SITE}/{card.attrs["href"]})\n\n' + text_)
 
     skills = home.find(by_class('chips-row'))
     parts.append(f'## {heading(home, 1)}')

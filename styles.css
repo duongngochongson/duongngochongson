@@ -213,7 +213,7 @@ a, button, summary { touch-action: manipulation; }
 .go .ic { --ic: 12; }
 
 /* Every small mono caps label shares one look; 8px to its content */
-.eyebrow, .lab, .chips-label, .prs dt, .sb-h, .codes tr:first-child th, .measures tr:first-child th, .period-years, .m-scale {
+.eyebrow, .lab, .chips-label, .sb-h, .codes tr:first-child th, .measures tr:first-child th, .period-years, .m-scale {
   font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--faint);
 }
 .lab { margin: 0 0 8px; }
@@ -229,7 +229,7 @@ a, button, summary { touch-action: manipulation; }
 [data-accent="a3"] { --pick: var(--a3); --pick-ink: var(--a3-ink); }
 [data-accent="a5"] { --pick: var(--a5); }
 [data-accent="a6"] { --pick: var(--a6); }
-.eyebrow .ic[data-accent], .prs dt[data-accent] { color: var(--pick-ink); }
+.eyebrow .ic[data-accent] { color: var(--pick-ink); }
 .cs-title .ic { color: var(--sec); }
 .cs-title .lab { margin: 0; }
 
@@ -364,18 +364,14 @@ p, dd, li {
 :root[data-theme="dark"] .art-tile.art-delivery { background: var(--truck-night); --art-bg: var(--truck-night); }
 .proj-body { flex: 999 1 300px; min-width: 0; }
 .proj h3 { font: var(--type-title); letter-spacing: -.01em; margin: 0 0 12px; }
-.prs { display: grid; gap: var(--gap-lines); font: var(--type-box); color: var(--muted); }
-/* the label column: 96px, 8px from its text */
-.prs > div { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 8px; }
-.prs dt { padding-top: 3px; }
+/* a card's text: the project's overview, in the same sizes as the rest of the cards */
+.proj-text { display: grid; gap: var(--gap-lines); font: var(--type-box); color: var(--muted); }
+.proj-text p { margin: 0; }
+.proj-text ul { margin: 0; padding-left: 20px; display: grid; gap: var(--gap-lines); }
+.proj-text b { font-weight: 600; color: var(--ink); }
 /* a narrow card (after the rules above, so it wins): the picture takes the full width */
 @container (max-width: 489.98px) {
   .thumb { max-width: none; flex-basis: 100%; }
-}
-/* a card up to 560px wide, the narrow one included: each label sits above its text, so the justified text has the full width.
-   Between 490px and 560px the picture still sits beside the text. */
-@container (max-width: 559.98px) {
-  .prs { gap: 12px; } .prs > div { grid-template-columns: minmax(0, 1fr); } .prs dt { padding-top: 0; }
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: var(--gap-lines); }
