@@ -24,6 +24,34 @@
 <link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Why Members Are Unhappy — product showcase; scoped to this page. */
+.wmu-showcase .wmu-subtitle{font:var(--type-name);color:var(--ink);margin:0 0 10px}
+.wmu-showcase .wmu-intro .sum{margin:0}
+.wmu-showcase .wmu-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.wmu-showcase .wmu-tags .tag{white-space:normal;background:var(--surface);border:var(--border-hair);padding:6px 9px;border-radius:var(--radius-round);color:var(--muted)}
+.wmu-showcase .wmu-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.wmu-showcase h4{font:var(--type-name);color:var(--ink);margin:0 0 4px}
+.wmu-showcase .wmu-meta{font:var(--type-small);color:var(--muted);margin:0}
+.wmu-showcase .wmu-grid,.wmu-showcase .wmu-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes);align-items:start}
+.wmu-showcase .wmu-design-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.wmu-showcase .wmu-design-stack{display:grid;gap:var(--gap-boxes);min-width:0}
+.wmu-showcase .wmu-card{min-width:0;border:var(--border-hair);border-radius:var(--radius-box);padding:14px;display:grid;gap:10px;align-content:start}
+.wmu-showcase .wmu-card .wmu-heading{margin:0}
+.wmu-showcase .wmu-card .cta-row{margin-top:2px}
+.wmu-showcase .wmu-shot{width:100%;min-width:0;text-align:left}
+.wmu-showcase .wmu-shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:var(--surface)}
+.wmu-showcase .wmu-paper img{height:clamp(190px,36cqw,340px);object-fit:contain;object-position:center}
+.wmu-showcase .wmu-map img{aspect-ratio:auto;max-height:1040px;object-fit:contain}
+.wmu-showcase .wmu-inline-doc{width:100%;height:440px;border:var(--border-hair);border-radius:var(--radius-box);background:var(--surface);color-scheme:light;box-sizing:border-box}
+.wmu-showcase .wmu-doc-short{height:300px}
+.wmu-showcase .wmu-workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wmu-showcase .wmu-workflow>div{border:var(--border-hair);border-radius:var(--radius-box);padding:12px;display:grid;gap:6px;min-width:0}
+.wmu-showcase .wmu-step{font:var(--type-label);color:var(--sec)}
+.wmu-showcase .wmu-workflow b{font:var(--type-name);color:var(--ink)}
+.wmu-showcase .wmu-workflow small{font:var(--type-small);color:var(--muted)}
+@container case (max-width:560px){.wmu-showcase .wmu-grid,.wmu-showcase .wmu-design-grid{grid-template-columns:minmax(0,1fr)}.wmu-showcase .wmu-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}.wmu-showcase .wmu-map img{max-height:760px}.wmu-showcase .wmu-inline-doc{height:360px}}
+</style>
 </head>
 <body>
 
@@ -185,7 +213,7 @@
      Document buttons open the documents in the pop-up, and only there. The Credits button opens the page's
      <template class="credits"> in the same pop-up. -->
 <section class="page" data-page="portfolio/why-members-are-unhappy" data-title="Why Members Are Unhappy" hidden>
-  <article class="case">
+  <article class="case wmu-showcase">
     <div class="hero bg-t2">
       <div class="hero-head">
         <div class="hero-notch"><a class="back" href="#portfolio"><span class="arrow" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowLeft"/></svg></span><span data-vi="Tất cả dự án">All projects</span></a></div>
@@ -196,7 +224,12 @@
       </div>
       <div class="hero-art art-cozy" aria-hidden="true"><svg viewBox="46 53.5 148 41"><use href="#art-cozy" width="240" height="148"/></svg></div>
     </div>
-    <p class="sum">A <b>root-cause analysis</b> found three reasons why members of Cozy, a coworking business, were unhappy, and <b>a solution for each one</b>: a follow-up process and call practice for complaints, space rules members can see, and set steps for Wi-Fi outages. They are Hear Them Out, a <b>scenario-based course</b> for front-desk staff, with an updated issue log that gives every case a next step, an owner and a date; signs and a first-day guide that show members the space rules; and a Wi-Fi checklist that helps staff handle every outage the same way.</p>
+
+    <div class="wmu-intro">
+      <p class="wmu-subtitle">Scenario-based learning &amp; performance support</p>
+      <p class="sum">When members at Cozy, a coworking business, became increasingly dissatisfied, I identified three underlying causes: ineffective complaint handling, unclear shared-space rules, and inconsistent Wi-Fi outage responses. Rather than addressing every problem through training, I designed three complementary solutions: <b>Hear Them Out</b>, an interactive branching simulation for front-desk staff, supported by complaint-handling job aids; visible signage and a member onboarding guide; and a Wi-Fi outage checklist. Using action mapping, storyboarding, and AI-assisted development, I translated performance needs into practical learning experiences and workplace resources.</p>
+      <div class="wmu-tags"><span class="tag">PERFORMANCE ANALYSIS</span><span class="tag">INSTRUCTIONAL DESIGN</span><span class="tag">PERFORMANCE SUPPORT</span><span class="tag">AI-ASSISTED DEVELOPMENT</span></div>
+    </div>
     <div class="cta-row">
       <div class="slide-set" data-group data-pdf="work/why-members-are-unhappy/Why%20Members%20Are%20Unhappy%20Slides.pdf">
         <button type="button" class="doc-btn overall-btn" data-image="assets/projects/wmu-slide-01.webp" data-title="Slides" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem tổng quan">See the overall picture</span><img src="assets/projects/wmu-slide-01.webp" alt="Cover: Why Members Are Unhappy, three root causes behind falling satisfaction at Cozy, and a solution for each one" width="1920" height="1080" loading="lazy" decoding="async" hidden></button>
@@ -214,185 +247,63 @@
       </div>
       <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span data-vi="Học thử khoá học">Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
     </div>
-    <div class="summary">
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE</h3></div>
-        <ul><li>Front-desk staff at Cozy, a coworking business</li><li>20 to 30 minutes for learning in quiet periods, on a computer or a phone</li><li>Cozy’s members, for the signs and the first-day guide</li></ul>
-      </div>
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">RESPONSIBILITIES</h3></div>
-        <ul><li>Needs analysis</li><li>Action mapping</li><li>Branching scenarios</li><li>Storyboarding</li><li>Job aids</li><li>Visual design</li><li>Vibe-coded e-learning</li></ul>
-      </div>
-      <div class="sum-box">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS</h3></div>
-        <ul><li>GitHub (code and version control)</li><li>Web languages (JavaScript, JSX, HTML, CSS)</li><li>Claude (Claude, Claude Code, Claude Design)</li><li>Gemini (voice and practice call)</li></ul>
-      </div>
-    </div>
 
-    <section class="cs" data-kind="problem">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-alert"/></svg><h3 class="lab">PROBLEM</h3></div>
-      </div>
-      <p class="keyline">Cozy’s members were growing less satisfied, and they gave the way Cozy handles complaints the lowest score of all.</p>
-      <p>They felt <b>unheard</b> and, at times, even <b>treated unfairly</b>. Many of their complaints were <b>never followed up on or resolved</b>. <b>Three problems</b> came up the most:</p>
-      <ul class="issues" aria-label="The three problems"><li><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span>Complaint handling</span><span class="tag"><span class="sr-only">Source: </span>Issue log</span></li><li><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-focus"/></svg></span><span>Members breaking space rules in Focus and the kitchen</span><span class="tag"><span class="sr-only">Source: </span>Survey</span></li><li><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wifi"/></svg></span><span>Wi-Fi outages</span><span class="tag"><span class="sr-only">Source: </span>Survey</span></li></ul>
-      <figure class="pull"><div><blockquote><p>“We’ll look into it.”</p></blockquote><figcaption>A typical vague reply members heard whenever they called to complain</figcaption></div></figure>
+    <section class="cs wmu-feature" data-kind="made">
+      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-headphones"/></svg><h3 class="lab">01 · HEAR THEM OUT</h3></div></div>
+      <div class="wmu-heading"><div><h4>Complaint-handling simulation</h4><p class="wmu-meta">20 minutes · Front-desk staff · Desktop &amp; mobile</p></div><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
+      <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Sofia’s phone, opening lines and three replies to choose from." loading="lazy" decoding="async"><span class="shot-cap">Branching phone call · Five decisions based on HEARD</span></button></div>
+      <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Consequence-based feedback" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief.webp" alt="Consequence-based feedback" loading="lazy" decoding="async"><span class="shot-cap">Debrief · Revisit the first ineffective decision</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log.webp" alt="Cozy Desk" loading="lazy" decoding="async"><span class="shot-cap">Software simulation · Record and follow up on a complaint</span></button></div>
     </section>
 
-    <section class="cs" data-kind="goal">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg><h3 class="lab">GOAL</h3></div>
+    <section class="cs" data-kind="made">
+      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · WORKPLACE RESOURCES</h3></div></div>
+      <div class="wmu-grid">
+        <div class="wmu-card"><h4>Complaint follow-up</h4><p class="wmu-meta">Job aid · Front-desk staff</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-log-card.webp" data-title="Complaint-log job aid" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log-card.webp" alt="Complaint log card" loading="lazy" decoding="async"><span class="shot-cap">Next step, owner and follow-up date</span></button></div>
+        <div class="wmu-card"><h4>Wi-Fi outage support</h4><p class="wmu-meta">Job aid · Front-desk staff</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-title="Wi-Fi Down card" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi outage checklist" loading="lazy" decoding="async"><span class="shot-cap">First notice, updates and compensation</span></button></div>
       </div>
-      <p class="keyline">Given this, Cozy’s board set a goal to raise member satisfaction, especially the complaint score.</p>
-      <p>Specifically, within two quarters, overall satisfaction should rise from 3.2/5 to <b>4.0/5</b>, and the complaint score from 2.7/5 to <b>3.8/5</b>. Each week, managers check that <b>9 in 10 complaints</b> have a dated next step. Now, about half have a written next step.</p>
-      <div class="meters">
-        <div class="meter" style="--now:55%;--goal:75%;--mid:62.5%">
-          <div class="m-head"><span class="m-name">Overall member satisfaction</span></div>
-          <div class="m-bar" aria-hidden="true"><span class="m-now"></span><span class="m-gain"></span><span class="m-mid"></span><span class="m-goal"></span></div>
-          <div class="m-scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-          <ul class="m-keys"><li class="mk-now">Now <b>3.2/5</b></li><li class="mk-mid"><b>3.5/5</b> after the first quarter</li><li class="mk-goal">Target <b>4.0/5</b></li></ul>
-          <p class="m-how">Measured by Cozy’s quarterly member survey, from 1 (very dissatisfied) to 5 (very satisfied).</p>
+      <div class="wmu-card"><h4>Visible space rules</h4><p class="wmu-meta">Signage · Focus and Flex zones · Kitchen labels</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-signs.webp" data-title="Visible space rules" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-signs.webp" alt="Focus sign, zone markings and kitchen labels" loading="lazy" decoding="async"><span class="shot-cap">Environmental cues at the point of need</span></button></div>
+      <div class="wmu-card"><div class="wmu-heading"><div><h4>Cozy in 60 seconds</h4><p class="wmu-meta">Eight-screen member onboarding guide</p></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button></div><iframe class="wmu-inline-doc " src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" title="Cozy in 60 seconds member onboarding guide" loading="lazy"></iframe></div>
+      <div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="View full job aids" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View full job aids</span></button></div>
+    </section>
+
+    <section class="cs" data-kind="problem">
+      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div></div>
+      <div class="shots single"><button type="button" class="shot shot-causes wmu-shot" data-image="assets/projects/wmu-causes.webp" data-title="Root causes and solutions" data-kicker="WHY MEMBERS ARE UNHAPPY"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp"><img src="assets/projects/wmu-causes.webp" alt="Three root causes mapped to Behavior Engineering Model categories and proposed interventions." loading="lazy" decoding="async"></picture><span class="shot-cap">Behavior Engineering Model · From root causes to targeted solutions. Concept-project targets, not measured business results.</span></button></div>
+      <div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="View case study" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>View case study</span></button></div>
+    </section>
+
+    <section class="cs" data-kind="made">
+      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
+      <div class="wmu-design-grid">
+        <div class="wmu-card"><h4>Action map</h4><p class="wmu-meta">Business goal → five critical actions</p><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="Action map of Hear Them Out" loading="lazy" decoding="async"><span class="shot-cap">Full action map · Select to enlarge</span></button></div>
+        <div class="wmu-design-stack">
+          <div class="wmu-card"><h4>Text-based storyboard</h4><p class="wmu-meta">Choices · Consequences · Feedback</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" loading="lazy" decoding="async"><span class="shot-cap">Decision 1 · Learner options, Sofia’s reply and Son’s line</span></button><div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="Full storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Full storyboard</span></button></div></div>
+          <div class="wmu-card"><h4>From storyboard to screen</h4><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Developed branching scenario" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Developed branching scenario" loading="lazy" decoding="async"><span class="shot-cap">The same decision in the interactive course</span></button></div>
+          <div class="wmu-card"><h4>Design document</h4><p class="wmu-meta">Learning strategy and specifications</p><iframe class="wmu-inline-doc wmu-doc-short" src="work/why-members-are-unhappy/Design%20Document.dc.html" title="Design document preview" loading="lazy"></iframe><div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Full design document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Full design document</span></button></div></div>
         </div>
       </div>
-      <div class="shots single">
-        <button type="button" class="shot shot-causes" data-embed data-image="assets/projects/wmu-causes.webp" data-title="Three causes and their solutions" data-kicker="WHY MEMBERS ARE UNHAPPY"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp" width="640" height="2544"><img src="assets/projects/wmu-causes.webp" alt="Overall satisfaction now 3.2/5. Three root causes, and a solution for each one. Row 1. Cells: Information + tools + knowledge. Cause: No follow-up process or call practice for complaints. How: Log changes, and the course Hear Them Out. Solution: A follow-up process and call practice for complaints. Row 2. Cells: Information. Cause: Space rules members could not see. How: Signs in the space, and Cozy in 60 seconds. Solution: Space rules members can see. Row 3. Cells: Information + tools. Cause: No set steps for Wi-Fi outages. How: The Wi-Fi Down card, and an automatic switch to the backup line. Solution: Set steps for Wi-Fi outages. Target within two quarters: 4.0/5 overall, and 3.8/5 for how Cozy handles complaints." width="1440" height="1200" loading="lazy" decoding="async"></picture><span class="shot-cap">The overall picture: each root cause, its cells in the BEM and what Cozy changes to fix it.</span></button>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="problem">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">FINDING THE ROOT CAUSES</h3></div>
-      </div>
-      <p class="keyline">With the Behavior Engineering Model (BEM), I found three root causes:</p>
-      <ul><li>No follow-up process or call practice for complaints</li><li>Space rules members could not see</li><li>No set steps for Wi-Fi outages</li></ul>
-      <div class="method my-note"><div><div class="lab">HOW I SORTED THE CAUSES</div><p>I sorted each cause into the BEM’s <b>six cells</b>. For each cause, I asked <b>Mager and Pipe’s question</b>: could people do it if they had to? If so, the fix is in the work around them. If not, <b>practice</b> helps. The evidence came from survey comments, the issue and outage logs, interviews with each shift, a visit to one space and public sources.</p></div><div class="sixbox" aria-label="The six cells of the BEM"><span class="sb-h">Environment</span><span class="sb-c">Information</span><span class="sb-c">Tools</span><span class="sb-c">Incentives</span><span class="sb-h">Person</span><span class="sb-c">Knowledge</span><span class="sb-c">Capacity</span><span class="sb-c">Motives</span></div></div>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span class="fold-name">No follow-up process or call practice for complaints</span><span class="row-tag"><span class="sixmini" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></span><span class="tag">INFORMATION + TOOLS + KNOWLEDGE</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>The log asked for <b>no follow-up date or owner</b>, and open cases passed between shifts <b>by word of mouth</b>. On calls, staff <b>explained the rules first</b>. Calming an upset member <b>takes practice</b>.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-focus"/></svg></span><span class="fold-name">Space rules members could not see</span><span class="row-tag"><span class="sixmini" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="tag">INFORMATION</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Focus and Flex, the zone for calls, <b>looked the same</b>, and the rules <b>sat in the handbook</b>. Members could follow the rules, so they need to <b>see them where they work</b>.</p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wifi"/></svg></span><span class="fold-name">No set steps for Wi-Fi outages</span><span class="row-tag"><span class="sixmini" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="tag">INFORMATION + TOOLS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body"><p>Each shift handled an outage <b>in its own order</b>, and most <b>waited for the cause</b> before telling members. Staff could do each step, but outages are <b>rare and stressful</b>.</p></div>
-        </details>
-      </div>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">SOLUTION</h3></div>
-      </div>
-      <p class="keyline">I matched each root cause with a solution:</p>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg></span><span class="fold-name">A follow-up process and call practice for complaints</span><span class="row-tag"><span class="tag">FOR FRONT-DESK STAFF AND MANAGERS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p><b>Hear Them Out</b> trains staff to <b>handle a complaint call</b>. Managers make <b>the follow-up date and the owner required</b> in the log, with a reminder and <b>a check at each shift change</b>.</p><div class="tile-pair"><button type="button" class="tile-thumb" data-image="assets/projects/wmu-call.webp" data-title="Call practice: Hear Them Out" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The call with Sofia in Hear Them Out, at its first decision"><img src="assets/projects/wmu-call-thumb.webp" alt="The call with Sofia in Hear Them Out, at its first decision" width="800" height="600" loading="lazy" decoding="async"></button><button type="button" class="tile-thumb" data-image="assets/projects/wmu-log-card.webp" data-title="Follow-up process: the log card" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The log card, a job aid from the course"><img src="assets/projects/wmu-log-card-thumb.webp" alt="The log card, a job aid from the course" width="728" height="546" loading="lazy" decoding="async" style="object-position:50% 0%"></button></div></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-focus"/></svg></span><span class="fold-name">Space rules members can see</span><span class="row-tag"><span class="tag">FOR MEMBERS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p><b>A sign, zone tape and kitchen labels</b>, and <b>Cozy in 60 seconds</b>, eight short screens that show a new member the same rules.</p><button type="button" class="tile-thumb" data-image="assets/projects/wmu-signs.webp" data-title="Space rules members can see" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The Focus sign, the zone bands and the kitchen labels"><img src="assets/projects/wmu-signs-thumb.webp" alt="The Focus sign, the zone bands and the kitchen labels" width="800" height="600" loading="lazy" decoding="async" style="object-position:0% 0%"></button></div>
-        </details>
-        <details class="fold">
-          <summary><span class="row-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wifi"/></svg></span><span class="fold-name">Set steps for Wi-Fi outages</span><span class="row-tag"><span class="tag">FOR FRONT-DESK STAFF AND OPERATIONS</span></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body fold-media"><p>A one-page checklist: tell members within <b>10 minutes</b>, send an update every <b>15 minutes</b> and give everyone <b>the same compensation</b>. The backup line also <b>switches on by itself</b>.</p><button type="button" class="tile-thumb" data-image="assets/projects/wmu-wifi-card.webp" data-title="Set steps for Wi-Fi outages" data-kicker="WHY MEMBERS ARE UNHAPPY" aria-label="Enlarge: The Wi-Fi Down card"><img src="assets/projects/wmu-wifi-card-thumb.webp" alt="The Wi-Fi Down card" width="800" height="600" loading="lazy" decoding="async" style="object-position:50% 0%"></button></div>
-        </details>
-      </div>
+      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · DESIGN SYSTEM &amp; ITERATION</h3></div></div>
+      <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-style-guide.webp" data-title="Cozy visual system" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-style-guide.webp" alt="Cozy visual system" loading="lazy" decoding="async"><span class="shot-cap">Style guide · Color roles, icons and visual consistency</span></button></div>
+      <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call-before.webp" data-title="First prototype" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-before.webp" alt="First prototype" loading="lazy" decoding="async"><span class="shot-cap">Before · Dialogue in dark bubbles</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Refined prototype" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Refined prototype" loading="lazy" decoding="async"><span class="shot-cap">After · Dialogue on light paper for clearer separation</span></button></div>
+      <div class="cta-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="Full style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Full style guide</span></button></div>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-headphones"/></svg><h3 class="lab">COURSE: HEAR THEM OUT</h3></div>
+      <div class="cs-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg><h3 class="lab">06 · WORKFLOW</h3></div></div>
+      <div class="wmu-workflow" aria-label="Development workflow">
+        <div><span class="wmu-step">01</span><b>Define</b><small>Action map &amp; storyboard</small></div><div><span class="wmu-step">02</span><b>Build</b><small>AI-assisted web development</small></div><div><span class="wmu-step">03</span><b>Test</b><small>Desktop, laptop &amp; phone</small></div><div><span class="wmu-step">04</span><b>Refine</b><small>Content, interface &amp; code</small></div>
       </div>
-      <p class="keyline">With action mapping, I chose five actions that resolve a complaint, and Hear Them Out practices all five in one call and its follow-up.</p>
-      <p>Sofia, a member, calls because another member took <b>a half-hour call next to her in Focus</b>, two weeks after she reported calls there. The call follows <b>HEARD</b>, a five-step way of handling complaints, with <b>one decision for each step</b>. Son, a guide, describes <b>her mood after each reply</b>, because on the phone the learner cannot see her face.</p>
-      <p>Following <b>Merrill’s first principles</b> and <b>Knowles’s andragogy</b>, the course starts with a call from the job and leaves the rules for later.</p>
-      <div class="folds">
-        <details class="fold">
-          <summary><span class="fold-name">Action map</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="shots single">
-              <button type="button" class="shot" data-image="assets/projects/wmu-action-map.webp" data-title="Action map" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-action-map.webp" alt="The action map of Hear Them Out, from the goal to the five actions." width="1376" height="4300" style="--shape:1376 / 4300" loading="lazy" decoding="async"></button>
-            </div>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">Jane, the persona</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="persona"><div class="pe-card"><div class="pe-who"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-member"/></svg><span><b>Jane, the persona</b><span>Based on the shift interviews and the issue log</span></span></div><ul><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-member"/></svg><span>Three years at Cozy, and knows most members by name</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-alarm"/></svg><span>Studies in the quiet hour after lunch and is often interrupted</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg><span>Uses the front-desk computer or her phone</span></li></ul></div><div class="pe-arrow" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowRight"/></svg></div><div class="pe-card pe-so"><div class="lab">SO THE COURSE</div><ul><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span>Each part takes 15 minutes or less, about 20 minutes in all</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span>Progress is saved after every step</span></li><li><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg><span>It works on a computer and on a phone</span></li></ul></div></div>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">HEARD, one decision for each step</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <ol class="heard" aria-label="The five steps of HEARD"><li><span class="h-l" aria-hidden="true">H</span><b>Hear</b><span>Let her tell it, and let her finish</span></li><li><span class="h-l" aria-hidden="true">E</span><b>Empathize</b><span>Name the feeling and say her need back</span></li><li><span class="h-l" aria-hidden="true">A</span><b>Apologize</b><span>Say what Cozy got wrong, and keep names private</span></li><li><span class="h-l" aria-hidden="true">R</span><b>Resolve</b><span>Agree on one next step, with an owner and a day</span></li><li><span class="h-l" aria-hidden="true">D</span><b>Diagnose</b><span>Keep the case open until she says it worked</span></li></ol>
-            <p class="note src-note">HEARD is a service recovery technique taught by the <a href="https://www.landscapemanagement.net/?p=72027" target="_blank" rel="noopener">Disney Institute</a>.</p>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><span class="fold-name">Two parts of the course</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="flow" role="group" aria-label="The learner’s path"><ol class="f-main"><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg><span><b>Part 1, the call.</b> Five decisions, one for each step of HEARD</span></li></ol><div class="f-lanes"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><div class="f-lane f-wrong"><div class="lab">IF A DECISION WENT WRONG</div><ol><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-calendar"/></svg><span>A week later, Sofia scores Cozy in the survey</span></li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-rewind"/></svg><span>A debrief marks each decision, and the learner rewinds to the first one that went wrong</span></li></ol><p class="f-step f-alt"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-hangup"/></svg><span>If the learner hangs up on Sofia twice, the call starts again.</span></p></div><div class="f-lane f-right"><div class="lab">IF ALL FIVE WENT RIGHT</div><p class="f-go">The learner moves on to <b>Part 2</b>.</p><ol><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg><span>The learner logs the case in Cozy Desk from the call note</span></li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-forward"/></svg><span>The course moves ahead to the call back on the promised day</span></li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-star"/></svg><span>Sofia scores Cozy <b>5/5</b></span></li></ol></div><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></div><ol class="f-main"><li class="f-step"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><span>After the course, the learner can <b>practice more</b> if they want, in three ways: a new call, a private talk and a log entry to write</span></li></ol></div>
-          </div>
-        </details>
-        <details class="fold" open>
-          <summary><span class="fold-name">Screens from the course</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-          <div class="fold-body">
-            <div class="shots">
-              <button type="button" class="shot" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-800.webp" alt="Decision 1 of the call: Sofia's phone, her opening lines, and three replies to choose from, with Son's guide bar." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">The call, at one of its five decisions</span></button>
-              <button type="button" class="shot" data-image="assets/projects/wmu-log.webp" data-title="Log in Cozy Desk" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-log-800.webp" alt="The log entry in Cozy Desk, filled in from the learner's call note." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Part 2, logging the case from the note</span></button>
-              <button type="button" class="shot" data-image="assets/projects/wmu-debrief.webp" data-title="Debrief" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief-800.webp" alt="The debrief after a weak choice, with a button to rewind to that decision." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">The debrief after a call that went wrong</span></button>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">STORYBOARD &amp; VISUAL DESIGN</h3></div>
-      </div>
-      <p class="keyline">I wrote the lines and screens in a text-based storyboard first, then designed the look of the course and the Cozy brand.</p>
-      <p>I began with <b>a mood board</b> of coworking spaces, phone call screens and front-desk software, since the course happens on <b>a phone</b> and <b>a desk computer</b>. I then set the look in <b>a style guide</b>: a dark ground, light paper boxes, an amber lamp color and <b>faces with a word for each mood</b>. Next, I made <b>mockups of the 16 screens</b> and <b>a clickable prototype</b> with <b>five decisions, one for each step of HEARD</b>, and refined them after the first round.</p>
-      <div class="shots single">
-        <button type="button" class="shot" data-image="assets/projects/wmu-storyboard.webp" data-title="Storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="A page of the storyboard for decision 1 of the call." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">Storyboard: decision 1 of the call, with each option, Sofia’s reply and Son’s line.</span></button>
-      </div>
-      <div class="shots pair">
-        <button type="button" class="shot" data-image="assets/projects/wmu-call-before.webp" data-title="Call with Sofia, before" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call-before.webp" alt="The call screen in the first design, with Sofia's lines in dark bubbles." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">Before: Sofia’s lines in dark bubbles.</span></button>
-        <button type="button" class="shot" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia, after" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-call.webp" alt="Decision 1 of the call: Sofia's phone, her opening lines, and three replies to choose from, with Son's guide bar." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">After: her lines on light paper.</span></button>
-      </div>
-      <div class="shots single">
-        <button type="button" class="shot" data-image="assets/projects/wmu-style-guide.webp" data-title="Style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-style-guide.webp" alt="Twelve color cards from the style guide, from the night ground, the paper and the lamp to the four zones and the feedback colors, each with its value and role, beside sixteen of the course’s icons." width="1440" height="900" loading="lazy" decoding="async"><span class="shot-cap">Style guide: the colors, each with its value and role, and some of the icons.</span></button>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg><h3 class="lab">DEVELOPMENT</h3></div>
-      </div>
-      <p class="keyline">I built Hear Them Out as a web app, so it runs in a browser on a computer or a phone.</p>
-      <p>The course logic works like an <b>Articulate Storyline</b> project, with <b>states, variables and triggers</b>. Each step of the course is a state, variables keep the learner’s choices, which decide the score Sofia gives Cozy in the survey, and triggers move the learner to the next step.</p>
-      <p>In code, React draws the screens, XState runs these states and triggers, Zod checks the content and Motion runs the animations. Sofia’s lines are <b>synthetic speech</b>, also shown on screen, and in a <b>practice call</b> after the course, an AI model plays Omar, a member. <b>Browser tests</b> run through the course on a desktop, a laptop and a phone, to make sure it works smoothly on each.</p>
-    </section>
-
-    <section class="cs" data-kind="goal">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-thought"/></svg><h3 class="lab">RESULTS &amp; TAKEAWAYS</h3></div>
-      </div>
-      <p class="keyline">I will know the solutions work when the member survey and the issue log show it.</p>
-      <div class="measures"><table aria-label="How each solution will be measured"><tr><th scope="col">Solution</th><th scope="col">Measure</th><th scope="col">When</th></tr><tr><th scope="row"><b>Follow-up process and call practice: the course</b></th><td data-label="Measure">First-try results for each step of HEARD, to show which step is hardest</td><td data-label="When">In the course</td></tr><tr><th scope="row"><b>Follow-up process and call practice: the log</b></th><td data-label="Measure">9 in 10 complaints have a dated next step, and the member hears back by that date</td><td data-label="When">Every week, in the log</td></tr><tr><th scope="row"><b>Space rules members can see</b></th><td data-label="Measure">Complaints about the shared space per week, by zone and for the kitchen</td><td data-label="When">Every week</td></tr><tr><th scope="row"><b>Set steps for Wi-Fi outages</b></th><td data-label="Measure">Minutes to the first notice, and the same compensation on every shift, from the outage log</td><td data-label="When">Every outage</td></tr><tr><th scope="row"><b>All three solutions</b></th><td data-label="Measure">The complaint score: 3.2/5, then 3.8/5. Overall satisfaction: 3.5/5, then 4.0/5</td><td data-label="When">After each quarter, in the member survey</td></tr></table></div>
-      <p>If the log reaches 9 in 10 but the complaint score stays at 3.2/5, staff are following up on time, so the next question is whether the options they offer meet members’ needs.</p>
-      <p>The course measures Kirkpatrick’s levels 1 and 2, and the issue log and the member survey measure levels 3 and 4.</p>
-      <p>I had put a lot of time and effort into this project, and it taught me many lessons.</p>
-      <ul class="takeaways"><li><b>Plan slow, build fast.</b> Planning every line and screen before building felt slow at first, but it saved a lot of time later, when I had to change things.</li><li><b>Plan for the unplanned.</b> However carefully I planned, small issues still came up that I only found after building the prototype, so I now leave buffer time to fix them.</li><li><b>Go beyond drag and drop.</b> Artificial intelligence is a great assistant. With it, I could build a voiced phone call and an open practice call, things that traditional drag-and-drop authoring tools make hard.</li></ul>
+      <p class="wmu-meta">My role: define the learning logic, make design decisions and review the experience. AI supports content and code development, synthetic speech and optional role-play practice.</p>
+      <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-storyboard.webp" data-title="Storyboard specification" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-storyboard.webp" alt="Storyboard specification" loading="lazy" decoding="async"><span class="shot-cap">Input · Learning decisions and feedback</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Working simulation" data-kicker="WHY MEMBERS ARE UNHAPPY"><img src="assets/projects/wmu-debrief.webp" alt="Working simulation" loading="lazy" decoding="async"><span class="shot-cap">Output · State-based branching and debrief</span></button></div>
+      <div class="wmu-tags"><span class="tag">CLAUDE</span><span class="tag">GEMINI</span><span class="tag">REACT</span><span class="tag">XSTATE</span><span class="tag">GITHUB</span></div>
     </section>
 
     <section class="cs" data-kind="docs">
       <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><h3 class="lab">DOCUMENTS &amp; CREDITS</h3></div>
+        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><h3 class="lab">07 · DOCUMENTS &amp; CREDITS</h3></div>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span>Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
@@ -415,6 +326,7 @@
         </div>
       </template>
     </section>
+
   </article>
 </section>
 
