@@ -948,4 +948,12 @@
 
   route();
   if (openDeepLink) openDeepLink();
+
+  // ---- the guide's phone on the Why Members Are Unhappy page: the frame takes the phone's height (sent by the document) ----
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || !e.data.cozyPhoneHeight) return;
+    document.querySelectorAll('iframe.wmu-phone-doc').forEach(f => {
+      if (f.contentWindow === e.source) f.style.height = e.data.cozyPhoneHeight + 'px';
+    });
+  });
 })();
