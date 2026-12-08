@@ -20,9 +20,14 @@ This repository holds the code of the module.
 
 [Try the module](https://delivery-scenario.vercel.app/)
 
-- [Slide 1: drivers put the steps in order.](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
-- [Slide 4: drivers take a phone call with captions.](https://duongngochongson.vercel.app/assets/projects/ds-call.webp)
-- [Slide 6: drivers choose the safe place.](https://duongngochongson.vercel.app/assets/projects/ds-safe-place.webp)
+**Slide 1 · Put the steps in order**
+
+[Slide 1 of the module: the six steps of a not-home stop, to put in order, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
+
+1. Top bar
+2. Scenario and instructions
+3. Drag-and-drop steps
+4. Action bar
 
 ### Four job aid cards
 
