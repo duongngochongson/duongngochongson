@@ -81,9 +81,6 @@
 .wmu-showcase .wmu-arrow{display:inline-flex;color:var(--tone)}
 .wmu-showcase .wmu-arrow .ic{--ic:18}
 .wmu-showcase .wmu-s{background:var(--tint);color:var(--ink);font:var(--type-strong);border-radius:var(--radius-box);padding:10px 14px;text-align:left}
-.wmu-showcase .wmu-hl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-.wmu-showcase .wmu-hl h4{margin:0}
-.wmu-showcase .wmu-tag{background:var(--surface)}
 .wmu-showcase .wmu-callout{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:var(--gap-boxes) 22px;align-items:start;position:relative}
 .wmu-showcase .wmu-callout .wmu-co-img{position:relative;display:block;grid-column:1;grid-row:1}
 .wmu-showcase .wmu-callout .wmu-co-img img{display:block}
@@ -93,12 +90,14 @@
 .wmu-showcase .c2{--c:var(--a2);--tone:var(--a2-ink)}
 .wmu-showcase .c3{--c:var(--a3);--tone:var(--a3-ink)}
 .wmu-showcase .c4{--c:var(--a4);--tone:var(--a4-ink)}
+.wmu-showcase .c5{--c:var(--a6);--tone:oklch(.5 .16 0)}
+:root[data-theme="dark"] .wmu-showcase .c5{--tone:var(--a6)}
 @media (hover:hover){.wmu-showcase .wmu-co-img:hover .mk{transform:translateY(-2px)}}
 .wmu-showcase .wmu-callout .mk{grid-column:1;grid-row:1}
 .wmu-showcase .wmu-legend{grid-column:2;grid-row:1;display:grid;gap:10px;align-content:start}
 .wmu-showcase .wmu-part{margin:0;font:var(--type-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--faint)}
 .wmu-showcase .wmu-legend ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.wmu-showcase .wmu-legend li{display:flex;align-items:center;gap:10px;font:var(--type-strong);color:var(--tone)}
+.wmu-showcase .wmu-legend li{display:flex;align-items:center;gap:10px;text-align:left;hyphens:manual;font:var(--type-strong);color:var(--tone)}
 .wmu-showcase .wmu-legend li::before{content:attr(value);flex:none;width:22px;height:22px;border-radius:7px;background:var(--tone);color:var(--card);font:700 12px/22px var(--sans);text-align:center}
 .wmu-showcase .wmu-pair{display:grid;gap:12px var(--gap-boxes);align-items:start}
 .wmu-showcase .wmu-pair-jobs{grid-template-columns:768fr 457fr}
@@ -120,21 +119,23 @@
 .wmu-showcase .wmu-ps li{grid-template-columns:minmax(0,1fr) auto minmax(0,.85fr);gap:8px}
 .wmu-showcase .wmu-s{padding:8px 10px}
 .wmu-showcase .wf-split{grid-template-columns:minmax(0,1fr)}
-.wmu-showcase .wf-chips{margin-left:0;flex:1 1 100%;justify-content:flex-start}
 }
 /* the workflow: rows like a fold's title row (an icon in a circle, a name, chips), lanes like the learner's path */
 .wmu-showcase .wmu-flow{margin:0;display:grid;gap:10px}
+.wmu-showcase .wmu-italic{text-align:center;hyphens:manual}
 .wmu-showcase .wmu-flow ol{list-style:none;margin:0;padding:0}
-.wmu-showcase .wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--surface);border-radius:var(--radius-box);padding:var(--pad-item);text-align:left}
+.wmu-showcase .wf-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--surface);border-radius:var(--radius-box);padding:var(--pad-item);text-align:center}
 .wmu-showcase .wf-row .row-ic{background:var(--card)}
 .wmu-showcase .wf-name{font:var(--type-name);color:var(--ink)}
-.wmu-showcase .wf-chips{list-style:none;margin:0 0 0 auto;padding:0;display:flex;flex-wrap:wrap;gap:var(--gap-lines);justify-content:flex-end}
+.wmu-showcase .wf-chips{list-style:none;margin:0;padding:0;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:var(--gap-lines);justify-content:center}
 .wmu-showcase .wf-chips li{font:var(--type-chip);color:var(--muted);background:var(--card);border-radius:var(--radius-pill);padding:var(--pad-tag)}
 .wmu-showcase .wf-down{display:flex;justify-content:center;color:var(--faint)}
 .wmu-showcase .wf-down .ic{--ic:14}
 .wmu-showcase .wf-design{display:grid;gap:10px}
 .wmu-showcase .wf-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes)}
-.wmu-showcase .wf-lane h4{display:flex;align-items:center;gap:8px;margin:0}
+.wmu-showcase .wf-lane h4{display:flex;align-items:center;justify-content:center;gap:8px;margin:0}
+.wmu-showcase .f-lane .f-step{justify-content:center;text-align:center}
+.wmu-showcase .f-lane .f-step>.f-down{left:50%;margin-left:-6px}
 .wmu-showcase .wf-lane .sq{width:18px;height:18px;border-radius:var(--radius-mark);box-sizing:border-box;border:var(--line-accent) solid var(--sec)}
 .wmu-showcase .wf-train{border:var(--line-accent) solid var(--sec)}
 .wmu-showcase .wf-train .sq{background:var(--sec)}
@@ -335,9 +336,9 @@
     <section class="cs wmu-feature" data-kind="made">
       <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">THE SOLUTIONS</h3></div></div>
       <div class="wmu-subsection">
-        <div class="wmu-heading"><div class="wmu-hl"><h4>Online Course</h4><span class="tag wmu-tag">Hear Them Out</span></div><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
-        <div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-call.webp" alt="Part 1 of Hear Them Out: a phone call with Sofia, an annoyed member, and the replies the learner can choose from" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c1" style="left:3.5%;top:9.8%;width:20.8%;height:66.3%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:30%;top:62.1%;width:38.3%;height:36.6%" aria-hidden="true"><i>2</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Part 1 · Branching phone call scenario</h5><ol><li class="c1" value="1">Sofia's call</li><li class="c2" value="2">Reply choices</li></ol></div></div>
-        <div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log.webp" alt="Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c3" style="left:1.9%;top:18.6%;width:21.9%;height:79%" aria-hidden="true"><i>3</i></span><span class="mk c4" style="left:24.3%;top:20.4%;width:43.3%;height:77.6%" aria-hidden="true"><i>4</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Part 2 · Software simulation</h5><ol><li class="c3" value="3">Your note</li><li class="c4" value="4">Log entry form</li></ol></div></div>
+        <div class="wmu-heading"><h4>E-learning product: Hear Them Out</h4><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
+        <div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-call.webp" alt="Part 1 of Hear Them Out: the whole screen of the simulated phone call, with its parts numbered" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c1" style="left:0.8%;top:0.8%;width:98.4%;height:6.2%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:3.5%;top:9.8%;width:20.8%;height:66.3%" aria-hidden="true"><i>2</i></span><span class="mk c3" style="left:30%;top:8.7%;width:38.3%;height:51.5%" aria-hidden="true"><i>3</i></span><span class="mk c4" style="left:70.5%;top:8.4%;width:27.9%;height:7.6%" aria-hidden="true"><i>4</i></span><span class="mk c5" style="left:30%;top:62.1%;width:38.3%;height:36.6%" aria-hidden="true"><i>5</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Part 1 · Branching phone call scenario</h5><ol><li class="c1" value="1">Navigation bar</li><li class="c2" value="2">Simulated phone call screen</li><li class="c3" value="3">Customer Sofia's complaints</li><li class="c4" value="4">Course guide NPC</li><li class="c5" value="5">Branching choices</li></ol></div></div>
+        <div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log.webp" alt="Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint, with its parts numbered" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c1" style="left:2.2%;top:20.6%;width:20.7%;height:11.1%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:1.9%;top:36.7%;width:21.9%;height:61.3%" aria-hidden="true"><i>2</i></span><span class="mk c3" style="left:24.3%;top:20.4%;width:43.3%;height:77.6%" aria-hidden="true"><i>3</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Part 2 · Software simulation</h5><ol><li class="c1" value="1">Member search</li><li class="c2" value="2">Your note</li><li class="c3" value="3">Log entry form</li></ol></div></div>
       </div>
       <div class="wmu-subsection">
         <div class="wmu-heading"><h4>Job Aids</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="Job aids" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div>
@@ -349,8 +350,8 @@
       <div class="wmu-subsection">
         <div class="wmu-heading"><h4>Customer Guides</h4></div>
         <div class="wmu-pair wmu-pair-guides">
-          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5></div><p>Signs, zone tape and kitchen labels (seen in the space)</p><button type="button" class="shot wmu-shot wmu-signs" data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" width="1100" height="756" loading="lazy" decoding="async"></button></div>
-          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Cozy in 60 Seconds" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div><p>First-day guide (touch to use)</p><div class="wmu-phone-box"><iframe class="wmu-phone-doc" src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html?phone" title="Cozy in 60 Seconds, the guide on a phone" loading="lazy"></iframe></div></div>
+          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5></div><p>Signs, zone tape and kitchen labels posted in easy-to-see places</p><button type="button" class="shot wmu-shot wmu-signs" data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" width="1100" height="756" loading="lazy" decoding="async"></button></div>
+          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Cozy in 60 Seconds" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div><p>First-day overview of the space for new customers (touch to use)</p><div class="wmu-phone-box"><iframe class="wmu-phone-doc" src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html?phone" title="Cozy in 60 Seconds, the guide on a phone" loading="lazy"></iframe></div></div>
         </div>
       </div>
     </section>

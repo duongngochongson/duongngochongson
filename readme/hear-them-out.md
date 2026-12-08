@@ -16,23 +16,27 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 ## The solutions
 
-### Online Course · Hear Them Out
+### E-learning product: Hear Them Out
 
 [Try the course](https://hear-them-out.vercel.app/)
 
 **Part 1 · Branching phone call scenario**
 
-[Part 1 of Hear Them Out: a phone call with Sofia, an annoyed member, and the replies the learner can choose from](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
+[Part 1 of Hear Them Out: the whole screen of the simulated phone call, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
 
-1. Sofia's call
-2. Reply choices
+1. Navigation bar
+2. Simulated phone call screen
+3. Customer Sofia's complaints
+4. Course guide NPC
+5. Branching choices
 
 **Part 2 · Software simulation**
 
-[Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint](https://duongngochongson.vercel.app/assets/projects/wmu-log.webp)
+[Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-log.webp)
 
-3. Your note
-4. Log entry form
+1. Member search
+2. Your note
+3. Log entry form
 
 ### Job Aids
 
@@ -50,7 +54,7 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 #### Shared-Space Signs & Labels
 
-Signs, zone tape and kitchen labels (seen in the space)
+Signs, zone tape and kitchen labels posted in easy-to-see places
 
 [Shared-space signs and labels](https://duongngochongson.vercel.app/assets/projects/wmu-signs.webp)
 
@@ -58,7 +62,7 @@ Signs, zone tape and kitchen labels (seen in the space)
 
 [View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html)
 
-First-day guide (touch to use)
+First-day overview of the space for new customers (touch to use)
 
 ## Analysis & design
 
