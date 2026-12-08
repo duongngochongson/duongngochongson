@@ -160,6 +160,12 @@
 .wmu-showcase summary.wmu-center .cs-title{grid-column:2}
 .wmu-showcase summary.wmu-center .fold-chev{grid-column:3;justify-self:end}
 .wmu-showcase .wmu-try{display:flex;justify-content:flex-end}
+/* the phone picture: narrower than a screen picture, with its legend beside it */
+.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:minmax(0,300px) max-content;justify-content:center;gap:var(--gap-boxes) 36px}
+.wmu-showcase .cs.wmu-docs .cta-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wmu-showcase .cs.wmu-docs .cta-row>*{justify-content:center;min-width:0;white-space:nowrap}
+@container case (max-width:760px){.wmu-showcase .cs.wmu-docs .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container case (max-width:560px){.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:minmax(0,300px);gap:var(--gap-boxes) 0}}
 /* the three solutions: no box of their own inside the section's box, only a hairline between them, so the content gets the full width */
 .wmu-showcase .wmu-toggles{gap:0}
 .wmu-showcase .wmu-toggle{border:0;border-radius:0}
@@ -471,49 +477,28 @@
 
     <section class="cs wmu-feature" data-kind="made">
       <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">THE SOLUTIONS</h3></div></div>
-      <div class="folds wmu-toggles"><details class="fold wmu-toggle" open><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg></span><span class="fold-name">Mobile training module</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><div class="wmu-try"><a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener">Try the module <span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div><div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/ds-sequence.webp" data-title="Slide structure" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-sequence.webp" alt="A slide of the module with its four parts numbered: the top bar, the scenario and instructions, the practice activity and the action bar" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c1" style="left:0.8%;top:0.8%;width:98.4%;height:7.4%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:11.2%;top:9.5%;width:62.2%;height:35%" aria-hidden="true"><i>2</i></span><span class="mk mk-open c3" style="left:11.2%;top:46.3%;width:62.2%;height:45.1%" aria-hidden="true"><i>3</i></span><span class="mk c4" style="left:0.8%;top:91.8%;width:98.4%;height:7.4%" aria-hidden="true"><i>4</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Slide structure</h5><ol><li class="c1" value="1">Progress bar and job aid link</li><li class="c2" value="2">Scenario and instructions</li><li class="c3" value="3">Practice activity</li><li class="c4" value="4">Action bar</li></ol></div></div></div></details><details class="fold wmu-toggle"><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg></span><span class="fold-name">Four job aid cards</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-job-aids-all.webp" data-title="Job aids" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-job-aids-all.webp" alt="The four job aids: Sequence, Handling codes, Safe place and Call moves." width="1000" height="740" loading="lazy" decoding="async"></button></div></details><details class="fold wmu-toggle"><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-layout"/></svg></span><span class="fold-name">Two operational changes</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-operations.webp" data-title="Two changes in operations" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-operations.webp" alt="The two changes in operations, from the action map: count neighbor and pickup-point handovers as first-attempt successes on the driver scorecard, and show the handling code and stop notes on the arrival screen." width="1255" height="270" loading="lazy" decoding="async"></button></div></details></div>
+      <div class="folds wmu-toggles"><details class="fold wmu-toggle" open><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg></span><span class="fold-name">Mobile training module</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><div class="wmu-try"><a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener">Try the module <span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div><div class="wmu-callout wmu-co-phone"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/ds-module-phone.webp" data-title="Slide structure" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-module-phone.webp" alt="A slide of the module on a phone, with its four parts numbered: the top bar, the scenario, the practice activity and the action bar" width="808" height="1408" loading="lazy" decoding="async"><span class="mk c1" style="left:6.44%;top:1.42%;width:88.12%;height:7.95%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:6.44%;top:11.36%;width:88.12%;height:30.4%" aria-hidden="true"><i>2</i></span><span class="mk c3" style="left:6.44%;top:42.33%;width:88.12%;height:45.74%" aria-hidden="true"><i>3</i></span><span class="mk c4" style="left:6.44%;top:90.2%;width:88.12%;height:8.24%" aria-hidden="true"><i>4</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Slide structure</h5><ol><li class="c1" value="1">Progress bar and job aid link</li><li class="c2" value="2">Scenario</li><li class="c3" value="3">Practice activity and feedback</li><li class="c4" value="4">Action bar</li></ol></div></div></div></details><details class="fold wmu-toggle"><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg></span><span class="fold-name">Four job aid cards</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-job-aids-all.webp" data-title="Job aids" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-job-aids-all.webp" alt="The four job aids: Sequence, Handling codes, Safe place and Call moves." width="1000" height="740" loading="lazy" decoding="async"></button></div></details><details class="fold wmu-toggle"><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-layout"/></svg></span><span class="fold-name">Two operational changes</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-operations.webp" data-title="Two changes in operations" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-operations.webp" alt="The two changes in operations, from the action map: count neighbor and pickup-point handovers as first-attempt successes on the driver scorecard, and show the handling code and stop notes on the arrival screen." width="1255" height="270" loading="lazy" decoding="async"></button></div></details></div>
     </section>
 
     <section class="cs" data-kind="problem">
       <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">ANALYSIS &amp; DESIGN</h3></div></div>
-      <figure class="wmu-flow wf-h" aria-label="The design process: set a goal, define the expected behavior, design solutions">
-        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg></span><b class="wf-name">Set a goal</b></div>
+      <figure class="wmu-flow wf-h" aria-label="The design process: define the goal, describe the expected behavior, design solutions">
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg></span><b class="wf-name">Define the goal</b></div>
         <span class="wf-right" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span>
-        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg></span><b class="wf-name">Define the expected behavior</b></div>
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg></span><b class="wf-name">Describe the expected behavior</b></div>
         <span class="wf-right" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span>
         <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg></span><b class="wf-name">Design solutions</b></div>
       </figure>
       <p class="wmu-italic"><em>I started by setting a goal and describing how drivers should behave when nobody answers the door. I then looked at what stops that from happening and matched each barrier with a fix: practice, job aid cards or a change in how the work is run.</em></p>
     </section>
 
-    <section class="cs wmu-more" data-kind="docs">
-      <details class="wmu-fold">
-        <summary class="cs-head wmu-section-head wmu-center"><span class="cs-title"><h3 class="lab">MORE INFO</h3></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
-        <div class="wmu-more-body">
-          <div class="wmu-subsection">
-            <div class="wmu-heading"><h4>Visual Design</h4><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div>
-            <div class="wmu-item wmu-guide">
-              <div class="wmu-guide-text">
-                <p>I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:</p>
-          <ul class="wmu-list">
-            <li><b>Readable on the street:</b> text of 16px or more, 7:1 contrast for body text and 44px controls.</li>
-            <li><b>One thing per screen.</b></li>
-            <li><b>Meaning never by color alone.</b></li>
-          </ul>
-              </div>
-              <div class="wmu-guide-phone"><button type="button" class="shot wmu-shot" data-image="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" data-title="Screen anatomy" data-kicker="VISUAL DESIGN"><img src="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" alt="A slide of the module on a phone 360px wide, with its three zones numbered: the top bar, the task zone and the action bar." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">The three zones of a slide: the top bar, the task zone and the action bar.</span></button></div>
-            </div>
-          </div>
-          <div class="wmu-subsection">
-            <div class="wmu-heading"><h4>Documents &amp; Credits</h4></div>
-            <div class="cta-row">
+    <section class="cs wmu-docs" data-kind="docs">
+      <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">DOCUMENTS &amp; CREDITS</h3></div></div>
+      <div class="cta-row wmu-docs-row">
               <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html" data-title="Diagrams" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span>Diagrams</span></button>
               <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span>Style guide</span></button>
               <button type="button" class="doc-btn" data-doc="credits-ds"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
             </div>
-          </div>
-        </div>
-      </details>
     </section>
 
     <template id="credits-ds" class="credits" data-title="Credits" data-kicker="NOT-HOME DELIVERY STOP">

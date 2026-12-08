@@ -22,11 +22,11 @@ This repository holds the code of the module.
 
 **Slide structure**
 
-[A slide of the module with its four parts numbered: the top bar, the scenario and instructions, the practice activity and the action bar](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
+[A slide of the module on a phone, with its four parts numbered: the top bar, the scenario, the practice activity and the action bar](https://duongngochongson.vercel.app/assets/projects/ds-module-phone.webp)
 
 1. Progress bar and job aid link
-2. Scenario and instructions
-3. Practice activity
+2. Scenario
+3. Practice activity and feedback
 4. Action bar
 
 ### Four job aid cards
@@ -39,27 +39,13 @@ This repository holds the code of the module.
 
 ## Analysis & design
 
-1. **Set a goal**
-2. **Define the expected behavior**
+1. **Define the goal**
+2. **Describe the expected behavior**
 3. **Design solutions**
 
 I started by setting a goal and describing how drivers should behave when nobody answers the door. I then looked at what stops that from happening and matched each barrier with a fix: practice, job aid cards or a change in how the work is run.
 
-## More info
-
-### Visual Design
-
-[View](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
-
-I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:
-
-- **Readable on the street:** text of 16px or more, 7:1 contrast for body text and 44px controls.
-- **One thing per screen.**
-- **Meaning never by color alone.**
-
-[The three zones of a slide: the top bar, the task zone and the action bar.](https://duongngochongson.vercel.app/work/not-home-delivery-stop/style-guide/screen-anatomy.webp)
-
-### Documents & Credits
+## Documents & credits
 
 [Diagrams](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html) · [Style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
 
