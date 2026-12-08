@@ -83,6 +83,11 @@
 .wmu-showcase .wmu-arrow .ic{--ic:18}
 .wmu-showcase .wmu-s{display:flex;align-items:center;gap:10px;background:var(--tint);color:var(--ink);font:var(--type-strong);border-radius:var(--radius-box);padding:10px 14px;text-align:left}
 .wmu-showcase .wmu-s .ic,.wmu-showcase .wmu-h-ic .ic{--ic:20;flex:none;color:var(--a3-ink)}
+/* the blue solution boxes in the overview: they lift like a button on hover, as a nudge only; they are not links */
+.wmu-showcase .wmu-s{transition:transform var(--ease-press),box-shadow var(--ease-press)}
+@media (hover:hover){.wmu-showcase .wmu-s:hover{box-shadow:var(--lift)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wmu-showcase .wmu-s:hover{transform:translateY(-2px)}}
+.wmu-showcase .wmu-s:active{transform:none;box-shadow:none}
 .wmu-showcase .wmu-h-ic{display:flex;align-items:center;gap:var(--gap-icon)}
 .wmu-showcase .wmu-callout{display:grid;grid-template-columns:minmax(0,460px) 236px;justify-content:center;gap:var(--gap-boxes) 22px;align-items:start;position:relative}
 .wmu-showcase .wmu-callout .wmu-co-img{position:relative;display:block;grid-column:1;grid-row:1}
