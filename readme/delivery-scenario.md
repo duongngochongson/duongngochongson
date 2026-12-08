@@ -32,7 +32,13 @@ This repository holds the code of the module.
 
 ### Four job aid cards
 
-[The four job aids: Sequence, Handling codes, Safe place and Call moves.](https://duongngochongson.vercel.app/assets/projects/ds-job-aids-all.webp)
+[The Sequence job aid card: the six steps of a not-home stop.](https://duongngochongson.vercel.app/assets/projects/ds-card-sequence.webp)
+
+[The Handling codes job aid card: STD, SIG and AGE, and what each one allows.](https://duongngochongson.vercel.app/assets/projects/ds-card-handling-codes.webp)
+
+[The Safe place job aid card: the four rules a safe place meets.](https://duongngochongson.vercel.app/assets/projects/ds-card-safe-place.webp)
+
+[The Call moves job aid card: the three things to do on the call.](https://duongngochongson.vercel.app/assets/projects/ds-card-call-moves.webp)
 
 ### Two operational changes
 

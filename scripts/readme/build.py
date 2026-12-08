@@ -439,7 +439,7 @@ def join_blocks(blocks):
 
 
 SKIP = {'cs-head'}
-WMU_GROUPS = {'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro'}
+WMU_GROUPS = {'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro', 'wmu-cards'}
 LIST_ITEM = re.compile(r'\s*(?:[-*+]|\d+[.)])\s')
 
 
