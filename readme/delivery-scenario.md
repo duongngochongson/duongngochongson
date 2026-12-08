@@ -44,8 +44,8 @@ This repository holds the code of the module.
 
 **→ Operations · Two changes for what training cannot fix**
 
-- **A1** Count neighbor and pickup-point handovers as successes
-- **A2** Show the stop notes on the arrival screen
+- **A1** Count deliveries to neighbors or pickup points as successful deliveries.
+- **A2** Show delivery instructions when the driver arrives.
 
 ## Analysis & design
 
