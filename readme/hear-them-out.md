@@ -20,12 +20,12 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Try the course](https://hear-them-out.vercel.app/)
 
-**Part 1 · Branching phone call scenario**
+**Part 1 · Phone call scenario**
 
 [Part 1 of Hear Them Out: the whole screen of the simulated phone call, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
 
 1. Navigation bar
-2. Simulated phone call screen
+2. Simulated phone screen
 3. Customer Sofia's complaints
 4. Course guide NPC
 5. Branching choices
@@ -34,9 +34,9 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-log.webp)
 
-1. Member search
-2. Your note
-3. Log entry form
+1. Customer name search
+2. Your note from part 1's call
+3. Complaint Entry Section
 
 ### Job Aids
 
