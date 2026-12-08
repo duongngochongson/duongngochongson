@@ -20,7 +20,7 @@ This repository holds the code of the module.
 
 ### 2.2 · Job Aids
 
-[The Sequence card, one of the four job aids.](https://duongngochongson.vercel.app/assets/projects/ds-job-aid.webp)
+[The four job aids: Sequence, Handling codes, Safe place and Call moves.](https://duongngochongson.vercel.app/assets/projects/ds-job-aids-all.webp)
 
 ## 03 · Instructional design
 
