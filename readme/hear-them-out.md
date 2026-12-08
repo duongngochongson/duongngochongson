@@ -4,29 +4,37 @@ _Concept project_
 
 Cozy, a coworking business, is facing low member satisfaction.
 
-This project addresses three root causes through a scenario-based e-learning course, job aids, and customer guides.
+This project addresses three root causes through three tailored solutions:
 
-- Staff handle complaints ineffectively. → **Online course**
-- Staff respond inconsistently to Wi-Fi outages. → **Job aids**
+- Staff handle complaints ineffectively. → **Scenario-based e-learning course**
+- Staff respond inconsistently to Wi-Fi outages. → **Staff job aids**
 - Customers do not always follow shared-space rules. → **Customer guides**
 
 This repository holds the code of Hear Them Out, the course this project led to.
 
 [The project page](https://duongngochongson.vercel.app/#portfolio/why-members-are-unhappy)
 
-## 02 · The solutions
+## The solutions
 
-### 2.1 · Online Course
+### Online Course · Hear Them Out
 
 [Try the course](https://hear-them-out.vercel.app/)
 
-#### Hear Them Out
+**Part 1 · Branching phone call scenario**
 
-[Part 1 · Branching phone call scenario](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
+[Part 1 of Hear Them Out: a phone call with Sofia, an annoyed member, and the replies the learner can choose from](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
 
-[Part 2 · Software simulation](https://duongngochongson.vercel.app/assets/projects/wmu-log.webp)
+1. Sofia's call
+2. Reply choices
 
-### 2.2 · Job Aids
+**Part 2 · Software simulation**
+
+[Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint](https://duongngochongson.vercel.app/assets/projects/wmu-log.webp)
+
+3. Your note
+4. Log entry form
+
+### Job Aids
 
 [View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html)
 
@@ -38,9 +46,11 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Wi-Fi Outage Checklist](https://duongngochongson.vercel.app/assets/projects/wmu-wifi-card.webp)
 
-### 2.3 · Customer Guides
+### Customer Guides
 
 #### Shared-Space Signs & Labels
+
+Signs, zone tape and kitchen labels (seen in the space)
 
 [Shared-space signs and labels](https://duongngochongson.vercel.app/assets/projects/wmu-signs.webp)
 
@@ -48,26 +58,18 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html)
 
-[Three screens of the Cozy in 60 Seconds guide: the welcome, the zones and taking a call.](https://duongngochongson.vercel.app/assets/projects/wmu-guide-preview.webp)
+First-day guide (touch to use)
 
-## 03 · Analysis & design
-
-I used the Behavior Engineering Model (BEM) to identify the root causes of member dissatisfaction and determine where training or non-training solutions were needed.
-
-For the course, I used action mapping to identify the key behaviors staff needed to practice, then developed a text-based storyboard and a design document. After development and testing, an evaluation plan based on Kirkpatrick's four levels was established to assess learning, workplace behavior, and business outcomes.
+## Analysis & design
 
 - **Performance Analysis**: Member surveys, Issue logs, Behavior Engineering Model
 - **Solution Design**
   - **Training**: Action Map → Storyboard → Design Document → Hear Them Out
   - **Non-training**: Identify workplace barriers → Design performance support resources → Job Aids & Customer Guides
-- **Development & Testing**: Build · Prototype · Test · Refine
+- **Development & Testing**: Build, Prototype, Test, Refine
 - **Evaluation Plan**: Kirkpatrick's four levels
 
-## 04 · Visual design
-
-[View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Style%20Guide.dc.html)
-
-[Visual Style Guide](https://duongngochongson.vercel.app/assets/projects/wmu-style-guide.webp)
+I started by gathering and organizing data to identify the three main causes of member dissatisfaction. I then looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.
 
 ## More info
 
@@ -95,6 +97,12 @@ For the course, I used action mapping to identify the key behaviors staff needed
 - Claude
 - GitHub
 - React and web technologies
+
+### Visual Design
+
+[View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Style%20Guide.dc.html)
+
+[Visual Style Guide](https://duongngochongson.vercel.app/assets/projects/wmu-style-guide.webp)
 
 ### Documents & Credits
 

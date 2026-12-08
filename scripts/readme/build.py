@@ -244,25 +244,25 @@ def fold_md(det):
 
 
 def flow_md(fig):
-    """The workflow diagram as a nested list: each box, and the two paths inside Solution Design."""
+    """The workflow diagram as a nested list: each row (with its chips), and the two paths inside Solution Design."""
     lines = []
+
+    def row_line(row):
+        chips = row.find(by_class('wf-chips'), optional=True)
+        name = t(row.find(by_class('wf-name')), False)
+        return f'- **{name}**' + (': ' + ', '.join(t(li) for li in chips.elements()) if chips is not None else '')
+
     for box in fig.elements():
-        if not box.has('wf-box'):
-            continue   # the arrows between the boxes
-        title = t(box.find(by_tag('b')), False)
-        chips = box.find(by_class('wf-chips'), optional=True)
-        sub = box.find(by_class('wf-sub'), optional=True)
-        split = box.find(by_class('wf-split'), optional=True)
-        if chips is not None:
-            lines.append(f'- **{title}**: ' + ', '.join(t(li) for li in chips.elements()))
-        elif sub is not None:
-            lines.append(f'- **{title}**: {t(sub)}')
-        else:
-            lines.append(f'- **{title}**')
-        if split is not None:
-            for lane in split.elements():
-                steps = ' → '.join(t(li) for li in lane.find(by_tag('ol')).elements())
-                lines.append(f'  - **{t(lane.find(by_class("wf-lab")))}**: {steps}')
+        if box.has('wf-row'):
+            lines.append(row_line(box))
+        elif box.has('wf-design'):
+            for k in box.elements():
+                if k.has('wf-row'):
+                    lines.append(row_line(k))
+                elif k.has('wf-split'):
+                    for lane in k.elements():
+                        steps = ' → '.join(t(li, False) for li in lane.find(by_tag('ol')).elements())
+                        lines.append(f'  - **{t(lane.find(by_tag("h4")), False)}**: {steps}')
     return '\n'.join(lines)
 
 
@@ -278,6 +278,12 @@ def block_md(n):
         return join_blocks([block_md(k) for k in n.find(by_class('wmu-more-body')).elements()])
     if 'wmu-ps' in c:   # problem, arrow, solution
         return bullets(f"{t(li.find(by_class('wmu-p')))} → {t(li.find(by_class('wmu-s')))}" for li in n.elements())
+    if 'wmu-callout' in c:   # a picture with numbered boxes, and the legend beside it: the part's name, then the numbered names
+        legend = n.find(by_class('wmu-legend'))
+        items = [f'{li.attrs["value"]}. {t(li, False)}' for li in legend.find(by_tag('ol')).elements()]
+        return join_blocks([f'**{t(legend.find(by_tag("h5")), False)}**', picture_md(n.find(by_tag('button'))), '\n'.join(items)])
+    if 'wmu-phone-box' in c:   # the guide on a phone, live on the page; the README links the guide itself
+        return ''
     if 'wmu-pair' in c:
         return join_blocks([block_md(k) for k in n.elements()])
     if 'wmu-flow' in c:   # the workflow, as a nested list
@@ -381,7 +387,13 @@ def block_md(n):
         return ('### ' if n.tag == 'h4' else '#### ') + t(n, False)
     if 'wmu-heading' in c:   # a heading, then the links of the buttons beside it
         links = doc_links(n)
-        return join_blocks([block_md(k) for k in n.elements() if k.tag in ('h4', 'h5')] + [' · '.join(links)])
+        heads = []
+        for k in n.elements():
+            if k.has('wmu-hl'):   # a heading with a short tag beside it (Online Course, Hear Them Out)
+                heads.append('### ' + ' · '.join(t(x, False) for x in k.elements()))
+            elif k.tag in ('h4', 'h5'):
+                heads.append(block_md(k))
+        return join_blocks(heads + [' · '.join(links)])
     if c and set(c) & WMU_GROUPS:   # boxes that only group blocks: their blocks, in order
         return join_blocks([block_md(k) for k in n.elements()])
     if n.tag == 'button' and 'shot' in c:
