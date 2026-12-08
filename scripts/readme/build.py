@@ -235,6 +235,9 @@ def fold_md(det):
     body = det.find(by_class('fold-body'))
     parts = [f'### {name}'] + ([f'_{tag_case(t(tag))}_'] if tag is not None else [])
     blocks = []
+    try_link = doc_links(head)   # a link in the title row (Try the module) comes first
+    if try_link:
+        blocks.append(' · '.join(try_link))
     for k in body.elements():
         md = block_md(k)
         if md.startswith(f'**{name}.** '):   # the persona card says its own name again
