@@ -160,6 +160,12 @@
 .wmu-showcase summary.wmu-center .cs-title{grid-column:2}
 .wmu-showcase summary.wmu-center .fold-chev{grid-column:3;justify-self:end}
 .wmu-showcase .wmu-try{display:flex;justify-content:flex-end}
+/* the three solutions: no box of their own inside the section's box, only a hairline between them, so the content gets the full width */
+.wmu-showcase .wmu-toggles{gap:0}
+.wmu-showcase .wmu-toggle{border:0;border-radius:0}
+.wmu-showcase .wmu-toggle + .wmu-toggle{border-top:var(--border-hair)}
+.wmu-showcase .wmu-toggle > summary{padding-inline:0}
+.wmu-showcase .wmu-toggle > .fold-body{padding-inline:0}
 .wmu-showcase .wmu-toggle .row-ic{color:var(--a3-ink)}
 .wmu-showcase .cs .wmu-docs-row{justify-content:center;margin-top:var(--gap-para)}
 .wmu-showcase .wmu-fold>summary{list-style:none;cursor:pointer;margin:0}
