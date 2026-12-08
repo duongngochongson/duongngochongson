@@ -172,7 +172,9 @@
 .wmu-showcase .wmu-co-phone .mk{border-width:2px}
 .wmu-showcase .wmu-co-phone .mk i{top:-8px;left:-8px;width:16px;height:16px;border-radius:5px;font:700 10px/16px var(--sans)}
 .wmu-showcase .wmu-co-phone .mk-r i{left:auto;right:-8px}
-.wmu-showcase .wmu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,250px));justify-content:center;gap:var(--gap-boxes);align-items:start}
+/* the four cards: an even 2x2 of cells, each card centered in its cell */
+.wmu-showcase .wmu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center;justify-items:center;max-width:660px;margin-inline:auto}
+.wmu-showcase .wmu-cards .wmu-shot{width:min(300px,100%)}
 /* the two operational changes: a dashed box with a heading and a row for each change, one line each */
 .wmu-showcase .wmu-ops{display:grid;gap:12px;text-align:left;hyphens:manual;padding:14px 16px;border:var(--line-accent) dashed var(--a1);border-radius:var(--radius-box);background:var(--surface)}
 .wmu-showcase .wmu-ops-head{margin:0;font:600 12px/1.4 var(--mono);color:var(--a1-ink)}
@@ -183,7 +185,7 @@
 @container case (max-width:560px){.wmu-showcase .wmu-ops-head,.wmu-showcase .wmu-ops-text{white-space:normal}}
 .wmu-showcase .cs.wmu-docs .cta-row{display:flex;flex-wrap:wrap;justify-content:center}
 .wmu-showcase .cs.wmu-docs .cta-row>*{flex:none}
-@container case (max-width:560px){.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:max-content;gap:var(--gap-boxes) 0}.wmu-showcase .wmu-co-phone .wmu-co-img{width:180px}}
+@container case (max-width:560px){.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:max-content;gap:var(--gap-boxes) 0}.wmu-showcase .wmu-co-phone .wmu-co-img{width:180px}.wmu-showcase .wmu-cards{gap:14px}}
 /* the three solutions: no box of their own inside the section's box, only a hairline between them, so the content gets the full width */
 .wmu-showcase .wmu-toggles{gap:0}
 .wmu-showcase .wmu-toggle{border:0;border-radius:0}
