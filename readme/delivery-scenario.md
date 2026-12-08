@@ -2,51 +2,62 @@
 
 _Concept project_
 
-This concept project explores how a parcel company could increase first-attempt delivery success when nobody answers the door. It proposes three solutions: a mobile training module, four job aid cards, and two operational changes to help drivers follow handling codes and choose suitable delivery alternatives.
+A parcel company is facing **low first-attempt delivery success** when nobody answers the door.
+
+This project addresses **three main barriers** through **three tailored solutions**:
+
+- Drivers need practice with the key actions. → **Mobile training module**
+- Drivers cannot easily recall the codes and rules. → **Four job aid cards**
+- Stop notes and the scorecard work against drivers. → **Two operational changes**
 
 This repository holds the code of the module.
 
-[Try the module](https://delivery-scenario.vercel.app/) · [See the action map](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map) · [The project page](https://duongngochongson.vercel.app/#portfolio/delivery-scenario)
+[The project page](https://duongngochongson.vercel.app/#portfolio/delivery-scenario)
 
-## 02 · The solutions
+## The solutions
 
-### 2.1 · Mobile Module
+### Mobile training module
 
 [Try the module](https://delivery-scenario.vercel.app/)
 
-- [Slide 1: drivers put the steps in order.](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
-- [Slide 4: drivers take a phone call with captions.](https://duongngochongson.vercel.app/assets/projects/ds-call.webp)
-- [Slide 6: drivers choose the safe place.](https://duongngochongson.vercel.app/assets/projects/ds-safe-place.webp)
+**Slide structure**
 
-### 2.2 · Job Aids
+[A slide of the module on a phone, with its five parts numbered: the progress bar, the job aids button, the question, the choices, and the answer with the Continue button](https://duongngochongson.vercel.app/assets/projects/ds-module-phone.webp)
 
-[The four job aids: Sequence, Handling codes, Safe place and Call moves.](https://duongngochongson.vercel.app/assets/projects/ds-job-aids-all.webp)
+1. Progress bar
+2. Quick access to job aids
+3. Question
+4. Choices
+5. Answer and Continue button
 
-## 03 · Instructional design
+### Four job aid cards
 
-### Action Map
+[The Sequence job aid card: the six steps of a not-home stop.](https://duongngochongson.vercel.app/assets/projects/ds-card-sequence.webp)
 
-[View diagrams](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map)
+[The Handling codes job aid card: STD, SIG and AGE, and what each one allows.](https://duongngochongson.vercel.app/assets/projects/ds-card-handling-codes.webp)
 
-[The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information.](https://duongngochongson.vercel.app/assets/projects/ds-action-map.webp)
+[The Safe place job aid card: the four rules a safe place meets.](https://duongngochongson.vercel.app/assets/projects/ds-card-safe-place.webp)
 
-### Branching Map
+[The Call moves job aid card: the three things to do on the call.](https://duongngochongson.vercel.app/assets/projects/ds-card-call-moves.webp)
 
-[The branching map of slide 7, with its two stops and where each choice leads.](https://duongngochongson.vercel.app/assets/projects/ds-branching.webp)
+### Two operational changes
 
-## 04 · Visual design
+**→ Operations · Two changes for what training cannot fix**
 
-[View style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
+- Count deliveries to neighbors or pickup points as successful deliveries.
+- Show delivery instructions when the driver arrives.
 
-### Visual Style Guide
+## Analysis & design
 
-I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:
+1. **Define the goal**
+2. **Describe the expected behavior**
+3. **Design solutions**
 
-- **Readable on the street:** text of 16px or more, 7:1 contrast for body text and 44px controls.
-- **One thing per screen.**
-- **Meaning never by color alone.**
+I first set a clear goal and explained what drivers should do when no one answers the door. Then, I looked at what might prevent them from doing it and matched each of them with a tailored fix: a practice module, job aid cards, and a change in how the work is run.
 
-[The three zones of a slide: the top bar, the task zone and the action bar.](https://duongngochongson.vercel.app/work/not-home-delivery-stop/style-guide/screen-anatomy.webp)
+## Documents & credits
+
+[Diagrams](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html) · [Style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
 
 ## Credits
 

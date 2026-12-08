@@ -72,6 +72,137 @@
 .wmu-showcase .wmu-grid p,.wmu-showcase .wmu-guide p{text-align:left}
 .wmu-showcase .wmu-product-name{font:var(--type-body);font-weight:600}
 .wmu-showcase .wmu-shot .shot-cap{display:block;margin-top:8px;font:var(--type-small);color:var(--muted)}
+/* Why Members Are Unhappy, redesign: problem to solution rows, numbered pictures, side-by-side products, the workflow, and More Info */
+.wmu-showcase .wmu-intro{display:grid;gap:6px}
+.wmu-showcase .wmu-intro .sum b{color:var(--ink);font-weight:600}
+.wmu-showcase .wmu-ps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.wmu-showcase .wmu-ps li{--tint:var(--t3);--tone:var(--a3-ink);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.95fr);align-items:center;gap:14px;font:var(--type-body);color:var(--muted);text-align:left;hyphens:manual}
+.wmu-showcase .wmu-p{display:flex;align-items:flex-start;gap:10px}
+.wmu-showcase .wmu-p::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:var(--radius-round);background:var(--tone)}
+.wmu-showcase .wmu-arrow{display:inline-flex;color:var(--tone)}
+.wmu-showcase .wmu-arrow .ic{--ic:18}
+.wmu-showcase .wmu-s{display:flex;align-items:center;gap:10px;background:var(--tint);color:var(--ink);font:var(--type-strong);border-radius:var(--radius-box);padding:10px 14px;text-align:left}
+.wmu-showcase .wmu-s .ic,.wmu-showcase .wmu-h-ic .ic{--ic:20;flex:none;color:var(--a3-ink)}
+.wmu-showcase .wmu-h-ic{display:flex;align-items:center;gap:var(--gap-icon)}
+.wmu-showcase .wmu-callout{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:var(--gap-boxes) 22px;align-items:start;position:relative}
+.wmu-showcase .wmu-callout .wmu-co-img{position:relative;display:block;grid-column:1;grid-row:1}
+.wmu-showcase .wmu-callout .wmu-co-img img{display:block}
+.wmu-showcase .mk{--c:var(--a1);--tone:var(--a1-ink);position:absolute;box-sizing:border-box;border:2.5px solid var(--c);border-radius:var(--radius-box);pointer-events:none;transition:transform var(--ease-press)}
+.wmu-showcase .mk-open{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wmu-showcase .mk-r i{left:auto;right:-11px}
+.wmu-showcase .mk i{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:7px;background:var(--tone);color:var(--card);font:700 12px/22px var(--sans);font-style:normal;text-align:center}
+.wmu-showcase .c1{--c:var(--a1);--tone:var(--a1-ink)}
+.wmu-showcase .c2{--c:var(--a2);--tone:var(--a2-ink)}
+.wmu-showcase .c3{--c:var(--a3);--tone:var(--a3-ink)}
+.wmu-showcase .c4{--c:var(--a4);--tone:var(--a4-ink)}
+.wmu-showcase .c5{--c:var(--a6);--tone:oklch(.5 .16 0)}
+:root[data-theme="dark"] .wmu-showcase .c5{--tone:var(--a6)}
+@media (hover:hover){.wmu-showcase .wmu-co-img:hover .mk{transform:translateY(-2px)}}
+.wmu-showcase .wmu-callout .mk{grid-column:1;grid-row:1}
+.wmu-showcase .wmu-legend{grid-column:2;grid-row:1;display:grid;gap:10px;align-content:start}
+.wmu-showcase .wmu-part{margin:0;white-space:nowrap;font:var(--type-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--faint)}
+.wmu-showcase .wmu-legend ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wmu-showcase .wmu-legend li{display:flex;align-items:center;gap:10px;white-space:nowrap;text-align:left;hyphens:manual;font:var(--type-strong);color:var(--tone)}
+.wmu-showcase .wmu-legend li::before{content:attr(value);flex:none;width:22px;height:22px;border-radius:7px;background:var(--tone);color:var(--card);font:700 12px/22px var(--sans);text-align:center}
+.wmu-showcase .wmu-pair{display:grid;gap:12px var(--gap-boxes);align-items:start}
+.wmu-showcase .wmu-pair-jobs{grid-template-columns:457fr 768fr}
+.wmu-showcase .wmu-pair-guides{grid-template-columns:minmax(0,1fr) 226px;gap:12px 16px}
+.wmu-showcase .wmu-pair .wmu-heading{min-height:34px;flex-wrap:nowrap}
+.wmu-showcase .wmu-pair .wmu-shot img{border:var(--border-hair);border-radius:var(--radius-box)}
+.wmu-showcase .wmu-pair-guides{grid-template-rows:auto auto 380px}
+.wmu-showcase .wmu-pair-guides .wmu-item{grid-row:span 3;grid-template-rows:subgrid;gap:12px 0}
+.wmu-showcase .wmu-pair p{text-align:left;font:var(--type-box)}
+.wmu-showcase .wmu-signs img{height:380px;object-fit:contain;background:var(--surface)}
+.wmu-showcase .wmu-phone-box{width:226px;height:380px;overflow:hidden;border-radius:var(--radius-box)}
+.wmu-showcase .wmu-phone-doc{display:block;width:310px;height:522px;border:0;background:transparent;color-scheme:light;transform:scale(.728);transform-origin:top left}
+@container case (max-width:560px){
+.wmu-showcase .wmu-pair,.wmu-showcase .wmu-callout{grid-template-columns:minmax(0,1fr)}
+.wmu-showcase .wmu-callout .wmu-legend{grid-column:1;grid-row:2}
+.wmu-showcase .wmu-pair-guides{grid-template-rows:none}
+.wmu-showcase .wmu-pair-guides .wmu-item{grid-row:auto;grid-template-rows:none}
+.wmu-showcase .wmu-signs img{height:auto}
+.wmu-showcase .wmu-ps li{grid-template-columns:minmax(0,1fr) auto minmax(0,.85fr);gap:8px}
+.wmu-showcase .wmu-s{padding:8px 10px}
+.wmu-showcase .wf-split{grid-template-columns:minmax(0,1fr)}
+}
+/* the workflow: rows like a fold's title row (an icon in a circle, a name, chips), lanes like the learner's path */
+.wmu-showcase .wmu-flow{margin:0;display:grid;gap:10px}
+.wmu-showcase .wmu-italic{text-align:justify;hyphens:auto}
+.wmu-showcase .wmu-flow ol{list-style:none;margin:0;padding:0}
+.wmu-showcase .wf-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--surface);border-radius:var(--radius-box);padding:var(--pad-item);text-align:center}
+.wmu-showcase .wf-row .row-ic{background:var(--card)}
+.wmu-showcase .wf-name{font:var(--type-name);color:var(--ink)}
+.wmu-showcase .wf-chips{list-style:none;margin:0;padding:0;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:var(--gap-lines);justify-content:center}
+.wmu-showcase .wf-chips li{font:var(--type-chip);color:var(--muted);background:var(--card);border-radius:var(--radius-pill);padding:var(--pad-tag)}
+.wmu-showcase .wf-down{display:flex;justify-content:center;color:var(--faint)}
+.wmu-showcase .wf-down .ic{--ic:14}
+.wmu-showcase .wf-design{display:grid;gap:10px}
+.wmu-showcase .wf-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-boxes)}
+.wmu-showcase .wf-lane h4{display:flex;align-items:center;justify-content:center;gap:8px;margin:0}
+.wmu-showcase .f-lane .f-step{justify-content:center;text-align:center}
+.wmu-showcase .f-lane .f-step>.f-down{left:50%;margin-left:-6px}
+.wmu-showcase .wf-lane .sq{width:18px;height:18px;border-radius:var(--radius-mark);box-sizing:border-box;border:var(--line-accent) solid var(--sec)}
+.wmu-showcase .wf-train{border:var(--line-accent) solid var(--sec)}
+.wmu-showcase .wf-train .sq{background:var(--sec)}
+.wmu-showcase .wf-non .f-step{background:none;border:var(--border-hair)}
+.wmu-showcase .wmu-flow.wf-h{display:flex;align-items:stretch;gap:8px}
+.wmu-showcase .wf-h .wf-row{flex:1 1 auto;flex-direction:column;flex-wrap:nowrap;justify-content:center}
+.wmu-showcase .wf-h .wf-name{white-space:nowrap}
+.wmu-showcase .wf-h .wf-right{display:flex;align-items:center;color:var(--faint)}
+.wmu-showcase .wf-h .wf-right .ic{--ic:14}
+@container case (max-width:600px){
+.wmu-showcase .wmu-flow.wf-h{flex-direction:column}
+.wmu-showcase .wf-h .wf-right{justify-content:center}
+.wmu-showcase .wf-h .wf-right .ic{transform:rotate(90deg)}
+}
+.wmu-showcase .f-step b{font-weight:600;color:var(--ink)}
+.wmu-showcase .wmu-italic em{font-style:italic}
+.wmu-showcase .wmu-section-head.wmu-center{justify-content:center}
+.wmu-showcase summary.wmu-center{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.wmu-showcase summary.wmu-center .cs-title{grid-column:2}
+.wmu-showcase summary.wmu-center .fold-chev{grid-column:3;justify-self:end}
+/* "Try the module" sits in the module's title row, beside the chevron; it is a link, so pressing it does not open or close the fold */
+.wmu-showcase .wmu-toggle .wmu-try{flex:none;min-height:32px;padding:0 14px;font-size:12px}
+@container case (max-width:560px){
+.wmu-showcase .wmu-toggle > summary{flex-wrap:wrap}
+.wmu-showcase .wmu-toggle .wmu-try{order:3;flex:1 1 100%;justify-content:center}
+}
+/* the phone picture: narrower than a screen picture, with its legend beside it */
+.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:180px max-content;justify-content:center;gap:var(--gap-boxes) 28px}
+.wmu-showcase .wmu-co-phone .mk{border-width:2px}
+.wmu-showcase .wmu-co-phone .mk i{top:-8px;left:-8px;width:16px;height:16px;border-radius:5px;font:700 10px/16px var(--sans)}
+.wmu-showcase .wmu-co-phone .mk-r i{left:auto;right:-8px}
+/* the four cards: an even 2x2 of cells, each card centered in its cell */
+.wmu-showcase .wmu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center;justify-items:center;max-width:660px;margin-inline:auto}
+.wmu-showcase .wmu-cards .wmu-shot{width:min(300px,100%)}
+/* the two operational changes: a dashed box with a heading and a row for each change, one line each */
+.wmu-showcase .wmu-ops{display:grid;gap:12px;text-align:left;hyphens:manual;padding:14px 16px;border:var(--line-accent) dashed var(--a1);border-radius:var(--radius-box);background:var(--surface)}
+.wmu-showcase .wmu-ops-head{margin:0;font:600 12px/1.4 var(--mono);color:var(--a1-ink)}
+.wmu-showcase .wmu-ops-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wmu-showcase .wmu-ops-list li{display:flex;align-items:center;gap:12px;font:var(--type-body);color:var(--ink)}
+.wmu-showcase .wmu-ops-list li::before{content:"";flex:none;width:6px;height:6px;border-radius:var(--radius-round);background:var(--a1-ink)}
+.wmu-showcase .wmu-ops-head,.wmu-showcase .wmu-ops-text{white-space:nowrap}
+@container case (max-width:560px){.wmu-showcase .wmu-ops-head,.wmu-showcase .wmu-ops-text{white-space:normal}}
+.wmu-showcase .cs.wmu-docs .cta-row{display:flex;flex-wrap:wrap;justify-content:center}
+.wmu-showcase .cs.wmu-docs .cta-row>*{flex:none}
+@container case (max-width:560px){.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:max-content;gap:var(--gap-boxes) 0}.wmu-showcase .wmu-co-phone .wmu-co-img{width:180px}.wmu-showcase .wmu-cards{gap:14px}}
+/* the three solutions: no box of their own inside the section's box, only a hairline between them, so the content gets the full width */
+.wmu-showcase .wmu-toggles{gap:0}
+.wmu-showcase .wmu-toggle{border:0;border-radius:0}
+.wmu-showcase .wmu-toggle + .wmu-toggle{border-top:var(--border-hair)}
+.wmu-showcase .wmu-toggle > summary{padding-inline:0}
+.wmu-showcase .wmu-toggle > .fold-body{padding-inline:0}
+.wmu-showcase .wmu-toggle .row-ic{color:var(--a3-ink)}
+.wmu-showcase .cs .wmu-docs-row{justify-content:center;margin-top:var(--gap-para)}
+.wmu-showcase .wmu-fold>summary{list-style:none;cursor:pointer;margin:0}
+.wmu-showcase .wmu-fold>summary::-webkit-details-marker{display:none}
+.wmu-showcase .wmu-fold>summary:focus-visible{outline:2px solid var(--a3-ink);outline-offset:4px;border-radius:var(--radius-box)}
+.wmu-showcase .wmu-fold[open]>summary .fold-chev .ic{transform:rotate(180deg)}
+.wmu-showcase .wmu-more-body{display:grid;gap:24px;margin-top:var(--gap-para)}
+.wmu-showcase .wmu-more-body .wmu-subsection+.wmu-subsection{border-top:var(--border-hair);padding-top:24px;margin-top:0}
+.wmu-showcase .cs.wmu-more .cta-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.wmu-showcase .cs.wmu-more .cta-row>*{justify-content:center;min-width:0;white-space:nowrap}
+@container case (max-width:760px){.wmu-showcase .cs.wmu-more .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -249,96 +380,89 @@
     </div>
 
     <div class="wmu-intro">
-      <p class="sum">This concept project explores how Cozy, a coworking business, could improve member satisfaction by addressing three main problems: staff do not handle complaints effectively, customers do not always follow coworking-space rules, and staff respond inconsistently to Wi-Fi outages.</p>
-      <p class="sum wmu-summary-lead">The project includes three solutions, combining training and non-training approaches:</p>
-      <ul class="wmu-summary-list">
-        <li><b>An online course</b> to help staff learn how to handle, record and follow up on complaints.</li>
-        <li><b>Staff support tools</b>: two job aids on complaint follow-up and Wi-Fi outage response.</li>
-        <li><b>Member support resources</b>: visible signs and labels and a short welcome guide to help members understand and follow shared-space rules.</li>
-      </ul>
-    </div>
-    <div class="cta-row">
-      <a class="doc-btn overall-btn" href="https://docs.google.com/presentation/d/1niWH_bbKXd8m7Io00AhNFkpOtkMIYDDbL5GveIvgeAs/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem tổng quan">Project at a glance</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-      <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span data-vi="Học thử khoá học">Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-    </div>
-
-    <div class="summary" aria-label="Project snapshot">
-      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE &amp; SETTING</h3></div><ul><li>Front-desk staff and coworking members.</li><li>Shift-based work; learning time is short and interruptible.</li></ul></div>
-      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">CONTRIBUTION &amp; DELIVERABLES</h3></div><ul><li>Needs analysis, action mapping, storyboarding, and AI-assisted eLearning development.</li><li>Scenario-based eLearning, job aids, signage and a member onboarding guide.</li></ul></div>
-      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS USED</h3></div><ul><li>Gemini</li><li>Claude</li><li>GitHub</li><li>React and web technologies</li></ul></div>
+      <p class="sum">Cozy, a coworking business, is facing <b>low member satisfaction</b>.</p>
+      <p class="sum">This project addresses <b>three root causes</b> through <b>three tailored solutions</b>:</p>
+      <ul class="wmu-ps" aria-label="Problems and their solutions"><li><span class="wmu-p">Staff handle complaints ineffectively.</span><span class="wmu-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span><b class="wmu-s"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg><span>Scenario-based e-learning course</span></b></li><li><span class="wmu-p">Staff respond inconsistently to Wi-Fi outages.</span><span class="wmu-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span><b class="wmu-s"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg><span>Staff job aids</span></b></li><li><span class="wmu-p">Customers do not always follow shared-space rules.</span><span class="wmu-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span><b class="wmu-s"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><span>Customer guides</span></b></li></ul>
     </div>
 
     <section class="cs wmu-feature" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · THE SOLUTIONS</h3></div></div>
+      <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">THE SOLUTIONS</h3></div></div>
       <div class="wmu-subsection">
-        <div class="wmu-heading"><h4>2.1 · Online Course</h4><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
-        <h5 class="wmu-product-name">Hear Them Out</h5>
-        <p>Hear Them Out is a 20-minute online course with two parts. Part 1 uses a branching scenario in the form of a simulated phone call to practice responding to an angry customer. Part 2 provides software training on recording the complaint.</p>
-        <div class="shots single"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-call.webp" alt="Call with Sofia" loading="lazy" decoding="async"><span class="shot-cap">In Part 1, learners listen to Sofia and choose how to respond. Her reactions change depending on their choices.</span></button></div>
-        <div class="shots pair"><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-debrief.webp" data-title="Reviewing the call" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-debrief.webp" alt="Reviewing the call" loading="lazy" decoding="async"><span class="shot-cap">After the call in Part 1, learners can review their choices and return to the mistake to try again.</span></button><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log.webp" alt="Cozy Desk" loading="lazy" decoding="async"><span class="shot-cap">In Part 2, learners practice recording the complaint using simulated software.</span></button></div>
+        <div class="wmu-heading"><h4 class="wmu-h-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-monitor"/></svg>E-learning product: Hear Them Out</h4><a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener">Try the course <span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
+        <div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/wmu-call.webp" data-title="Call with Sofia" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-call.webp" alt="Part 1 of Hear Them Out: the whole screen of the simulated phone call, with its parts numbered" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c1" style="left:0.8%;top:0.8%;width:98.4%;height:6.2%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:3.5%;top:9.8%;width:20.8%;height:66.3%" aria-hidden="true"><i>2</i></span><span class="mk c3" style="left:30%;top:8.7%;width:38.3%;height:51.5%" aria-hidden="true"><i>3</i></span><span class="mk c4" style="left:70.5%;top:8.4%;width:27.9%;height:7.6%" aria-hidden="true"><i>4</i></span><span class="mk c5" style="left:30%;top:62.1%;width:38.3%;height:36.6%" aria-hidden="true"><i>5</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Part 1 · Phone call scenario</h5><ol><li class="c1" value="1">Navigation bar</li><li class="c2" value="2">Simulated phone screen</li><li class="c3" value="3">Customer Sofia's complaints</li><li class="c4" value="4">Course guide NPC</li><li class="c5" value="5">Branching choices</li></ol></div></div>
+        <div class="wmu-callout"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/wmu-log.webp" data-title="Cozy Desk" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log.webp" alt="Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint, with its parts numbered" width="1440" height="900" loading="lazy" decoding="async"><span class="mk c1" style="left:2.2%;top:20.6%;width:20.7%;height:11.1%" aria-hidden="true"><i>1</i></span><span class="mk c2" style="left:1.9%;top:36.7%;width:21.9%;height:61.3%" aria-hidden="true"><i>2</i></span><span class="mk mk-open c3" style="left:24.3%;top:20.4%;width:43.3%;height:79.6%" aria-hidden="true"><i>3</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Part 2 · Software simulation</h5><ol><li class="c1" value="1">Customer name search</li><li class="c2" value="2">Your note from Part 1's call</li><li class="c3" value="3">Complaint entry section</li></ol></div></div>
       </div>
       <div class="wmu-subsection">
-        <div class="wmu-heading"><h4>2.2 · Staff Support Tools</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="View job aids" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View job aids</span></button></div>
-        <p>Two job aids help staff handle complaint follow-ups and Wi-Fi outages.</p>
-        <div class="wmu-grid">
-          <div class="wmu-item"><h5 class="wmu-product-name">Complaint Follow-up Card</h5><p>Staff use this card after receiving a complaint to record what needs to be done, who will do it, and by when.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-log-card.webp" data-title="Complaint Follow-up Card" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log-card.webp" alt="Complaint Follow-up Card" loading="lazy" decoding="async"></button></div>
-          <div class="wmu-item"><h5 class="wmu-product-name">Wi-Fi Outage Checklist</h5><p>Staff use this checklist during Wi-Fi outages to notify customers, provide updates, and offer compensation.</p><button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/wmu-wifi-card.webp" data-zoom="width" data-title="Wi-Fi Outage Checklist" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi Outage Checklist" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-heading"><h4 class="wmu-h-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg>Job Aids</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="Job aids" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div>
+        <div class="wmu-pair wmu-pair-jobs">
+          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Wi-Fi Outage Checklist</h5></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-wifi-card.webp" data-zoom="width" data-title="Wi-Fi Outage Checklist" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-wifi-card.webp" alt="Wi-Fi Outage Checklist" width="1100" height="2405" loading="lazy" decoding="async"></button></div>
+          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Follow-up Checklist</h5></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-log-card.webp" data-title="Follow-up Checklist" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-log-card.webp" alt="Follow-up Checklist" width="728" height="948" loading="lazy" decoding="async"></button></div>
         </div>
       </div>
       <div class="wmu-subsection">
-        <div class="wmu-heading"><h4>2.3 · Member Support Resources</h4></div>
-        <p>These resources help customers notice and follow the rules at Cozy's shared spaces.</p>
-        <div class="wmu-item"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5><p>They use these signs and labels to check the rules of the coworking space and how to use the shared kitchen.</p><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" loading="lazy" decoding="async"></button></div>
-        <div class="wmu-item wmu-guide">
-          <div class="wmu-guide-text"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><p>New customers receive this quick guide on their first day to help them understand the rules.</p></div>
-          <div class="wmu-guide-phone">
-            <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Open guide" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>Open guide</span></button>
-            <iframe class="wmu-phone-doc" src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html?phone" title="Cozy in 60 Seconds, the guide on a phone" loading="lazy"></iframe>
-          </div>
+        <div class="wmu-heading"><h4 class="wmu-h-ic"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg>Customer Guides</h4></div>
+        <div class="wmu-pair wmu-pair-guides">
+          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Shared-Space Signs &amp; Labels</h5><button type="button" class="doc-btn" data-image="assets/projects/wmu-signs.webp" data-alt="Shared-space signs and labels" data-no-step data-title="Shared-space signs and labels" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div><p>Signs, zone tape and kitchen labels posted in easy-to-see places</p><button type="button" class="shot wmu-shot wmu-signs" data-image="assets/projects/wmu-signs.webp" data-title="Shared-space signs and labels" data-kicker="THE SOLUTIONS"><img src="assets/projects/wmu-signs.webp" alt="Shared-space signs and labels" width="1100" height="756" loading="lazy" decoding="async"></button></div>
+          <div class="wmu-item"><div class="wmu-heading"><h5 class="wmu-product-name">Cozy in 60 Seconds</h5><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Cozy in 60 Seconds" data-kicker="THE SOLUTIONS"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div><p>First-day overview of the space for new customers (touch to use)</p><div class="wmu-phone-box"><iframe class="wmu-phone-doc" src="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html?phone" title="Cozy in 60 Seconds, the guide on a phone" loading="lazy"></iframe></div></div>
         </div>
       </div>
     </section>
 
     <section class="cs" data-kind="problem">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="View case study" data-kicker="PERFORMANCE ANALYSIS"><span class="doc-ico" aria-hidden="true"></span><span>View case study</span></button></div>
-      <p>The analysis identified three root causes of member dissatisfaction: a lack of complaint-handling practice and follow-up procedures, unclear shared-space rules, and inconsistent procedures for Wi-Fi outages. A solution was proposed for each cause based on whether people needed more practice or better support in their daily work.</p>
-      <div class="shots single"><button type="button" class="shot shot-causes wmu-shot" data-image="assets/projects/wmu-causes.webp" data-title="Root causes and solutions" data-kicker="PERFORMANCE ANALYSIS"><picture><source media="(max-width: 575px)" srcset="assets/projects/wmu-causes-narrow.webp"><img src="assets/projects/wmu-causes.webp" alt="Three root causes mapped to Behavior Engineering Model categories and proposed interventions. Figures represent concept-project targets, not measured results." loading="lazy" decoding="async"></picture></button></div>
+      <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">ANALYSIS &amp; DESIGN</h3></div></div>
+      <figure class="wmu-flow" aria-label="The design process, from performance analysis to the evaluation plan">
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg></span><b class="wf-name">Performance Analysis</b><ul class="wf-chips"><li>Member surveys</li><li>Issue logs</li><li>Behavior Engineering Model</li></ul></div>
+        <span class="wf-down" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></span>
+        <div class="wf-design">
+          <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-route"/></svg></span><b class="wf-name">Solution Design</b></div>
+          <div class="wf-split">
+            <section class="f-lane wf-lane wf-train"><h4 class="lab"><i class="sq" aria-hidden="true"></i>Training</h4><ol><li class="f-step">Action Map</li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg>Storyboard</li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg>Design Document</li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><b>Hear Them Out</b></li></ol></section>
+            <section class="f-lane wf-lane wf-non"><h4 class="lab"><i class="sq" aria-hidden="true"></i>Non-training</h4><ol><li class="f-step">Identify workplace barriers</li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg>Design performance support resources</li><li class="f-step"><svg class="ic f-down" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg><b>Job Aids &amp; Customer Guides</b></li></ol></section>
+          </div>
+        </div>
+        <span class="wf-down" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></span>
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg></span><b class="wf-name">Development &amp; Testing</b><ul class="wf-chips"><li>Build</li><li>Prototype</li><li>Test</li><li>Refine</li></ul></div>
+        <span class="wf-down" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></span>
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg></span><b class="wf-name">Evaluation Plan</b><ul class="wf-chips"><li>Kirkpatrick's four levels</li></ul></div>
+      </figure>
+      <p class="wmu-italic"><em>I started by gathering and organizing data to identify the three main causes of member dissatisfaction. I then looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.</em></p>
+      <div class="cta-row wmu-docs-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="Case study" data-kicker="ANALYSIS &amp; DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>Case study</span></button><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Design document" data-kicker="ANALYSIS &amp; DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>Design document</span></button></div>
     </section>
 
-    <section class="cs" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
-      <p>The course was planned through a step-by-step process, starting with an action map to identify what staff need to practice, followed by a storyboard to develop the conversations and interactions, and finally a design document to define how the course works and how learning is evaluated.</p>
-      <div class="wmu-id-grid">
-        <div class="wmu-item wmu-id-map"><div class="wmu-heading"><h4>Action Map</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Diagrams.html#action-map" data-title="Diagrams" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View diagrams</span></button></div><button type="button" class="shot wmu-shot wmu-map" data-image="assets/projects/wmu-action-map.webp" data-title="Action Map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/wmu-action-map.webp" alt="Action Map" width="1376" height="4300" loading="lazy" decoding="async"></button></div>
-        <div class="wmu-item"><div class="wmu-heading"><h4>Text-Based Storyboard</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="View storyboard" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View storyboard</span></button></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-storyboard.webp" data-title="Text-based storyboard" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/wmu-storyboard.webp" alt="Text-based storyboard" width="1440" height="900" loading="lazy" decoding="async"></button></div>
-        <div class="wmu-item"><div class="wmu-heading"><h4>Design Document</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="View document" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View document</span></button></div><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-design-doc.webp" data-title="Design document" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/wmu-design-doc.webp" alt="Design document: the evaluation plan, with its table of the four levels" width="1440" height="900" loading="lazy" decoding="async"></button></div>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="View style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
-      <div class="wmu-item"><div class="wmu-heading"><h4>Visual Style Guide</h4></div><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-style-guide.webp" data-title="Visual Style Guide" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-style-guide.webp" alt="Visual Style Guide" loading="lazy" decoding="async"></button></div>
-      <div class="wmu-subsection"><div class="wmu-heading"><h4>Refining the Interface</h4></div><p>I made a small adjustment to the dialogue boxes to help Sofia's words stand out more clearly.</p>
-        <div class="shots pair"><div class="wmu-item"><h5 class="wmu-product-name">Before</h5><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call-before.webp" data-title="Before: Dialogue in dark bubbles" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-call-before.webp" alt="Before: Dialogue in dark bubbles" loading="lazy" decoding="async"></button></div><div class="wmu-item"><h5 class="wmu-product-name">After</h5><button type="button" class="shot wmu-shot " data-image="assets/projects/wmu-call.webp" data-title="After: Dialogue on a light background" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-call.webp" alt="After: Dialogue on a light background" loading="lazy" decoding="async"></button></div></div>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="docs">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><h3 class="lab">DOCUMENTS &amp; CREDITS</h3></div>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://hear-them-out.vercel.app/" target="_blank" rel="noopener"><span>Try the course</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-        <a class="doc-btn" href="https://docs.google.com/presentation/d/1niWH_bbKXd8m7Io00AhNFkpOtkMIYDDbL5GveIvgeAs/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><span class="doc-ico" aria-hidden="true"></span><span>Slides</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="Case study" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Case study</span></button>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="Storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Storyboard</span></button>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Design document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Design document</span></button>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="Style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Style guide</span></button>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Diagrams.html" data-title="Diagrams" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Diagrams</span></button>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="Job aids" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Job aids</span></button>
-        <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Cozy in 60 seconds" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>First-day guide</span></button>
-        <button type="button" class="doc-btn" data-doc="credits-wmu"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
-      </div>
+    <section class="cs wmu-more" data-kind="docs">
+      <details class="wmu-fold">
+        <summary class="cs-head wmu-section-head wmu-center"><span class="cs-title"><h3 class="lab">MORE INFO</h3></span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary>
+        <div class="wmu-more-body">
+          <div class="wmu-subsection">
+            <div class="wmu-heading"><h4>Lessons Learned</h4></div>
+            <ul class="takeaways"><li><b>Plan slow, build fast.</b> Planning every line and screen before building felt slow at first, but it saved a lot of time later, when I had to change things.</li><li><b>Plan for the unplanned.</b> However carefully I planned, small issues still came up that I only found after building the prototype, so I now leave buffer time to fix them.</li><li><b>Go beyond drag and drop.</b> Artificial intelligence is a great assistant. With it, I could build a voiced phone call and an open practice call, things that traditional drag-and-drop authoring tools make hard.</li></ul>
+          </div>
+          <div class="wmu-subsection">
+            <div class="wmu-heading"><h4>Project Snapshot</h4></div>
+            <div class="summary" aria-label="Project snapshot">
+              <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE &amp; SETTING</h3></div><ul><li>Front-desk staff and coworking members.</li><li>Shift-based work; learning time is short and interruptible.</li></ul></div>
+              <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">CONTRIBUTION &amp; DELIVERABLES</h3></div><ul><li>Needs analysis, action mapping, storyboarding, and AI-assisted eLearning development.</li><li>Scenario-based eLearning, job aids, signage and a member onboarding guide.</li></ul></div>
+              <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS USED</h3></div><ul><li>Gemini</li><li>Claude</li><li>GitHub</li><li>React and web technologies</li></ul></div>
+            </div>
+          </div>
+          <div class="wmu-subsection">
+            <div class="wmu-heading"><h4>Visual Design</h4><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="Style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View</span></button></div>
+            <div class="shots single"><button type="button" class="shot wmu-shot" data-image="assets/projects/wmu-style-guide.webp" data-title="Visual Style Guide" data-kicker="VISUAL DESIGN"><img src="assets/projects/wmu-style-guide.webp" alt="Visual Style Guide" loading="lazy" decoding="async"></button></div>
+          </div>
+          <div class="wmu-subsection">
+            <div class="wmu-heading"><h4>Documents &amp; Credits</h4></div>
+            <div class="cta-row">
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="Case study" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Case study</span></button>
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Storyboard.dc.html" data-title="Storyboard" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Storyboard</span></button>
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Design document" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Design document</span></button>
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Style%20Guide.dc.html" data-title="Style guide" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Style guide</span></button>
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Diagrams.html" data-title="Diagrams" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Diagrams</span></button>
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Job%20Aids.dc.html" data-title="Job aids" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>Job aids</span></button>
+              <button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html" data-title="Cozy in 60 seconds" data-kicker="WHY MEMBERS ARE UNHAPPY"><span class="doc-ico" aria-hidden="true"></span><span>First-day guide</span></button>
+              <button type="button" class="doc-btn" data-doc="credits-wmu"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
+            </div>
+          </div>
+        </div>
       <template id="credits-wmu" class="credits" data-title="Credits" data-kicker="WHY MEMBERS ARE UNHAPPY">
         <div class="used">
           <p class="credits-intro">Thank you to the people who made these open-source fonts, faces and libraries free to use.</p>
@@ -347,6 +471,7 @@
           <div class="used-row"><div class="chips-label">LIBRARIES</div><ul class="credit-list"><li><a href="https://react.dev" target="_blank" rel="noopener">React<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span> by Meta · MIT</span></li><li><a href="https://motion.dev" target="_blank" rel="noopener">Motion<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span> by Motion B.V. · MIT</span></li><li><a href="https://github.com/statelyai/xstate" target="_blank" rel="noopener">XState<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span> by David Khourshid · MIT</span></li><li><a href="https://zod.dev" target="_blank" rel="noopener">Zod<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span> by Colin McDonnell · MIT</span></li></ul></div>
         </div>
       </template>
+      </details>
     </section>
 
   </article>
@@ -365,48 +490,35 @@
       <div class="hero-art art-delivery" aria-hidden="true"><svg viewBox="52 25 136 98"><use href="#art-delivery" width="240" height="148"/></svg></div>
     </div>
     <div class="wmu-intro">
-      <p class="sum">This concept project explores how a parcel company could increase first-attempt delivery success when nobody answers the door. It proposes three solutions: a mobile training module, four job aid cards, and two operational changes to help drivers follow handling codes and choose suitable delivery alternatives.</p>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener"><span data-vi="Học thử module">Try the module</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-      <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html#action-map" data-title="Diagrams" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem action map">See the action map</span></button>
-      <button type="button" class="doc-btn" data-doc="credits-ds"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
+      <p class="sum">A parcel company is facing <b>low first-attempt delivery success</b> when nobody answers the door.</p>
+      <p class="sum">This project addresses <b>three main barriers</b> through <b>three tailored solutions</b>:</p>
+      <ul class="wmu-ps" aria-label="Problems and their solutions"><li><span class="wmu-p">Drivers need practice with the key actions.</span><span class="wmu-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span><b class="wmu-s"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg><span>Mobile training module</span></b></li><li><span class="wmu-p">Drivers cannot easily recall the codes and rules.</span><span class="wmu-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span><b class="wmu-s"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg><span>Four job aid cards</span></b></li><li><span class="wmu-p">Stop notes and the scorecard work against drivers.</span><span class="wmu-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span><b class="wmu-s"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-layout"/></svg><span>Two operational changes</span></b></li></ul>
     </div>
 
     <section class="cs wmu-feature" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · THE SOLUTIONS</h3></div></div>
-      <div class="wmu-subsection">
-        <div class="wmu-heading"><h4>2.1 · Mobile Module</h4><a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener">Try the module <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
-        <div class="shots single"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-sequence.webp" data-title="Put the steps in order" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-sequence-800.webp" alt="Slide 1: the six steps of a not-home stop, to drag into order." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 1: drivers put the steps in order.</span></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-call.webp" data-title="Take the call" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-call-800.webp" alt="Slide 4: the phone call with Ms. Rivera, with captions and a Play button on each line." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 4: drivers take a phone call with captions.</span></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-safe-place.webp" data-title="Find the safe place" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-safe-place-800.webp" alt="Slide 6: a drawing of a house with numbered spots to choose the safe place." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 6: drivers choose the safe place.</span></button></div>
-      </div>
-      <div class="wmu-subsection">
-        <div class="wmu-heading"><h4>2.2 · Job Aids</h4></div>
-        <button type="button" class="shot wmu-shot" data-image="assets/projects/ds-job-aids-all.webp" data-title="Job aids" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-job-aids-all.webp" alt="The four job aids: Sequence, Handling codes, Safe place and Call moves." width="1000" height="740" loading="lazy" decoding="async"><span class="shot-cap">The four job aids: Sequence, Handling codes, Safe place and Call moves.</span></button>
-      </div>
+      <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">THE SOLUTIONS</h3></div></div>
+      <div class="folds wmu-toggles"><details class="fold wmu-toggle" open><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-mobile"/></svg></span><span class="fold-name">Mobile training module</span><a class="btn btn-primary wmu-try" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener">Try the module <span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><div class="wmu-callout wmu-co-phone"><button type="button" class="shot wmu-shot wmu-co-img" data-image="assets/projects/ds-module-phone.webp" data-title="Slide structure" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-module-phone.webp" alt="A slide of the module on a phone, with its five parts numbered: the progress bar, the job aids button, the question, the choices, and the answer with the Continue button" width="808" height="1408" loading="lazy" decoding="async"><span class="mk c1" style="left:7.67%;top:2.7%;width:38.86%;height:5.4%" aria-hidden="true"><i>1</i></span><span class="mk mk-r c2" style="left:48.51%;top:1.85%;width:39.6%;height:7.1%" aria-hidden="true"><i>2</i></span><span class="mk mk-open c3" style="left:6.44%;top:11.36%;width:88.12%;height:35.8%" aria-hidden="true"><i>3</i></span><span class="mk mk-open c4" style="left:6.44%;top:47.16%;width:88.12%;height:22.8%" aria-hidden="true"><i>4</i></span><span class="mk c5" style="left:6.44%;top:69.96%;width:88.12%;height:28.76%" aria-hidden="true"><i>5</i></span></button><div class="wmu-legend"><h5 class="wmu-part">Slide structure</h5><ol><li class="c1" value="1">Progress bar</li><li class="c2" value="2">Quick access to job aids</li><li class="c3" value="3">Question</li><li class="c4" value="4">Choices</li><li class="c5" value="5">Answer and Continue button</li></ol></div></div></div></details><details class="fold wmu-toggle"><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-cases"/></svg></span><span class="fold-name">Four job aid cards</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><div class="wmu-cards"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-card-sequence.webp" data-title="Sequence" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-card-sequence.webp" alt="The Sequence job aid card: the six steps of a not-home stop." width="468" height="343" loading="lazy" decoding="async"></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-card-handling-codes.webp" data-title="Handling codes" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-card-handling-codes.webp" alt="The Handling codes job aid card: STD, SIG and AGE, and what each one allows." width="468" height="304" loading="lazy" decoding="async"></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-card-safe-place.webp" data-title="Safe place" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-card-safe-place.webp" alt="The Safe place job aid card: the four rules a safe place meets." width="468" height="281" loading="lazy" decoding="async"></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-card-call-moves.webp" data-title="Call moves" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-card-call-moves.webp" alt="The Call moves job aid card: the three things to do on the call." width="468" height="343" loading="lazy" decoding="async"></button></div></div></details><details class="fold wmu-toggle"><summary><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-layout"/></svg></span><span class="fold-name">Two operational changes</span><span class="fold-chev" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-caretDown"/></svg></span></summary><div class="fold-body"><div class="wmu-ops" role="group" aria-label="Operations: two changes for what training cannot fix"><p class="wmu-ops-head">→ Operations · Two changes for what training cannot fix</p><ul class="wmu-ops-list"><li><span class="wmu-ops-text">Count deliveries to neighbors or pickup points as successful deliveries.</span></li><li><span class="wmu-ops-text">Show delivery instructions when the driver arrives.</span></li></ul></div></div></details></div>
     </section>
 
-    <section class="cs" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">03 · INSTRUCTIONAL DESIGN</h3></div></div>
-      <div class="wmu-grid">
-        <div class="wmu-item"><div class="wmu-heading"><h4>Action Map</h4><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html#action-map" data-title="Diagrams" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View diagrams</span></button></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-action-map.webp" data-title="Action Map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-action-map.webp" alt="The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information." width="1376" height="4078" loading="lazy" decoding="async"></button></div>
-        <div class="wmu-item"><div class="wmu-heading"><h4>Branching Map</h4></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-branching.webp" data-title="Branching map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-branching-thumb.webp" alt="The branching map of slide 7, with its two stops and where each choice leads." width="808" height="1408" loading="lazy" decoding="async"></button></div>
-      </div>
+    <section class="cs" data-kind="problem">
+      <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">ANALYSIS &amp; DESIGN</h3></div></div>
+      <figure class="wmu-flow wf-h" aria-label="The design process: define the goal, describe the expected behavior, design solutions">
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg></span><b class="wf-name">Define the goal</b></div>
+        <span class="wf-right" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span>
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-check"/></svg></span><b class="wf-name">Describe the expected behavior</b></div>
+        <span class="wf-right" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowRight"/></svg></span>
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg></span><b class="wf-name">Design solutions</b></div>
+      </figure>
+      <p class="wmu-italic"><em>I first set a clear goal and explained what drivers should do when no one answers the door. Then, I looked at what might prevent them from doing it and matched each of them with a tailored fix: a practice module, job aid cards, and a change in how the work is run.</em></p>
     </section>
 
-    <section class="cs" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">04 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
-      <div class="wmu-item wmu-guide">
-        <div class="wmu-guide-text">
-          <div class="wmu-heading"><h4>Visual Style Guide</h4></div>
-          <p>I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:</p>
-          <ul class="wmu-list">
-            <li><b>Readable on the street:</b> text of 16px or more, 7:1 contrast for body text and 44px controls.</li>
-            <li><b>One thing per screen.</b></li>
-            <li><b>Meaning never by color alone.</b></li>
-          </ul>
-        </div>
-        <div class="wmu-guide-phone"><button type="button" class="shot wmu-shot" data-image="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" data-title="Screen anatomy" data-kicker="VISUAL DESIGN"><img src="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" alt="A slide of the module on a phone 360px wide, with its three zones numbered: the top bar, the task zone and the action bar." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">The three zones of a slide: the top bar, the task zone and the action bar.</span></button></div>
-      </div>
+    <section class="cs wmu-docs" data-kind="docs">
+      <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">DOCUMENTS &amp; CREDITS</h3></div></div>
+      <div class="cta-row wmu-docs-row">
+              <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html" data-title="Diagrams" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span>Diagrams</span></button>
+              <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span>Style guide</span></button>
+              <button type="button" class="doc-btn" data-doc="credits-ds"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
+            </div>
     </section>
 
     <template id="credits-ds" class="credits" data-title="Credits" data-kicker="NOT-HOME DELIVERY STOP">

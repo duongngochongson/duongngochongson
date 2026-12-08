@@ -235,6 +235,9 @@ def fold_md(det):
     body = det.find(by_class('fold-body'))
     parts = [f'### {name}'] + ([f'_{tag_case(t(tag))}_'] if tag is not None else [])
     blocks = []
+    try_link = doc_links(head)   # a link in the title row (Try the module) comes first
+    if try_link:
+        blocks.append(' · '.join(try_link))
     for k in body.elements():
         md = block_md(k)
         if md.startswith(f'**{name}.** '):   # the persona card says its own name again
@@ -243,8 +246,54 @@ def fold_md(det):
     return join_blocks(parts + blocks)
 
 
+def flow_md(fig):
+    """The workflow diagram as a nested list: each row (with its chips), and the two paths inside Solution Design."""
+    lines = []
+
+    def row_line(row):
+        chips = row.find(by_class('wf-chips'), optional=True)
+        name = t(row.find(by_class('wf-name')), False)
+        return f'- **{name}**' + (': ' + ', '.join(t(li) for li in chips.elements()) if chips is not None else '')
+
+    for box in fig.elements():
+        if box.has('wf-row'):
+            lines.append(row_line(box) if not fig.has('wf-h') else f'{sum(1 for l in lines if l[0].isdigit()) + 1}. ' + row_line(box)[2:])
+        elif box.has('wf-design'):
+            for k in box.elements():
+                if k.has('wf-row'):
+                    lines.append(row_line(k))
+                elif k.has('wf-split'):
+                    for lane in k.elements():
+                        steps = ' → '.join(t(li, False) for li in lane.find(by_tag('ol')).elements())
+                        lines.append(f'  - **{t(lane.find(by_tag("h4")), False)}**: {steps}')
+    return '\n'.join(lines)
+
+
+def summary_box_md(box):
+    return f'**{tag_case(t(box.find(by_class("lab"))))}**\n\n' + bullets(t(li) for li in box.find(by_tag('ul')).elements())
+
+
 def block_md(n):
     c = n.classes
+    if 'summary' in c:   # the project snapshot: three boxes
+        return join_blocks([summary_box_md(b) for b in n.elements()])
+    if n.tag == 'details' and 'wmu-fold' in c:   # More Info: what is inside it, in order (the section's own heading is above)
+        return join_blocks([block_md(k) for k in n.find(by_class('wmu-more-body')).elements()])
+    if 'wmu-ops' in c:   # the two operational changes: a heading, then a short line for each
+        items = [t(li.find(by_class('wmu-ops-text')), False) for li in n.find(by_class('wmu-ops-list')).elements()]
+        return join_blocks([f"**{t(n.find(by_class('wmu-ops-head')), False)}**", bullets(items)])
+    if 'wmu-ps' in c:   # problem, arrow, solution
+        return bullets(f"{t(li.find(by_class('wmu-p')))} → {t(li.find(by_class('wmu-s')))}" for li in n.elements())
+    if 'wmu-callout' in c:   # a picture with numbered boxes, and the legend beside it: the part's name, then the numbered names
+        legend = n.find(by_class('wmu-legend'))
+        items = [f'{li.attrs["value"]}. {t(li, False)}' for li in legend.find(by_tag('ol')).elements()]
+        return join_blocks([f'**{t(legend.find(by_tag("h5")), False)}**', picture_md(n.find(by_tag('button'))), '\n'.join(items)])
+    if 'wmu-phone-box' in c:   # the guide on a phone, live on the page; the README links the guide itself
+        return ''
+    if 'wmu-pair' in c:
+        return join_blocks([block_md(k) for k in n.elements()])
+    if 'wmu-flow' in c:   # the workflow, as a nested list
+        return flow_md(n)
     if n.tag == 'p':
         if 'note' in c:
             return f'_{t(n)}_'
@@ -342,9 +391,17 @@ def block_md(n):
     # Why Members Are Unhappy's showcase: subsections and items hold a heading, a line of text, pictures and document buttons
     if n.tag in ('h4', 'h5'):
         return ('### ' if n.tag == 'h4' else '#### ') + t(n, False)
+    if 'wmu-try' in c:   # the button that opens the live module, at the top of its fold
+        return ' · '.join(doc_links(n))
     if 'wmu-heading' in c:   # a heading, then the links of the buttons beside it
         links = doc_links(n)
-        return join_blocks([block_md(k) for k in n.elements() if k.tag in ('h4', 'h5')] + [' · '.join(links)])
+        heads = []
+        for k in n.elements():
+            if k.has('wmu-hl'):   # a heading with a short tag beside it (Online Course, Hear Them Out)
+                heads.append('### ' + ' · '.join(t(x, False) for x in k.elements()))
+            elif k.tag in ('h4', 'h5'):
+                heads.append(block_md(k))
+        return join_blocks(heads + [' · '.join(links)])
     if c and set(c) & WMU_GROUPS:   # boxes that only group blocks: their blocks, in order
         return join_blocks([block_md(k) for k in n.elements()])
     if n.tag == 'button' and 'shot' in c:
@@ -367,6 +424,8 @@ def doc_links(row):
             links.append(f'[{clean(text(el, False)).replace(" ↗", "")}]({href})')
         elif el.has('doc-btn') and 'data-frame' in el.attrs:
             links.append(f'[{t(el)}]({doc_link(el.attrs["data-frame"])})')
+        elif el.has('doc-btn') and 'data-image' in el.attrs and 'data-no-step' not in el.attrs:   # a button that opens a picture (one that repeats a picture on the page is left out)
+            links.append(f'[{t(el)}]({SITE}/{el.attrs["data-image"]})')
         elif el.has('slide-set'):  # the slides open in the pop-up on the page; the README links their PDF
             links.append(f'[{t(el.find(by_class("doc-btn")))}]({doc_link(el.attrs["data-pdf"])})')
     return links
@@ -386,7 +445,7 @@ def join_blocks(blocks):
 
 
 SKIP = {'cs-head'}
-WMU_GROUPS = {'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro'}
+WMU_GROUPS = {'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro', 'wmu-cards'}
 LIST_ITEM = re.compile(r'\s*(?:[-*+]|\d+[.)])\s')
 
 
@@ -432,12 +491,13 @@ def project_md(page, route, holds, footer):
     filled(page, t(page.find(by_class('sum'))), 'the lead paragraph (.sum)')
     intro = page.find(by_class('wmu-intro'), optional=True)   # a page whose lead is a few paragraphs and a list
     lead = join_blocks([block_md(k) for k in intro.elements()]) if intro is not None else t(page.find(by_class('sum')))
-    links = doc_links(page.find(described('.case > .cta-row', lambda x: x.has('cta-row') and x.parent.has('case'))))
+    row = page.find(described('.case > .cta-row', lambda x: x.has('cta-row') and x.parent.has('case')), optional=True)
+    links = doc_links(row) if row is not None else []
     links.append(f'[The project page]({SITE}/#{route})')
     parts = [f'# {title}', f'_{concept}_', lead, holds, ' · '.join(links)]
-    summary = page.find(by_class('summary'), optional=True)
+    summary = page.find(described('.case > .summary', lambda x: x.has('summary') and x.parent.has('case')), optional=True)
     for box in summary.elements() if summary is not None else []:
-        parts.append(f'**{tag_case(t(box.find(by_class("lab"))))}**\n\n' + bullets(t(li) for li in box.find(by_tag('ul')).elements()))
+        parts.append(summary_box_md(box))
     for sec in page.find_all(described('section.cs', lambda x: x.tag == 'section' and x.has('cs')), minimum=1):
         parts.append(section_md(sec))
     credits = page.find(described('template.credits', lambda x: x.tag == 'template' and x.has('credits')), optional=True)
