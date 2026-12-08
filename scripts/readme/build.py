@@ -254,7 +254,7 @@ def flow_md(fig):
 
     for box in fig.elements():
         if box.has('wf-row'):
-            lines.append(row_line(box))
+            lines.append(row_line(box) if not fig.has('wf-h') else f'{sum(1 for l in lines if l[0].isdigit()) + 1}. ' + row_line(box)[2:])
         elif box.has('wf-design'):
             for k in box.elements():
                 if k.has('wf-row'):
@@ -385,6 +385,8 @@ def block_md(n):
     # Why Members Are Unhappy's showcase: subsections and items hold a heading, a line of text, pictures and document buttons
     if n.tag in ('h4', 'h5'):
         return ('### ' if n.tag == 'h4' else '#### ') + t(n, False)
+    if 'wmu-try' in c:   # the button that opens the live module, at the top of its fold
+        return ' · '.join(doc_links(n))
     if 'wmu-heading' in c:   # a heading, then the links of the buttons beside it
         links = doc_links(n)
         heads = []
