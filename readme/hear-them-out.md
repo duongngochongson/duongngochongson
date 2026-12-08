@@ -35,8 +35,8 @@ This repository holds the code of Hear Them Out, the course this project led to.
 [Part 2 of Hear Them Out: the Cozy Desk log, where the learner records the complaint, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-log.webp)
 
 1. Customer name search
-2. Your note from part 1's call
-3. Complaint Entry Section
+2. Your note from Part 1's call
+3. Complaint entry section
 
 ### Job Aids
 
