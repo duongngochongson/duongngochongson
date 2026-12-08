@@ -243,8 +243,45 @@ def fold_md(det):
     return join_blocks(parts + blocks)
 
 
+def flow_md(fig):
+    """The workflow diagram as a nested list: each box, and the two paths inside Solution Design."""
+    lines = []
+    for box in fig.elements():
+        if not box.has('wf-box'):
+            continue   # the arrows between the boxes
+        title = t(box.find(by_tag('b')), False)
+        chips = box.find(by_class('wf-chips'), optional=True)
+        sub = box.find(by_class('wf-sub'), optional=True)
+        split = box.find(by_class('wf-split'), optional=True)
+        if chips is not None:
+            lines.append(f'- **{title}**: ' + ', '.join(t(li) for li in chips.elements()))
+        elif sub is not None:
+            lines.append(f'- **{title}**: {t(sub)}')
+        else:
+            lines.append(f'- **{title}**')
+        if split is not None:
+            for lane in split.elements():
+                steps = ' → '.join(t(li) for li in lane.find(by_tag('ol')).elements())
+                lines.append(f'  - **{t(lane.find(by_class("wf-lab")))}**: {steps}')
+    return '\n'.join(lines)
+
+
+def summary_box_md(box):
+    return f'**{tag_case(t(box.find(by_class("lab"))))}**\n\n' + bullets(t(li) for li in box.find(by_tag('ul')).elements())
+
+
 def block_md(n):
     c = n.classes
+    if 'summary' in c:   # the project snapshot: three boxes
+        return join_blocks([summary_box_md(b) for b in n.elements()])
+    if n.tag == 'details' and 'wmu-fold' in c:   # More Info: what is inside it, in order (the section's own heading is above)
+        return join_blocks([block_md(k) for k in n.find(by_class('wmu-more-body')).elements()])
+    if 'wmu-ps' in c:   # problem, arrow, solution
+        return bullets(f"{t(li.find(by_class('wmu-p')))} → {t(li.find(by_class('wmu-s')))}" for li in n.elements())
+    if 'wmu-pair' in c:
+        return join_blocks([block_md(k) for k in n.elements()])
+    if 'wmu-flow' in c:   # the workflow, as a nested list
+        return flow_md(n)
     if n.tag == 'p':
         if 'note' in c:
             return f'_{t(n)}_'
@@ -432,12 +469,13 @@ def project_md(page, route, holds, footer):
     filled(page, t(page.find(by_class('sum'))), 'the lead paragraph (.sum)')
     intro = page.find(by_class('wmu-intro'), optional=True)   # a page whose lead is a few paragraphs and a list
     lead = join_blocks([block_md(k) for k in intro.elements()]) if intro is not None else t(page.find(by_class('sum')))
-    links = doc_links(page.find(described('.case > .cta-row', lambda x: x.has('cta-row') and x.parent.has('case'))))
+    row = page.find(described('.case > .cta-row', lambda x: x.has('cta-row') and x.parent.has('case')), optional=True)
+    links = doc_links(row) if row is not None else []
     links.append(f'[The project page]({SITE}/#{route})')
     parts = [f'# {title}', f'_{concept}_', lead, holds, ' · '.join(links)]
-    summary = page.find(by_class('summary'), optional=True)
+    summary = page.find(described('.case > .summary', lambda x: x.has('summary') and x.parent.has('case')), optional=True)
     for box in summary.elements() if summary is not None else []:
-        parts.append(f'**{tag_case(t(box.find(by_class("lab"))))}**\n\n' + bullets(t(li) for li in box.find(by_tag('ul')).elements()))
+        parts.append(summary_box_md(box))
     for sec in page.find_all(described('section.cs', lambda x: x.tag == 'section' and x.has('cs')), minimum=1):
         parts.append(section_md(sec))
     credits = page.find(described('template.credits', lambda x: x.tag == 'template' and x.has('credits')), optional=True)
