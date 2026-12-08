@@ -64,6 +64,7 @@
 @container case (max-width:760px){.wmu-showcase .cs[data-kind="docs"] .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wmu-showcase .wmu-list{margin:0;padding-left:20px;display:grid;gap:var(--gap-lines);font:var(--type-body);color:var(--muted)}
 .wmu-showcase .wmu-list li::marker{color:var(--sec)}
+.wmu-showcase .wmu-narrow{max-width:320px}
 .wmu-showcase .wmu-tall img{aspect-ratio:4/5;object-fit:cover;object-position:top}
 .wmu-showcase .wmu-grid .wmu-heading{min-height:34px}
 /* text: the same sizes and colors as the rest of the page's sections */
@@ -213,7 +214,7 @@
       <div class="proj-body">
         <h3 id="proj-ds" data-vi="Giao hàng khi khách vắng nhà">Not-Home Delivery Stop</h3>
         <div class="proj-text">
-          <p>This concept project explores how a parcel company could deliver more parcels on the first attempt when nobody answers the door. Drivers often choose a place the handling code does not allow, or skip the call to the customer. The project has three solutions: a mobile module where drivers practice the four key actions at a stop, four job aids, and two changes in operations.</p>
+          <p>This concept project explores how a parcel company could increase first-attempt delivery success when nobody answers the door. It proposes three solutions: a mobile training module, four job aid cards, and two operational changes to help drivers follow handling codes and choose suitable delivery alternatives.</p>
         </div>
       </div>
     </a>
@@ -364,95 +365,40 @@
       <div class="hero-art art-delivery" aria-hidden="true"><svg viewBox="52 25 136 98"><use href="#art-delivery" width="240" height="148"/></svg></div>
     </div>
     <div class="wmu-intro">
-      <p class="sum">This concept project explores how a parcel company could deliver more parcels on the first attempt when nobody answers the door. Drivers often choose a place the handling code does not allow, or skip the call to the customer.</p>
-      <p class="sum wmu-summary-lead">The project includes three solutions, combining training and non-training approaches:</p>
-      <ul class="wmu-summary-list">
-        <li><b>A mobile module</b> where drivers practice the four key actions at a stop.</li>
-        <li><b>Job aids</b>: four cards for the steps, handling codes, safe places and calls.</li>
-        <li><b>Two operations changes</b>: stop notes on the arrival screen and a scorecard that counts neighbors and pickup points.</li>
-      </ul>
+      <p class="sum">This concept project explores how a parcel company could increase first-attempt delivery success when nobody answers the door. It proposes three solutions: a mobile training module, four job aid cards, and two operational changes to help drivers follow handling codes and choose suitable delivery alternatives.</p>
     </div>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener"><span data-vi="Học thử module">Try the module</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
       <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html#action-map" data-title="Diagrams" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Xem action map">See the action map</span></button>
-    </div>
-
-    <div class="summary" aria-label="Project snapshot">
-      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-users"/></svg><h3 class="lab">AUDIENCE &amp; SETTING</h3></div><ul><li>City-route drivers at a parcel company.</li><li>They use the module on a phone, outdoors, between stops.</li></ul></div>
-      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">CONTRIBUTION &amp; DELIVERABLES</h3></div><ul><li>Action mapping, branching scenarios, visual design and AI-assisted eLearning development.</li><li>A mobile module with a SCORM package, four job aids and two operations changes.</li></ul></div>
-      <div class="sum-box"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-wrench"/></svg><h3 class="lab">TOOLS USED</h3></div><ul><li>Claude</li><li>Gemini</li><li>Piper (voices)</li><li>GitHub</li><li>React and web technologies</li></ul></div>
+      <button type="button" class="doc-btn" data-doc="credits-ds"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
     </div>
 
     <section class="cs wmu-feature" data-kind="made">
       <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-components"/></svg><h3 class="lab">02 · THE SOLUTIONS</h3></div></div>
       <div class="wmu-subsection">
         <div class="wmu-heading"><h4>2.1 · Mobile Module</h4><a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener">Try the module <span class="go" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a></div>
-        <h5 class="wmu-product-name">Not-Home Delivery Stop</h5>
-        <p>Not-Home Delivery Stop is a module of seven short slides, made for a phone. Drivers practice four actions: follow the steps in order, choose an allowed option, agree on an option by phone, and leave the parcel in a safe place. Slide 7 is a branching scenario with two stops. A driver passes with 80 out of 100 and no broken rule on that slide.</p>
-        <p>The module is a web app. It also runs in a learning management system (LMS) as a SCORM 1.2 package, which I tested in SCORM Cloud.</p>
         <div class="shots"><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-sequence.webp" data-title="Put the steps in order" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-sequence-800.webp" alt="Slide 1: the six steps of a not-home stop, to drag into order." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 1: drivers put the steps in order.</span></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-call.webp" data-title="Take the call" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-call-800.webp" alt="Slide 4: the phone call with Ms. Rivera, with captions and a Play button on each line." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 4: drivers take a phone call with captions.</span></button><button type="button" class="shot wmu-shot" data-image="assets/projects/ds-safe-place.webp" data-title="Find the safe place" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-safe-place-800.webp" alt="Slide 6: a drawing of a house with numbered spots to choose the safe place." width="800" height="500" loading="lazy" decoding="async"><span class="shot-cap">Slide 6: drivers choose the safe place.</span></button></div>
       </div>
       <div class="wmu-subsection">
         <div class="wmu-heading"><h4>2.2 · Job Aids</h4></div>
-        <p>Four cards help drivers with what is hard to remember: the steps, the handling codes, the safe-place rules and what to say on a call. Drivers open them on slide 2, and again from any later slide.</p>
         <button type="button" class="shot wmu-shot wmu-paper" data-image="assets/projects/ds-job-aid.webp" data-title="Job aids" data-kicker="THE SOLUTIONS"><img src="assets/projects/ds-job-aid-thumb.webp" alt="The Sequence card, one of the four job aids." width="764" height="573" loading="lazy" decoding="async"><span class="shot-cap">The Sequence card, one of the four job aids.</span></button>
       </div>
-      <div class="wmu-subsection">
-        <div class="wmu-heading"><h4>2.3 · Changes in Operations</h4></div>
-        <p>Two barriers come from the work itself, so training cannot fix them. The arrival screen shows the handling code and the stop notes. The scorecard counts a neighbor or a pickup point as a first-attempt success, so drivers do not skip the call to protect their stop rate.</p>
-      </div>
-    </section>
-
-    <section class="cs" data-kind="problem">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg><h3 class="lab">03 · PERFORMANCE ANALYSIS</h3></div></div>
-      <p>When nobody answers the door, the driver decides where the parcel goes: a safe place, a neighbor or a pickup point. The choice depends on the handling code, the stop note and what the customer says on the phone, so it is easy to get wrong. Fewer than half of these parcels are delivered on the first attempt. More than half go back to the depot, often without a call to the customer, and some parcels that are left can be seen from the street.</p>
-      <p>The company wants first-attempt success at these stops to rise from 45% to 65% within three months, with claims for missing parcels at 0.5% or less.</p>
-      <p>Action mapping found seven barriers behind the four actions, five for training and two for operations. Training helps with knowledge and skill. Notes that are hard to find, or a scorecard that rewards skipping the call, need a change in the work.</p>
-      <ul>
-        <li><b>Follow the steps in order:</b> some drivers skip the call to protect their stop rate, and some are unsure of the order of the six steps.</li>
-        <li><b>Choose an allowed option:</b> drivers are unsure what SIG and AGE parcels allow, and stop notes are hard to find.</li>
-        <li><b>Agree on an option by phone:</b> some drivers agree to requests the rules do not allow, and their calls drift from the point.</li>
-        <li><b>Leave the parcel in a safe place:</b> drivers misjudge whether a spot is hidden, and their photos miss the house number.</li>
-      </ul>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">04 · INSTRUCTIONAL DESIGN</h3></div></div>
-      <p>I planned the module in two steps. An action map shows the four actions drivers need and the barriers behind each one. A branching map shows where each choice on slide 7 leads. The seven slides practice the actions in order.</p>
-      <div class="wmu-item"><div class="wmu-heading"><h4>Seven Slides</h4></div><ol class="slides" aria-label="The seven slides"><li><span class="sl-n">1</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-route"/></svg><b>Put the steps in order</b><span class="sl-type">Ordering</span><span class="sl-pts">10 points</span></li><li class="sl-free"><span class="sl-n">2</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><b>Open the job aids</b><span class="sl-type">Cards</span><span class="sl-pts">no points</span></li><li><span class="sl-n">3</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-parcel"/></svg><b>Sort the parcels</b><span class="sl-type">Sorting</span><span class="sl-pts">20 points</span></li><li><span class="sl-n">4</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-phone"/></svg><b>Take the call</b><span class="sl-type">Call with voices</span><span class="sl-pts">20 points</span></li><li class="sl-free"><span class="sl-n">5</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-chat"/></svg><b>Write the call</b><span class="sl-type">Typed call</span><span class="sl-pts">no points</span></li><li><span class="sl-n">6</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-house"/></svg><b>Find the safe place</b><span class="sl-type">Picture</span><span class="sl-pts">10 points</span></li><li><span class="sl-n">7</span><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-branch"/></svg><b>Handle two stops</b><span class="sl-type">Branching scenario</span><span class="sl-pts">40 points</span></li><li class="sl-end"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-star"/></svg><b>Results</b><span class="sl-type">80/100 to pass</span></li></ol></div>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-pen"/></svg><h3 class="lab">03 · INSTRUCTIONAL DESIGN</h3></div></div>
       <div class="wmu-grid">
         <div class="wmu-item"><div class="wmu-heading"><h4>Action Map</h4><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html#action-map" data-title="Diagrams" data-kicker="INSTRUCTIONAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View diagrams</span></button></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-action-map.webp" data-title="Action Map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-action-map.webp" alt="The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information." width="1376" height="4078" loading="lazy" decoding="async"></button></div>
-                <div class="wmu-item"><div class="wmu-heading"><h4>Branching Map</h4></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-branching.webp" data-title="Branching map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-branching-thumb.webp" alt="The branching map of slide 7, with its two stops and where each choice leads." width="808" height="1408" loading="lazy" decoding="async"></button></div>
+        <div class="wmu-item"><div class="wmu-heading"><h4>Branching Map</h4></div><button type="button" class="shot wmu-shot wmu-tall" data-image="assets/projects/ds-branching.webp" data-title="Branching map" data-kicker="INSTRUCTIONAL DESIGN"><img src="assets/projects/ds-branching-thumb.webp" alt="The branching map of slide 7, with its two stops and where each choice leads." width="808" height="1408" loading="lazy" decoding="async"></button></div>
       </div>
     </section>
 
     <section class="cs" data-kind="made">
-      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">05 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
-      <div class="wmu-item wmu-guide">
-        <div class="wmu-guide-text">
-          <div class="wmu-heading"><h4>Visual Style Guide</h4></div>
-          <p>I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:</p>
-          <ul class="wmu-list">
-            <li><b>Readable on the street:</b> text of 16px or more, 7:1 contrast for body text and 44px controls.</li>
-            <li><b>One thing per screen.</b></li>
-            <li><b>Meaning never by color alone.</b></li>
-          </ul>
-        </div>
-        <div class="wmu-guide-phone"><button type="button" class="shot wmu-shot" data-image="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" data-title="Screen anatomy" data-kicker="VISUAL DESIGN"><img src="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" alt="A slide of the module on a phone 360px wide, with its three zones numbered: the top bar, the task zone and the action bar." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">The three zones of a slide: the top bar, the task zone and the action bar.</span></button></div>
-      </div>
+      <div class="cs-head wmu-section-head"><div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-palette"/></svg><h3 class="lab">04 · VISUAL DESIGN</h3></div><button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="VISUAL DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>View style guide</span></button></div>
+      <div class="wmu-item"><div class="wmu-heading"><h4>Visual Style Guide</h4></div><button type="button" class="shot wmu-shot wmu-narrow" data-image="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" data-title="Screen anatomy" data-kicker="VISUAL DESIGN"><img src="work/not-home-delivery-stop/style-guide/screen-anatomy.webp" alt="A slide of the module on a phone 360px wide, with its three zones numbered: the top bar, the task zone and the action bar." width="808" height="1408" loading="lazy" decoding="async"><span class="shot-cap">The three zones of a slide: the top bar, the task zone and the action bar.</span></button></div>
     </section>
 
-    <section class="cs" data-kind="docs">
-      <div class="cs-head">
-        <div class="cs-title"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-notes"/></svg><h3 class="lab">DOCUMENTS &amp; CREDITS</h3></div>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://delivery-scenario.vercel.app/" target="_blank" rel="noopener"><span>Try the module</span><span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>
-        <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Diagrams.html" data-title="Diagrams" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span>Diagrams</span></button>
-        <button type="button" class="doc-btn" data-frame="work/not-home-delivery-stop/Style%20Guide.html" data-title="Style guide" data-kicker="NOT-HOME DELIVERY STOP"><span class="doc-ico" aria-hidden="true"></span><span>Style guide</span></button>
-        <button type="button" class="doc-btn" data-doc="credits-ds"><span class="doc-ico" aria-hidden="true"></span><span data-vi="Ghi công">Credits</span></button>
-      </div>
-      <template id="credits-ds" class="credits" data-title="Credits" data-kicker="NOT-HOME DELIVERY STOP">
+    <template id="credits-ds" class="credits" data-title="Credits" data-kicker="NOT-HOME DELIVERY STOP">
         <div class="used">
           <p class="credits-intro">Thank you to the people who made these open-source fonts, icons, voices and libraries free to use.</p>
           <div class="used-row"><div class="chips-label">FONTS</div><ul class="credit-list"><li><a href="https://github.com/jpt/barlow" target="_blank" rel="noopener">Barlow Semi Condensed<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span> by Jeremy Tribby · OFL 1.1</span></li><li><a href="https://github.com/googlefonts/atkinson-hyperlegible-next" target="_blank" rel="noopener">Atkinson Hyperlegible Next<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a><span> by Braille Institute of America · OFL 1.1</span></li></ul></div>
@@ -462,7 +408,6 @@
           <p class="credit-line">Speech generated with a Piper voice trained on LibriTTS-R: Y. Koizumi et al., “LibriTTS-R: A Restored Multi-Speaker Text-to-Speech Corpus”, Interspeech 2023 (<a href="https://www.openslr.org/141/" target="_blank" rel="noopener">openslr.org/141<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>), which restores LibriTTS (H. Zen et al., 2019), built from public-domain LibriVox recordings. Licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<span class="go" aria-hidden="true"><svg class="ic"><use href="work/frame/icons.svg#i-arrowUpRight"/></svg></span></a>. The sentences were synthesized, then trimmed, leveled and encoded to MP3.</p>
         </div>
       </template>
-    </section>
   </article>
 </section>
 
