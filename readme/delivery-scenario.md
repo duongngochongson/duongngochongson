@@ -22,12 +22,13 @@ This repository holds the code of the module.
 
 **Slide structure**
 
-[A slide of the module on a phone, with its four parts numbered: the top bar, the scenario, the practice activity and the action bar](https://duongngochongson.vercel.app/assets/projects/ds-module-phone.webp)
+[A slide of the module on a phone, with its five parts numbered: the progress bar, the job aids button, the question, the choices, and the answer with the Continue button](https://duongngochongson.vercel.app/assets/projects/ds-module-phone.webp)
 
-1. Progress bar and job aid link
-2. Scenario
-3. Practice activity and feedback
-4. Action bar
+1. Progress bar
+2. Quick access to job aids
+3. Question
+4. Choices
+5. Answer and Continue button
 
 ### Four job aid cards
 
