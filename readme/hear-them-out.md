@@ -2,9 +2,9 @@
 
 _Concept project_
 
-Cozy, a coworking business, is facing low member satisfaction.
+Cozy, a coworking business, is facing **low member satisfaction**.
 
-This project addresses three root causes through three tailored solutions:
+This project addresses **three root causes through three tailored solutions**:
 
 - Staff handle complaints ineffectively. → **Scenario-based e-learning course**
 - Staff respond inconsistently to Wi-Fi outages. → **Staff job aids**
