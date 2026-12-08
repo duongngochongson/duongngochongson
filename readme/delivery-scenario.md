@@ -43,7 +43,7 @@ This repository holds the code of the module.
 2. **Describe the expected behavior**
 3. **Design solutions**
 
-I first set a clear goal and explained what drivers should do when no one answers the door. Then, I looked at what might prevent them from doing it and matched each of them with a tailored fix: a practice, job aid cards, and a change in how the work is run.
+I first set a clear goal and explained what drivers should do when no one answers the door. Then, I looked at what might prevent them from doing it and matched each of them with a tailored fix: a practice module, job aid cards, and a change in how the work is run.
 
 ## Documents & credits
 
