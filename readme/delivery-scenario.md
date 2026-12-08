@@ -40,11 +40,10 @@ This repository holds the code of the module.
 ## Analysis & design
 
 1. **Set a goal**
-2. **Find what drivers must do**
-3. **Find what gets in the way**
-4. **Design solutions**
+2. **Define the expected behavior**
+3. **Design solutions**
 
-I started by setting one clear goal and listing the four key things drivers need to do when nobody answers the door. I then looked at what gets in the way of each one and found seven barriers: five that training can fix and two that need changes in how the work is done. From there, I designed a short practice module for drivers' phones, four job aid cards for the things that are hard to remember, and two changes to how deliveries are run.
+I started by setting a goal and describing how drivers should behave when nobody answers the door. I then looked at what stops that from happening and matched each barrier with a fix: practice, job aid cards or a change in how the work is run.
 
 ## More info
 
