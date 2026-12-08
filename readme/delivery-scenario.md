@@ -2,15 +2,21 @@
 
 _Concept project_
 
-This concept project explores how a parcel company could increase first-attempt delivery success when nobody answers the door. It proposes three solutions: a mobile training module, four job aid cards, and two operational changes to help drivers follow handling codes and choose suitable delivery alternatives.
+This concept project explores how a parcel company could increase **first-attempt delivery success** when nobody answers the door.
+
+It proposes **three solutions** to help drivers follow handling codes and choose suitable delivery alternatives:
+
+- Drivers need practice with the four key actions at a not-home stop. → **Mobile training module**
+- The steps, handling codes, safe-place rules and call moves are hard to remember. → **Four job aid cards**
+- Stop notes are hard to find, and the scorecard rewards skipping the call. → **Two operational changes**
 
 This repository holds the code of the module.
 
-[Try the module](https://delivery-scenario.vercel.app/) · [See the action map](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map) · [The project page](https://duongngochongson.vercel.app/#portfolio/delivery-scenario)
+[The project page](https://duongngochongson.vercel.app/#portfolio/delivery-scenario)
 
-## 02 · The solutions
+## The solutions
 
-### 2.1 · Mobile Module
+### Mobile training module
 
 [Try the module](https://delivery-scenario.vercel.app/)
 
@@ -18,27 +24,31 @@ This repository holds the code of the module.
 - [Slide 4: drivers take a phone call with captions.](https://duongngochongson.vercel.app/assets/projects/ds-call.webp)
 - [Slide 6: drivers choose the safe place.](https://duongngochongson.vercel.app/assets/projects/ds-safe-place.webp)
 
-### 2.2 · Job Aids
+### Four job aid cards
 
 [The four job aids: Sequence, Handling codes, Safe place and Call moves.](https://duongngochongson.vercel.app/assets/projects/ds-job-aids-all.webp)
 
-## 03 · Instructional design
+### Two operational changes
 
-### Action Map
+[Two changes in operations, from the action map.](https://duongngochongson.vercel.app/assets/projects/ds-operations.webp)
 
-[View diagrams](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map)
+## Analysis & design
 
-[The action map of Not-Home Delivery Stop, from the goal to the four actions, with each action's barriers, practice and minimum information.](https://duongngochongson.vercel.app/assets/projects/ds-action-map.webp)
+- **Analysis**: Goal, Four key actions, Seven barriers
+- **Solution Design**
+  - **Training**: Action Map → Branching Map → Mobile training module
+  - **Non-training**: Identify workplace barriers → Design performance support → Job aid cards & operational changes
+- **Assessment**: Pass: 80 out of 100, No broken rule
 
-### Branching Map
+I used action mapping to set a goal, find the four key actions drivers need and sort the seven barriers behind them. Five barriers called for training and two for changes in operations. I then designed a seven-slide mobile module for practice, four job aid cards for what is hard to remember, and two operational changes for barriers in the work itself.
 
-[The branching map of slide 7, with its two stops and where each choice leads.](https://duongngochongson.vercel.app/assets/projects/ds-branching.webp)
+[Action map](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#action-map) · [Branching map](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html#branching)
 
-## 04 · Visual design
+## More info
 
-[View style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
+### Visual Design
 
-### Visual Style Guide
+[View](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
 
 I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:
 
@@ -47,6 +57,10 @@ I set the look of the module in a style guide built around one place: a phone, o
 - **Meaning never by color alone.**
 
 [The three zones of a slide: the top bar, the task zone and the action bar.](https://duongngochongson.vercel.app/work/not-home-delivery-stop/style-guide/screen-anatomy.webp)
+
+### Documents & Credits
+
+[Diagrams](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Diagrams.html) · [Style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
 
 ## Credits
 
