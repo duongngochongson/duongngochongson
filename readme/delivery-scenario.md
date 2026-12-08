@@ -20,13 +20,13 @@ This repository holds the code of the module.
 
 [Try the module](https://delivery-scenario.vercel.app/)
 
-**Slide 1 · Put the steps in order**
+**Slide structure**
 
-[Slide 1 of the module: the six steps of a not-home stop, to put in order, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
+[A slide of the module with its four parts numbered: the top bar, the scenario and instructions, the practice activity and the action bar](https://duongngochongson.vercel.app/assets/projects/ds-sequence.webp)
 
-1. Top bar
+1. Progress bar and job aid link
 2. Scenario and instructions
-3. Drag-and-drop steps
+3. Practice activity
 4. Action bar
 
 ### Four job aid cards
