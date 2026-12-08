@@ -20,7 +20,7 @@ This repository holds the code of the module.
 
 ### 2.2 · Job Aids
 
-[The Sequence card, one of the four job aids.](https://duongngochongson.vercel.app/assets/projects/ds-job-aid.webp)
+[The four job aids: Sequence, Handling codes, Safe place and Call moves.](https://duongngochongson.vercel.app/assets/projects/ds-job-aids-all.webp)
 
 ## 03 · Instructional design
 
@@ -39,6 +39,12 @@ This repository holds the code of the module.
 [View style guide](https://duongngochongson.vercel.app/work/not-home-delivery-stop/Style%20Guide.html)
 
 ### Visual Style Guide
+
+I set the look of the module in a style guide built around one place: a phone, outdoors, between stops. Three principles guide it:
+
+- **Readable on the street:** text of 16px or more, 7:1 contrast for body text and 44px controls.
+- **One thing per screen.**
+- **Meaning never by color alone.**
 
 [The three zones of a slide: the top bar, the task zone and the action bar.](https://duongngochongson.vercel.app/work/not-home-delivery-stop/style-guide/screen-anatomy.webp)
 
