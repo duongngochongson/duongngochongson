@@ -181,9 +181,8 @@
 .wmu-showcase .wmu-ops-id{flex:none;border:var(--line-accent) solid var(--a1-ink);border-radius:var(--radius-pill);padding:3px 10px;font:700 12px/1.3 var(--mono);color:var(--a1-ink)}
 .wmu-showcase .wmu-ops-head,.wmu-showcase .wmu-ops-text{white-space:nowrap}
 @container case (max-width:560px){.wmu-showcase .wmu-ops-head,.wmu-showcase .wmu-ops-text{white-space:normal}}
-.wmu-showcase .cs.wmu-docs .cta-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.wmu-showcase .cs.wmu-docs .cta-row>*{justify-content:center;min-width:0;white-space:nowrap}
-@container case (max-width:760px){.wmu-showcase .cs.wmu-docs .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wmu-showcase .cs.wmu-docs .cta-row{display:flex;flex-wrap:wrap;justify-content:center}
+.wmu-showcase .cs.wmu-docs .cta-row>*{flex:none}
 @container case (max-width:560px){.wmu-showcase .wmu-callout.wmu-co-phone{grid-template-columns:max-content;gap:var(--gap-boxes) 0}.wmu-showcase .wmu-co-phone .wmu-co-img{width:180px}}
 /* the three solutions: no box of their own inside the section's box, only a hairline between them, so the content gets the full width */
 .wmu-showcase .wmu-toggles{gap:0}
