@@ -280,7 +280,7 @@ def block_md(n):
     if n.tag == 'details' and 'wmu-fold' in c:   # More Info: what is inside it, in order (the section's own heading is above)
         return join_blocks([block_md(k) for k in n.find(by_class('wmu-more-body')).elements()])
     if 'wmu-ops' in c:   # the two operational changes: a heading, then a short line for each
-        items = [f"**{t(li.find(by_class('wmu-ops-id')), False)}** {t(li.find(by_class('wmu-ops-text')), False)}" for li in n.find(by_class('wmu-ops-list')).elements()]
+        items = [t(li.find(by_class('wmu-ops-text')), False) for li in n.find(by_class('wmu-ops-list')).elements()]
         return join_blocks([f"**{t(n.find(by_class('wmu-ops-head')), False)}**", bullets(items)])
     if 'wmu-ps' in c:   # problem, arrow, solution
         return bullets(f"{t(li.find(by_class('wmu-p')))} → {t(li.find(by_class('wmu-s')))}" for li in n.elements())

@@ -44,8 +44,8 @@ This repository holds the code of the module.
 
 **→ Operations · Two changes for what training cannot fix**
 
-- **A1** Count deliveries to neighbors or pickup points as successful deliveries.
-- **A2** Show delivery instructions when the driver arrives.
+- Count deliveries to neighbors or pickup points as successful deliveries.
+- Show delivery instructions when the driver arrives.
 
 ## Analysis & design
 
