@@ -35,7 +35,7 @@ This repository holds the code of the module.
 
 ### Two operational changes
 
-[Two changes in operations, from the action map.](https://duongngochongson.vercel.app/assets/projects/ds-operations.webp)
+[The two changes in operations, from the action map: count neighbor and pickup-point handovers as first-attempt successes on the driver scorecard, and show the handling code and stop notes on the arrival screen.](https://duongngochongson.vercel.app/assets/projects/ds-operations.webp)
 
 ## Analysis & design
 
