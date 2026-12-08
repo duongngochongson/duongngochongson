@@ -416,6 +416,8 @@ def doc_links(row):
             links.append(f'[{clean(text(el, False)).replace(" ↗", "")}]({href})')
         elif el.has('doc-btn') and 'data-frame' in el.attrs:
             links.append(f'[{t(el)}]({doc_link(el.attrs["data-frame"])})')
+        elif el.has('doc-btn') and 'data-image' in el.attrs and 'data-no-step' not in el.attrs:   # a button that opens a picture (one that repeats a picture on the page is left out)
+            links.append(f'[{t(el)}]({SITE}/{el.attrs["data-image"]})')
         elif el.has('slide-set'):  # the slides open in the pop-up on the page; the README links their PDF
             links.append(f'[{t(el.find(by_class("doc-btn")))}]({doc_link(el.attrs["data-pdf"])})')
     return links

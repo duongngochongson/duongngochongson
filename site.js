@@ -138,7 +138,7 @@
       wrap.className = 'doc-picture';
       const big = document.createElement('img');
       big.src = src;
-      big.alt = img ? img.alt : '';
+      big.alt = img ? img.alt : (btn.dataset.alt || '');  // (a View button has no picture inside, so it carries the description)
       big.draggable = false;  // (a drag pans a zoomed picture instead of lifting it out)
       wrap.append(big);
       body.replaceChildren(wrap);
@@ -290,7 +290,9 @@
       const el = e.target.closest(items);
       if (!el) return;
       const section = el.closest('section.cs, [data-group]');  // folds count too: a closed fold's buttons are still in the section
-      group = section ? [...section.querySelectorAll(items)] : [el];
+      // a button marked data-no-step opens a picture that another button in the section already shows, so the steps skip it
+      group = section ? [...section.querySelectorAll(items)].filter(b => !b.hasAttribute('data-no-step') || b === el) : [el];
+      if (el.hasAttribute('data-no-step')) group = group.filter(b => b === el || b.dataset.image !== el.dataset.image);
       at = group.indexOf(el);
       opener = el;
       present(el, false);
