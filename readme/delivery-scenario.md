@@ -2,13 +2,13 @@
 
 _Concept project_
 
-This concept project explores how a parcel company could increase **first-attempt delivery success** when nobody answers the door.
+A parcel company is facing **low first-attempt delivery success** when nobody answers the door.
 
-It proposes **three solutions** to help drivers follow handling codes and choose suitable delivery alternatives:
+This project addresses **three main barriers** through **three tailored solutions**:
 
-- Drivers need practice with the four key actions at a not-home stop. → **Mobile training module**
-- The steps, handling codes, safe-place rules and call moves are hard to remember. → **Four job aid cards**
-- Stop notes are hard to find, and the scorecard rewards skipping the call. → **Two operational changes**
+- Drivers need practice with the key actions. → **Mobile training module**
+- Drivers cannot easily recall the codes and rules. → **Four job aid cards**
+- Stop notes and the scorecard work against drivers. → **Two operational changes**
 
 This repository holds the code of the module.
 
@@ -33,12 +33,6 @@ This repository holds the code of the module.
 [Two changes in operations, from the action map.](https://duongngochongson.vercel.app/assets/projects/ds-operations.webp)
 
 ## Analysis & design
-
-- **Analysis**: Goal, Four key actions, Seven barriers
-- **Solution Design**
-  - **Training**: Action Map → Branching Map → Mobile training module
-  - **Non-training**: Identify workplace barriers → Design performance support → Job aid cards & operational changes
-- **Assessment**: Pass: 80 out of 100, No broken rule
 
 I used action mapping to set a goal, find the four key actions drivers need and sort the seven barriers behind them. Five barriers called for training and two for changes in operations. I then designed a seven-slide mobile module for practice, four job aid cards for what is hard to remember, and two operational changes for barriers in the work itself.
 
