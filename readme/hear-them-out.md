@@ -75,7 +75,7 @@ First-day overview of the space for new customers (touch to use)
 - **Development & Testing**: Build, Prototype, Test, Refine
 - **Evaluation Plan**: Plan evaluation using Kirkpatrick's model
 
-I started by gathering and organizing data to identify the three main causes of member dissatisfaction. Then I looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.
+I started by gathering and organizing data to identify the three main causes of member dissatisfaction. Then I looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on trial results and feedback.
 
 [Case study](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Case%20Study.dc.html) · [Design document](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Design%20Document.dc.html)
 
