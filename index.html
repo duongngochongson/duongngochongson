@@ -154,7 +154,10 @@
 .wmu-showcase .wf-chips{list-style:none;margin:0;padding:0;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:var(--gap-lines);justify-content:center}
 .wmu-showcase .wmu-flow:not(.wf-h) .wf-row{container:wfrow/inline-size}
 /* a row of long chips that does not fit on one line stacks into a column instead of wrapping (widths measured: the three chips and their gaps) */
-@container wfrow (max-width:480px){.wmu-showcase .wf-need-a{flex-direction:column;align-items:center}}
+/* Performance Analysis: two chips on the first line, Behavior Engineering Model below (one column when even two do not fit) */
+.wmu-showcase .wf-need-a{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:center}
+.wmu-showcase .wf-need-a li:nth-child(3){grid-column:1/-1}
+@container wfrow (max-width:265px){.wmu-showcase .wf-need-a{grid-template-columns:max-content}}
 @container wfrow (max-width:625px){.wmu-showcase .wf-need-b{flex-direction:column;align-items:center}}
 .wmu-showcase .wf-chips li{text-align:center;hyphens:manual;font:var(--type-chip);color:var(--muted);background:var(--card);border-radius:var(--radius-pill);padding:var(--pad-tag)}
 .wmu-showcase .wf-down{display:flex;justify-content:center;color:var(--faint)}
