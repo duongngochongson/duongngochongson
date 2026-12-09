@@ -20,7 +20,7 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Try the course](https://hear-them-out.vercel.app/)
 
-The course simulates how staff handle a customer complaint in real life, from answering the phone to recording the complaint in the system.
+The course closely mirrors the staff's real-life workflow, from taking a complaint call to logging notes in the software.
 
 **Part 1 · Phone call scenario**
 
