@@ -72,7 +72,7 @@ First-day overview of the space for new customers (touch to use)
 - **Solution Design**
   - **Training**: Create an Action Map → Write a storyboard → Create a design document → Develop an e-learning course
   - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
-- **Development & Testing**: Build, Prototype, Test, Refine
+- **Development & Testing**: Develop prototypes for each solution, Test how the prototypes work in practice, Refine the solutions based on test results
 - **Evaluation Plan**: Plan evaluation using Kirkpatrick's model
 
 I started by gathering and organizing data to identify the three main causes of member dissatisfaction. Then I looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on trial results and feedback.
