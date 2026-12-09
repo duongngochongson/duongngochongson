@@ -81,7 +81,7 @@ I started by gathering and organizing data to identify the three main causes of 
 
 \* GitHub is a platform used to store, manage, and share source code.
 
-\*\* These two projects are now deployed on Google Sites and Vercel for the course.
+\*\* This portfolio is deployed on Google Sites and Vercel for the course.
 
 ## More info
 
