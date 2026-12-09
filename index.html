@@ -167,6 +167,8 @@
 .wmu-showcase .wf-lane{border:var(--line-accent) dashed var(--a1-ink)}
 .wmu-showcase .wf-train .sq{background:var(--sec)}
 .wmu-showcase .wf-non .f-step{background:none;border:var(--border-hair)}
+/* the two lanes sit side by side at every width, and the three Non-training steps share the lane's height evenly, so they end level with the four Training steps */
+.wmu-showcase .wf-non{grid-template-rows:auto 1fr;align-content:stretch}.wmu-showcase .wf-non ol{grid-auto-rows:1fr}.wmu-showcase .wf-non .f-step{align-items:center}
 .wmu-showcase .wmu-flow.wf-h{display:flex;align-items:stretch;gap:8px}
 .wmu-showcase .wf-h .wf-row{flex:1 1 auto;flex-direction:column;flex-wrap:nowrap;justify-content:center}
 .wmu-showcase .wf-h .wf-name{white-space:nowrap}
