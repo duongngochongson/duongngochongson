@@ -40,8 +40,6 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 ### Job Aids
 
-[View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html)
-
 #### Wi-Fi Outage Checklist
 
 [Wi-Fi Outage Checklist](https://duongngochongson.vercel.app/assets/projects/wmu-wifi-card.webp)
@@ -49,6 +47,8 @@ This repository holds the code of Hear Them Out, the course this project led to.
 #### Follow-up Checklist
 
 [Follow-up Checklist](https://duongngochongson.vercel.app/assets/projects/wmu-log-card.webp)
+
+[View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html)
 
 ### Customer Guides
 
