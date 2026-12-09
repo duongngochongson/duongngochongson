@@ -168,8 +168,10 @@
 .wmu-showcase .wf-lane{border:var(--line-accent) dashed var(--a1-ink)}
 .wmu-showcase .wf-train .sq{background:var(--sec)}
 .wmu-showcase .wf-non .f-step{background:none;border:var(--border-hair)}
-/* the two lanes sit side by side at every width, and the three Non-training steps share the lane's height evenly, so they end level with the four Training steps */
-.wmu-showcase .wf-non{grid-template-rows:auto 1fr;align-content:stretch}.wmu-showcase .wf-non ol{grid-auto-rows:1fr}.wmu-showcase .wf-non .f-step{align-items:center}
+/* the two lanes sit side by side at every width, and the three Non-training steps keep their size and the gaps between them stretch, so the lane ends level with the four Training steps */
+.wmu-showcase .wf-non{grid-template-rows:auto 1fr;align-content:stretch}.wmu-showcase .wf-non ol{position:relative;display:flex;flex-direction:column;justify-content:space-between}.wmu-showcase .wf-non .f-step{position:static}
+/* the arrows sit in the middle of the stretched gaps: a share of the list's height (the steps are about a fifth of it each) */
+.wmu-showcase .wf-non .f-step:nth-child(2)>.f-down{top:calc(28% - 6px)}.wmu-showcase .wf-non .f-step:nth-child(3)>.f-down{top:calc(69% - 6px)}
 .wmu-showcase .wmu-flow.wf-h{display:flex;align-items:stretch;gap:8px}
 .wmu-showcase .wf-h .wf-row{flex:1 1 auto;flex-direction:column;flex-wrap:nowrap;justify-content:center}
 .wmu-showcase .wf-h .wf-name{white-space:nowrap}
