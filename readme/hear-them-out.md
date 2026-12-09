@@ -64,7 +64,7 @@ Signs, zone tape and kitchen labels posted in easy-to-see places
 
 [View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html)
 
-First-day overview of the space for new customers
+First-day overview of the space for new customers (touch to use)
 
 ## Analysis & design
 
@@ -81,7 +81,7 @@ I started by gathering and organizing data to identify the three main causes of 
 
 \* GitHub is a platform used to store, manage, and share source code.
 
-\*\* This portfolio is deployed on Google Sites, and Vercel for the course.
+\*\* This portfolio is deployed on Google Sites.
 
 ## More info
 
