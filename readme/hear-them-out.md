@@ -64,7 +64,7 @@ Signs, zone tape and kitchen labels posted in easy-to-see places
 
 [View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Cozy%20in%2060%20Seconds.dc.html)
 
-First-day overview of the space for new customers (touch to use)
+First-day overview of the space for new customers
 
 ## Analysis & design
 
