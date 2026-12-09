@@ -264,7 +264,7 @@ def flow_md(fig):
                     lines.append(row_line(k))
                 elif k.has('wf-split'):
                     for lane in k.elements():
-                        steps = ' → '.join(t(li, False) for li in lane.find(by_tag('ol')).elements())
+                        steps = ' → '.join(t(li, False).replace('*', '\\*') for li in lane.find(by_tag('ol')).elements())   # a footnote mark stays a star
                         lines.append(f'  - **{t(lane.find(by_tag("h4")), False)}**: {steps}')
     return '\n'.join(lines)
 
