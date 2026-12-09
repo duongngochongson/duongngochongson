@@ -70,7 +70,7 @@ First-day overview of the space for new customers (touch to use)
 
 - **Performance Analysis**: Collect member feedback, Review past issue logs, Analyze causes using the Behavior Engineering Model
 - **Solution Design**
-  - **Training**: Create an Action Map → Create a storyboard and interface mockups on a digital canvas → Prepare a design document → Develop an e-learning course
+  - **Training**: Create an Action Map → Create a storyboard and interface mockups on a digital canvas → Prepare a design document on Google Drive → Develop an e-learning course
   - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
 - **Development & Testing**: Develop prototypes for each solution on GitHub\*, Test how the prototypes work in practice, Refine and deploy the solutions on hosting platforms\*\*
 - **Evaluation Plan**: Plan evaluation using Kirkpatrick's model
