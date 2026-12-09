@@ -72,7 +72,7 @@ First-day overview of the space for new customers (touch to use)
 - **Solution Design**
   - **Training**: Create an Action Map → Write a storyboard → Create a design document → Develop an e-learning course
   - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
-- **Development & Testing**: Develop prototypes for each solution on GitHub\*, Test how the prototypes work in practice, Refine the solutions based on test results
+- **Development & Testing**: Develop prototypes for each solution on GitHub\*, Test how the prototypes work in practice, Refine and deploy the solutions on hosting platforms\*\*
 - **Evaluation Plan**: Plan evaluation using Kirkpatrick's model
 
 I started by gathering and organizing data to identify the three main causes of member dissatisfaction. Then I looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs for a better learner experience.
@@ -80,6 +80,8 @@ I started by gathering and organizing data to identify the three main causes of 
 [Case study](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Case%20Study.dc.html) · [Design document](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Design%20Document.dc.html)
 
 \* GitHub is a platform used to store, manage, and share source code.
+
+\*\* These two projects are now deployed on Google Sites and Vercel for the course.
 
 ## More info
 
