@@ -66,7 +66,7 @@ Signs, zone tape and kitchen labels posted in easy-to-see places
 
 First-day overview of the space for new customers (touch to use)
 
-## Analysis & design
+## Design process
 
 - **Performance Analysis**: Customer feedback, Past issue logs, Behavior Engineering Model
 - **Solution Design**

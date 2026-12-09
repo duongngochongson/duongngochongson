@@ -47,7 +47,7 @@ This repository holds the code of the module.
 - Count deliveries to neighbors or pickup points as successful deliveries.
 - Show delivery instructions when the driver arrives.
 
-## Analysis & design
+## Design process
 
 1. **Define the goal**
 2. **Describe the expected behavior**
