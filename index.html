@@ -89,7 +89,7 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.wmu-showcase .wmu-s:hover{transform:translateY(-2px)}}
 .wmu-showcase .wmu-s:active{transform:none;box-shadow:none}
 .wmu-showcase .wmu-h-ic{display:flex;align-items:center;gap:var(--gap-icon)}
-.wmu-showcase .wmu-callout{display:grid;grid-template-columns:minmax(0,460px) 236px;justify-content:center;gap:var(--gap-boxes) 22px;align-items:start;position:relative}
+.wmu-showcase .wmu-callout{display:grid;grid-template-columns:minmax(0,calc(460px*var(--gs,1))) 236px;justify-content:center;gap:var(--gap-boxes) 22px;align-items:start;position:relative}
 .wmu-showcase .wmu-callout .wmu-co-img{position:relative;display:block;grid-column:1;grid-row:1}
 .wmu-showcase .wmu-callout .wmu-co-img img{display:block}
 .wmu-showcase .mk{--c:var(--a1);--tone:var(--a1-ink);position:absolute;box-sizing:border-box;border:2.5px solid var(--c);border-radius:var(--radius-box);pointer-events:none;transition:transform var(--ease-press)}
@@ -110,18 +110,22 @@
 .wmu-showcase .wmu-legend li{display:flex;align-items:center;gap:10px;white-space:nowrap;text-align:left;hyphens:manual;font:var(--type-strong);color:var(--tone)}
 .wmu-showcase .wmu-legend li::before{content:attr(value);flex:none;width:22px;height:22px;border-radius:7px;background:var(--tone);color:var(--card);font:700 12px/22px var(--sans);text-align:center}
 .wmu-showcase .wmu-pair{display:grid;gap:12px var(--gap-boxes);align-items:start}
-.wmu-showcase .wmu-pair-jobs{grid-template-columns:minmax(0,182px) minmax(0,305px);justify-content:space-evenly;column-gap:0}
-.wmu-showcase .wmu-pair-guides{grid-template-columns:minmax(0,462px) 240px;justify-content:center;gap:12px 36px}
+.wmu-showcase .wmu-pair-jobs{grid-template-columns:minmax(0,calc(182px*var(--gs,1))) minmax(0,calc(305px*var(--gs,1)));justify-content:space-evenly;column-gap:0}
+.wmu-showcase .wmu-pair-guides{grid-template-columns:minmax(0,calc(462px*var(--gs,1))) calc(240px*var(--gs,1));justify-content:center;gap:12px 36px}
 .wmu-showcase .wmu-pair .wmu-heading{min-height:34px;flex-wrap:nowrap}
 .wmu-showcase .wmu-pair .wmu-shot img{border:var(--border-hair);border-radius:var(--radius-box)}
-.wmu-showcase .wmu-pair-guides{grid-template-rows:auto auto 304px}
+.wmu-showcase .wmu-pair-guides{grid-template-rows:auto auto calc(304px*var(--gs,1))}
 .wmu-showcase .wmu-pair-guides .wmu-item{grid-row:span 3;grid-template-rows:subgrid;gap:12px 0}
 .wmu-showcase .wmu-pair p{text-align:left;font:var(--type-box)}
-.wmu-showcase .wmu-signs img{height:304px;object-fit:contain;background:var(--surface)}
+.wmu-showcase .wmu-signs img{height:calc(304px*var(--gs,1));object-fit:contain;background:var(--surface)}
 .wmu-showcase .wmu-down{--ic:14;display:inline-block;vertical-align:-2px;color:var(--a3-ink)}
-.wmu-showcase .wmu-phone-box{width:181px;height:304px;overflow:hidden;border-radius:var(--radius-box);margin-inline:auto}
-.wmu-showcase .wmu-phone-doc{display:block;width:310px;height:522px;border:0;background:transparent;color-scheme:light;transform:scale(.582);transform-origin:top left}
+.wmu-showcase .wmu-phone-box{width:calc(181px*var(--gs,1));height:calc(304px*var(--gs,1));overflow:hidden;border-radius:var(--radius-box);margin-inline:auto}
+.wmu-showcase .wmu-phone-doc{display:block;width:310px;height:522px;border:0;background:transparent;color-scheme:light;transform:scale(calc(.582*var(--gs,1)));transform-origin:top left}
 .wmu-showcase .wmu-vd{width:65%;margin-inline:auto}
+/* on a wide page the solution pictures grow in steps, so they do not float in the middle of a wide box */
+@container case (min-width:1000px){.wmu-showcase .wmu-toggles{--gs:1.2}}
+@container case (min-width:1200px){.wmu-showcase .wmu-toggles{--gs:1.4}}
+@container case (min-width:1450px){.wmu-showcase .wmu-toggles{--gs:1.6}}
 @container case (max-width:560px){
 .wmu-showcase .wmu-vd{width:100%}
 .wmu-showcase .wmu-pair,.wmu-showcase .wmu-callout{grid-template-columns:minmax(0,1fr)}
