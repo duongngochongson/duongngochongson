@@ -142,6 +142,9 @@
 /* the workflow: rows like a fold's title row (an icon in a circle, a name, chips), lanes like the learner's path */
 .wmu-showcase .wmu-flow{margin:0;display:grid;gap:10px}
 .wmu-showcase .wmu-italic{text-align:justify;hyphens:auto}
+.wmu-showcase .wmu-lines{text-align:left;hyphens:manual}
+.wmu-showcase .wmu-lines span{display:block}
+.wmu-showcase .wmu-lines span+span{margin-top:6px}
 .wmu-showcase .wmu-flow ol{list-style:none;margin:0;padding:0}
 .wmu-showcase .wf-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--surface);border-radius:var(--radius-box);padding:var(--pad-item);text-align:center}
 .wmu-showcase .wf-row .row-ic{background:var(--card)}
@@ -428,7 +431,7 @@
         <span class="wf-down" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></span>
         <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-target"/></svg></span><b class="wf-name">Evaluation Plan</b><ul class="wf-chips"><li>Plan evaluation using Kirkpatrick's model</li></ul></div>
       </figure>
-      <p class="wmu-italic"><em>I started by gathering and organizing data to identify the three main causes of member dissatisfaction. I then looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.</em></p>
+      <p class="wmu-italic wmu-lines"><em><span>I started by gathering and organizing data to identify the three main causes of member dissatisfaction.</span> <span>Then I looked at each cause to design suitable training and non-training solutions.</span> <span>From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.</span></em></p>
       <div class="cta-row wmu-docs-row"><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Case%20Study.dc.html" data-title="Case study" data-kicker="ANALYSIS &amp; DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>Case study</span></button><button type="button" class="doc-btn" data-frame="work/why-members-are-unhappy/Design%20Document.dc.html" data-title="Design document" data-kicker="ANALYSIS &amp; DESIGN"><span class="doc-ico" aria-hidden="true"></span><span>Design document</span></button></div>
     </section>
 
