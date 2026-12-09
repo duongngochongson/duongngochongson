@@ -148,7 +148,7 @@ def by_page(route):
 def text(node, marks=True):
     """The visible words of a node, with bold and links kept as Markdown."""
     if isinstance(node, str):
-        return node
+        return node.replace('*', '\\*') if marks else node   # a literal * (a footnote mark) must not turn into Markdown
     if 'data-md' in node.attrs:   # what the README shows in place of a node that is only for the eye (the → in "4.1 → 3.2")
         return node.attrs['data-md']
     if node.tag in ('svg', 'script', 'style', 'template', 'img') or node.attrs.get('aria-hidden') == 'true' or node.has('sr-only'):
