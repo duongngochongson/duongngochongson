@@ -68,7 +68,7 @@ First-day overview of the space for new customers (touch to use)
 
 ## Analysis & design
 
-- **Performance Analysis**: Collect member feedback, Review issue logs, Analyze causes using the Behavior Engineering Model
+- **Performance Analysis**: Collect member feedback, Review past issue logs, Analyze causes using the Behavior Engineering Model
 - **Solution Design**
   - **Training**: Create an Action Map → Write a storyboard → Create a design document → Develop an e-learning course
   - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
