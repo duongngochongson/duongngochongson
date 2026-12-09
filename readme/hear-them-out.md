@@ -20,6 +20,8 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Try the course](https://hear-them-out.vercel.app/)
 
+The course simulates how staff handle a customer complaint in real life, from answering the phone to recording the complaint in the system.
+
 **Part 1 · Phone call scenario**
 
 [Part 1 of Hear Them Out: the whole screen of the simulated phone call, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
@@ -66,12 +68,12 @@ First-day overview of the space for new customers (touch to use)
 
 ## Analysis & design
 
-- **Performance Analysis**: Member surveys, Issue logs, Behavior Engineering Model
+- **Performance Analysis**: Collect member feedback, Review issue logs, Analyze causes using the Behavior Engineering Model
 - **Solution Design**
-  - **Training**: Action Map → Storyboard → Design Document → Hear Them Out
-  - **Non-training**: Identify workplace barriers → Design performance support resources → Job Aids & Customer Guides
+  - **Training**: Create an Action Map → Write a storyboard → Create a design document → Develop an e-learning course
+  - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
 - **Development & Testing**: Build, Prototype, Test, Refine
-- **Evaluation Plan**: Kirkpatrick's four levels
+- **Evaluation Plan**: Plan evaluation using Kirkpatrick's model
 
 I started by gathering and organizing data to identify the three main causes of member dissatisfaction. I then looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.
 

@@ -522,7 +522,9 @@ def profile_md(root):
     for a in contact.find(by_class('row')).elements():
         label = t(a, False).replace(' ↗', '')
         social.append(f'[{names.get(label, label.capitalize())}]({a.attrs["href"]})')
-    links = [f'[Portfolio]({SITE}/#portfolio)', f'[About me]({SITE}/#about)'] + social + [f'[{mail}](mailto:{mail})']
+    # the sidebar's page buttons are hidden for now (index.html), and About me with them: its link is left out until they come back
+    shown = 'hidden' not in root.find(described('nav.nav', lambda x: x.tag == 'nav' and x.has('nav'))).attrs
+    links = [f'[Portfolio]({SITE}/#portfolio)'] + ([f'[About me]({SITE}/#about)'] if shown else []) + social + [f'[{mail}](mailto:{mail})']
     parts = [f'# {title}', f'**{hello}**', intro, ' · '.join(links)]
 
     def heading(page, n):
@@ -543,7 +545,7 @@ def profile_md(root):
 
     about = root.find(by_page('about'))
     # About me: the page's name, then the title and the years of each of its four periods
-    parts.append(f'## [{about.attrs["data-title"]}]({SITE}/#about)')
+    parts.append(f'## [{about.attrs["data-title"]}]({SITE}/#about)' if shown else f'## {about.attrs["data-title"]}')
     lines = []
     for period in about.find_all(by_class('period'), minimum=1):
         name = t(period.find(by_class('period-name')), False)
