@@ -148,7 +148,7 @@ def by_page(route):
 def text(node, marks=True):
     """The visible words of a node, with bold and links kept as Markdown."""
     if isinstance(node, str):
-        return node
+        return node.replace('*', '\\*') if marks else node   # a literal * (a footnote mark) must not turn into Markdown
     if 'data-md' in node.attrs:   # what the README shows in place of a node that is only for the eye (the → in "4.1 → 3.2")
         return node.attrs['data-md']
     if node.tag in ('svg', 'script', 'style', 'template', 'img') or node.attrs.get('aria-hidden') == 'true' or node.has('sr-only'):
@@ -264,7 +264,7 @@ def flow_md(fig):
                     lines.append(row_line(k))
                 elif k.has('wf-split'):
                     for lane in k.elements():
-                        steps = ' → '.join(t(li, False) for li in lane.find(by_tag('ol')).elements())
+                        steps = ' → '.join(t(li, False).replace('*', '\\*') for li in lane.find(by_tag('ol')).elements())   # a footnote mark stays a star
                         lines.append(f'  - **{t(lane.find(by_tag("h4")), False)}**: {steps}')
     return '\n'.join(lines)
 
@@ -445,7 +445,7 @@ def join_blocks(blocks):
 
 
 SKIP = {'cs-head'}
-WMU_GROUPS = {'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro', 'wmu-cards'}
+WMU_GROUPS = {'wmu-view-row', 'wmu-subsection', 'wmu-item', 'wmu-grid', 'wmu-id-grid', 'wmu-guide', 'wmu-guide-text', 'wmu-guide-phone', 'wmu-intro', 'wmu-cards'}
 LIST_ITEM = re.compile(r'\s*(?:[-*+]|\d+[.)])\s')
 
 
@@ -522,7 +522,9 @@ def profile_md(root):
     for a in contact.find(by_class('row')).elements():
         label = t(a, False).replace(' ↗', '')
         social.append(f'[{names.get(label, label.capitalize())}]({a.attrs["href"]})')
-    links = [f'[Portfolio]({SITE}/#portfolio)', f'[About me]({SITE}/#about)'] + social + [f'[{mail}](mailto:{mail})']
+    # the sidebar's page buttons are hidden for now (index.html), and About me with them: its link is left out until they come back
+    shown = 'hidden' not in root.find(described('nav.nav', lambda x: x.tag == 'nav' and x.has('nav'))).attrs
+    links = [f'[Portfolio]({SITE}/#portfolio)'] + ([f'[About me]({SITE}/#about)'] if shown else []) + social + [f'[{mail}](mailto:{mail})']
     parts = [f'# {title}', f'**{hello}**', intro, ' · '.join(links)]
 
     def heading(page, n):
@@ -543,7 +545,7 @@ def profile_md(root):
 
     about = root.find(by_page('about'))
     # About me: the page's name, then the title and the years of each of its four periods
-    parts.append(f'## [{about.attrs["data-title"]}]({SITE}/#about)')
+    parts.append(f'## [{about.attrs["data-title"]}]({SITE}/#about)' if shown else f'## {about.attrs["data-title"]}')
     lines = []
     for period in about.find_all(by_class('period'), minimum=1):
         name = t(period.find(by_class('period-name')), False)

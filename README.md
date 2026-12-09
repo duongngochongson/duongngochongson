@@ -4,7 +4,7 @@
 
 My name is Son Duong, and I'm from Vietnam. I'm passionate about learning and about designing learning experiences, and I want to help people build skills and navigate change. This site has my portfolio, my career journey and a bit of my personal development so far.
 
-[Portfolio](https://duongngochongson.vercel.app/#portfolio) · [About me](https://duongngochongson.vercel.app/#about) · [LinkedIn](https://www.linkedin.com/in/duongngochongson/) · [GitHub](https://github.com/duongngochongson) · [duongngochongson@gmail.com](mailto:duongngochongson@gmail.com)
+[Portfolio](https://duongngochongson.vercel.app/#portfolio) · [LinkedIn](https://www.linkedin.com/in/duongngochongson/) · [GitHub](https://github.com/duongngochongson) · [duongngochongson@gmail.com](mailto:duongngochongson@gmail.com)
 
 ## Selected work
 
@@ -22,7 +22,7 @@ This project addresses **three root causes** through **three tailored solutions*
 
 `Needs analysis` `Action mapping` `Branching scenarios` `Learning evaluation` `Job aids` `Vibe-coded e-learning` `LMS · SCORM & xAPI` `Data analysis`
 
-## [About me](https://duongngochongson.vercel.app/#about)
+## About me
 
 - **The first clue** (2019)
 - **Exploring different paths** (2020 - 2024)

@@ -21,16 +21,21 @@
   // ---- pages: #home, #portfolio, #portfolio/<project>, #about ----
   // Old addresses keep working: #work… became #portfolio…, and Hear Them Out is now part of Why Members Are Unhappy.
   const aliases = { 'portfolio/hear-them-out': 'portfolio/why-members-are-unhappy' };
+  // The site opens on Portfolio, and Home and About me are hidden: their content stays in index.html, and an address that asks for
+  // them shows the default page. To bring them back, empty hiddenPages, set defaultPage to 'home', and show the nav (index.html).
+  const defaultPage = 'portfolio';
+  const hiddenPages = ['home', 'about'];
   const baseTitle = document.title;
   const dialog = document.querySelector('dialog.doc');
   let openDeepLink = null;  // (set by the pop-up part when the address asks for a pop-up; run after the first route(), which closes any open pop-up)
   function route(e) {
     if (dialog && dialog.open) dialog.close();
-    let key = location.hash.slice(1) || 'home';
+    let key = location.hash.slice(1) || defaultPage;
     if (key === 'work' || key.startsWith('work/')) key = 'portfolio' + key.slice(4);
     if (aliases[key]) key = aliases[key];
+    if (hiddenPages.includes(key.split('/')[0])) key = defaultPage;
     if ('#' + key !== location.hash && location.hash) history.replaceState(null, '', '#' + key);
-    const target = document.querySelector(`[data-page="${CSS.escape(key)}"]`) ? key : 'home';
+    const target = document.querySelector(`[data-page="${CSS.escape(key)}"]`) ? key : defaultPage;
     document.querySelectorAll('[data-page]').forEach(n => { n.hidden = n.dataset.page !== target; });
     const section = target.split('/')[0];
     document.querySelectorAll('[data-nav]').forEach(a => {

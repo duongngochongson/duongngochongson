@@ -20,6 +20,8 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Try the course](https://hear-them-out.vercel.app/)
 
+The course **closely mirrors** the staff's real-life workflow, from **taking a complaint call** to noting down **the call details in the CRM software**.
+
 **Part 1 · Phone call scenario**
 
 [Part 1 of Hear Them Out: the whole screen of the simulated phone call, with its parts numbered](https://duongngochongson.vercel.app/assets/projects/wmu-call.webp)
@@ -40,8 +42,6 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 ### Job Aids
 
-[View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html)
-
 #### Wi-Fi Outage Checklist
 
 [Wi-Fi Outage Checklist](https://duongngochongson.vercel.app/assets/projects/wmu-wifi-card.webp)
@@ -49,6 +49,8 @@ This repository holds the code of Hear Them Out, the course this project led to.
 #### Follow-up Checklist
 
 [Follow-up Checklist](https://duongngochongson.vercel.app/assets/projects/wmu-log-card.webp)
+
+[View](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Job%20Aids.dc.html)
 
 ### Customer Guides
 
@@ -66,16 +68,20 @@ First-day overview of the space for new customers (touch to use)
 
 ## Analysis & design
 
-- **Performance Analysis**: Member surveys, Issue logs, Behavior Engineering Model
+- **Performance Analysis**: Customer feedback, Past issue logs, Behavior Engineering Model
 - **Solution Design**
-  - **Training**: Action Map → Storyboard → Design Document → Hear Them Out
-  - **Non-training**: Identify workplace barriers → Design performance support resources → Job Aids & Customer Guides
-- **Development & Testing**: Build, Prototype, Test, Refine
-- **Evaluation Plan**: Kirkpatrick's four levels
+  - **Training**: Create an Action Map → Create a storyboard and interface mockups on a digital canvas → Prepare design documents using Google Workspace → Deploy the e-learning product via GitHub and hosting platforms\*
+  - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
+- **Testing & Refinement**: Test functionality and usability, Identify areas for improvement, Refine the final products
+- **Evaluation Plan**: Plan evaluation using Kirkpatrick's model
 
-I started by gathering and organizing data to identify the three main causes of member dissatisfaction. I then looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs based on what worked and what needed improvement.
+I started by gathering and organizing data to identify the three main causes of member dissatisfaction. Then I looked at each cause to design suitable training and non-training solutions. From there, I developed prototypes, tested them, and refined the designs for a better learner experience.
 
 [Case study](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Case%20Study.dc.html) · [Design document](https://duongngochongson.vercel.app/work/why-members-are-unhappy/Design%20Document.dc.html)
+
+\* GitHub is a platform used to store, manage, and share source code.
+
+This portfolio is deployed on Google Sites (and Vercel for the course).
 
 ## More info
 
