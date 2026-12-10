@@ -20,7 +20,7 @@ This repository holds the code of Hear Them Out, the course this project led to.
 
 [Try the course](https://hear-them-out.vercel.app/)
 
-The course **closely mirrors** the staff's real-life workflow, from **taking a complaint call** to noting down **the call details in the CRM software**.
+The course **closely mirrors** the staff's overall workflow for handling a complaint case: from **talking on the phone with an upset customer** to **noting down the case in the CRM system**.
 
 **Part 1 · Phone call scenario**
 
@@ -68,7 +68,7 @@ First-day overview of the space for new customers (touch to use)
 
 ## Design process
 
-- **Performance Analysis**: Customer feedback, Past issue logs, Behavior Engineering Model
+- **Performance Analysis**: Collect customer feedback, Review past issue logs, Analyze causes using the Behavior Engineering Model
 - **Solution Design**
   - **Training**: Create an Action Map → Create a storyboard and interface mockups on a digital canvas → Prepare design documents using Google Workspace → Deploy the e-learning product via GitHub and hosting platforms\*
   - **Non-training**: Identify workplace barriers → Design performance support resources → Create job aids & customer guides
