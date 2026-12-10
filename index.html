@@ -157,7 +157,7 @@
 /* Performance Analysis: two chips on the first line, Behavior Engineering Model below (one column when even two do not fit) */
 .wmu-showcase .wf-need-a{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:center}
 .wmu-showcase .wf-need-a li:nth-child(3){grid-column:1/-1;border:var(--line-accent) dashed var(--a1-ink)}
-@container wfrow (max-width:265px){.wmu-showcase .wf-need-a{grid-template-columns:max-content}}
+@container wfrow (max-width:365px){.wmu-showcase .wf-need-a{grid-template-columns:minmax(0,max-content)}.wmu-showcase .wf-need-a li{max-width:100%}}
 @container wfrow (max-width:625px){.wmu-showcase .wf-need-b{flex-direction:column;align-items:center}}
 .wmu-showcase .wf-chips li{text-align:center;hyphens:manual;font:var(--type-chip);color:var(--muted);background:var(--card);border-radius:var(--radius-pill);padding:var(--pad-tag)}
 .wmu-showcase .wf-down{display:flex;justify-content:center;color:var(--faint)}
@@ -430,7 +430,7 @@
     <section class="cs" data-kind="problem">
       <div class="cs-head wmu-section-head wmu-center"><div class="cs-title"><h3 class="lab">DESIGN PROCESS</h3></div></div>
       <figure class="wmu-flow" aria-label="The design process, from performance analysis to the evaluation plan">
-        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg></span><b class="wf-name">Performance Analysis</b><ul class="wf-chips wf-need-a"><li>Customer feedback</li><li>Past issue logs</li><li>Behavior Engineering Model</li></ul></div>
+        <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-search"/></svg></span><b class="wf-name">Performance Analysis</b><ul class="wf-chips wf-need-a"><li>Collect customer feedback</li><li>Review past issue logs</li><li>Analyze causes using the Behavior Engineering Model</li></ul></div>
         <span class="wf-down" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-arrowDown"/></svg></span>
         <div class="wf-design">
           <div class="wf-row"><span class="row-ic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="work/frame/icons.svg#i-route"/></svg></span><b class="wf-name">Solution Design</b></div>
